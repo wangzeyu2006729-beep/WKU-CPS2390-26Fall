@@ -18,9 +18,24 @@ CHAPTERS = [
     ('LC-3 指令集', 'The LC-3'),
     ('程序设计与调试', 'Programming'),
     ('LC-3 汇编语言', 'Assembly Language'),
+    ('子程序与数据结构', 'Data Structures'),
+    ('输入与输出', 'I/O'),
 ]
+LEGACY_TESTBANK_COUNT = 314
 TYPES = {'tf': '判断题', 'mc': '选择题', 'fill': '填空题'}
 CODES = {'tf': 'TF', 'mc': 'MC', 'fill': 'FB'}
+
+CHAPTER_9_TAGS = {
+    'tf': {9: (8, 9), 10: (8,), 12: (8,), 13: (8,), 14: (8, 9)},
+    'mc': {4: (8,), 6: (8, 9), 9: (8,), 10: (8,), 11: (8,), 12: (8,), 13: (8,)},
+    'fill': {1: (8,), 5: (7,), 6: (7,), 7: (7,), 8: (8,), 10: (7,), 11: (8,),
+             12: (8,), 14: (8,), 15: (8,), 16: (8,), 18: (8,), 19: (8,)},
+}
+SOURCE_NOTES = {
+    'C9-MC13': '原题库键为 A。JSR 的 PCoffset11 是 11 位有符号偏移，以递增后的 PC 为基准，最大正偏移为 1023 字。',
+    'C9-FB11': '原题库填 31。LC-3 的 JSRR 使用 BaseR 指定的寄存器值作为跳转地址，指令没有 6 位索引字段。',
+}
+
 
 def clean(text):
     return re.sub(r'[ \t]+', ' ', text).strip()
@@ -29,6 +44,7 @@ def clean(text):
 def parse():
     questions = []
     reports = []
+    legacy_written = json.loads((SOURCES / 'chapter-6-7-written.json').read_text())
     for chapter in range(1, len(CHAPTERS) + 1):
         path = SOURCES / f'chap{chapter:02d}tq.txt'
         text = path.read_text()
@@ -52,7 +68,11 @@ def parse():
                 note = ''
                 if occurrence > 1:
                     note += ' 原文此题号重复；标签末尾 b 表示同号的第二条，题目未合并或删除。'
-                q = dict(id=len(questions)+1, chapter=chapter-1, bank=kind, type=kind,
+                id_ = len(questions) + 1
+                if chapter >= 8:
+                    # Stored progress keys 315–331 already belong to written questions.
+                    id_ += len(legacy_written)
+                q = dict(id=id_, chapter=chapter-1, bank=kind, type=kind,
                          label=label, source_file=f'chap{chapter:02d}tq.doc', source_number=number,
                          source_occurrence=occurrence, source_text=source,
                          note=note.strip(), explanation='')
@@ -96,13 +116,16 @@ def parse():
                     stem = re.sub(r'\(([^()]*)\)', blank, source)
                     assert answers, label
                     q.update(text=stem, options=[], answer=None, answers=answers, source_answer=answers)
+                if chapter >= 8:
+                    q['chapters'] = CHAPTER_9_TAGS[kind].get(number, (9,)) if chapter == 9 else (9,)
+                if label in SOURCE_NOTES:
+                    q['note'] = SOURCE_NOTES[label]
                 questions.append(q)
                 counts[kind] += 1
                 numbers[kind].append(number)
         reports.append(dict(file=path.name, extracted_text_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                             questions=sum(counts.values()), types=dict(counts), source_numbers=numbers))
-    assert len({q['label'] for q in questions}) == len(questions)
-    assert [q['id'] for q in questions] == list(range(1, len(questions)+1))
+    assert sum(report['questions'] for report in reports[:7]) == LEGACY_TESTBANK_COUNT
     chapters = [dict(name=name, english=english) for name, english in CHAPTERS]
     apply_review([q for q in questions if q['chapter'] < 5])
     for q in questions:
@@ -110,14 +133,35 @@ def parse():
     data = dict(course=dict(code='CPS2390', school='Wenzhou-Kean University', instructor='Qixia Zhang',
                             term='26Fall', storage_key='cps2390-testbank-v1', review_revision=REVISION,
                             answer_basis='source'), chapters=chapters, questions=questions)
-    data['written_questions'] = json.loads((SOURCES / 'chapter-6-7-written.json').read_text())
-    for i, q in enumerate(data['written_questions'], len(questions) + 1):
-        q.update(id=i, chapter=q['chapters'][0] - 1, type='written', bank='written',
+    additional_written = json.loads((SOURCES / 'additional-written.json').read_text())
+    for i, q in enumerate(legacy_written, LEGACY_TESTBANK_COUNT + 1):
+        q['id'] = i
+    for i, q in enumerate(additional_written, len(questions) + len(legacy_written) + 1):
+        q['id'] = i
+    written = legacy_written + additional_written
+    for q in written:
+        q.setdefault('source_unit', int(re.search(r'\d+', q['label'])[0]))
+        q.update(chapter=q['chapters'][0] - 1, type='written', bank='written',
                  text=unescape(re.sub(r'<[^>]+>', ' ', q['prompt'])), options=[])
-    assert len({q['label'] for q in questions + data['written_questions']}) == len(questions) + len(data['written_questions'])
+    written.sort(key=lambda q: (q['source'], q['source_unit'], q['source_number']))
+    data['written_questions'] = written
+    all_questions = questions + written
+    assert len({q['label'] for q in all_questions}) == len(all_questions)
+    assert sorted(q['id'] for q in all_questions) == list(range(1, len(all_questions)+1))
+    manifest = json.loads((SOURCES / 'manifest.json').read_text())
+    for file in manifest['written_files']:
+        group = [q for q in written if q['source'] == file['source'] and q['source_unit'] == file['unit']]
+        assert [q['source_number'] for q in group] == list(range(1, file['questions']+1)), file
+    data['coverage'] = {
+        'testbank': [report['questions'] for report in reports],
+        'assignment': [file['questions'] for file in manifest['written_files'] if file['source'] == 'assignment'],
+        'problemset': [file['questions'] for file in manifest['written_files'] if file['source'] == 'problemset'],
+    }
     prepare_ui(ROOT, data)
     (ROOT / 'questions.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
-    (ROOT / 'source-audit.json').write_text(json.dumps(dict(total=len(questions), files=reports), ensure_ascii=False, indent=2)+'\n')
+    (ROOT / 'source-audit.json').write_text(json.dumps(
+        dict(total=len(all_questions), testbank_total=len(questions), files=reports,
+             written_files=manifest['written_files']), ensure_ascii=False, indent=2)+'\n')
     return data
 
 
@@ -131,7 +175,7 @@ def build():
     for kind, count in {**counts, 'total': len(all_questions)}.items():
         template = template.replace(f'__COUNT_{kind.upper()}__', str(count))
     (ROOT / 'index.html').write_text(template.replace('__QUIZ_DATA__', json.dumps(data, ensure_ascii=False).replace('</', '<\\/')))
-    print(json.dumps({'questions':len(data['questions']), 'types':dict(Counter(q['type'] for q in data['questions']))}, ensure_ascii=False))
+    print(json.dumps({'questions':len(all_questions), 'types':dict(counts), 'coverage':data['coverage']}, ensure_ascii=False))
 
 
 if __name__ == '__main__':

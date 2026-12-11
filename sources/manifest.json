@@ -27,7 +27,95 @@
     {
       "file": "chap07tq.doc",
       "sha256": "dd4a7387d28be818b561e8af14796f720eb417499b05506b0e87528f004bda27"
+    },
+    {
+      "file": "chap08tq.doc",
+      "sha256": "cb4eec58dfbd95e314ff0b1efec77a59fd35590469133053e1079cfe25c8d78a"
+    },
+    {
+      "file": "chap09tq.doc",
+      "sha256": "8d80861a9afc16f6120890a9c94cf16f7a627d41ccf5999cd0c71dd0ae3af9c7"
     }
   ],
-  "extraction": "macOS textutil -convert txt; source documents retained locally"
+  "extraction": "macOS textutil -convert txt; source documents retained locally",
+  "written_files": [
+    {
+      "source": "assignment",
+      "unit": 1,
+      "file": "Assignment 1.docx",
+      "questions": 6,
+      "sha256": "fd84ad96494f693a214e1557b0db881e3ac5e094d7a9ea0384e88a3142a7eadb"
+    },
+    {
+      "source": "assignment",
+      "unit": 2,
+      "file": "Assignment 2.docx",
+      "questions": 6,
+      "sha256": "d9a36695ef417da8cd146d0c61f7cf0d9218796e337d724a51d0ddc5038f7503"
+    },
+    {
+      "source": "assignment",
+      "unit": 3,
+      "file": "Assignment 3.docx",
+      "questions": 6,
+      "sha256": "d9d1f2f43d07691b404ddefc5fba45ec8f16d209f64115377370cde667b8fadd"
+    },
+    {
+      "source": "assignment",
+      "unit": 4,
+      "file": "Assignment 4.docx",
+      "questions": 6,
+      "sha256": "31d18e5a566a6bd369f9d8760905c8d185d45ff1ae746cc3459b0afbc21f2310"
+    },
+    {
+      "source": "assignment",
+      "unit": 5,
+      "file": "Assignment 5.docx",
+      "questions": 6,
+      "sha256": "6675ea4daee675d42813ab6cc97761c537e8f1639b0468272be1ae3777e7cfca"
+    },
+    {
+      "source": "assignment",
+      "unit": 6,
+      "file": "Assignment 6.docx",
+      "questions": 6,
+      "sha256": "dd0a51203a720bc061e53ac6acab0d48d3c9183fc72f915bfdd410218920b8e5"
+    },
+    {
+      "source": "problemset",
+      "unit": 1,
+      "file": "Problem Set 1.docx",
+      "questions": 20,
+      "sha256": "f3c99dda01882e4e4be218e1d2cc31d7ecce2565d0b5aea98134932d60a5be92",
+      "reference_file": "Problem Set 1 Answers.docx",
+      "reference_sha256": "581694623042ce1805a01ac957f359a292e089bd7d43a7e932c9c77c15d55d47"
+    },
+    {
+      "source": "problemset",
+      "unit": 2,
+      "file": "Problem Set 2.docx",
+      "questions": 11,
+      "sha256": "04ce2cd838831a8e1e44c84f13cd1880a49ca1467c281e5acf426737fb556216",
+      "reference_file": "Problem Set 2 Solutions.docx",
+      "reference_sha256": "6189cb577d51c03ece511d3699de3d159da7b9d512ac91f36c3d06027cec0eb6"
+    },
+    {
+      "source": "problemset",
+      "unit": 3,
+      "file": "Problem Set 3.docx",
+      "questions": 14,
+      "sha256": "a4310ad636133a90c2f337bc3520eb9fd0c31ef75eec3a87b9d0e5555fbcb861",
+      "reference_file": "Problem Set 3 Solutions.docx",
+      "reference_sha256": "8c7660038255237e2955cb3c3b6b2196c04d9859b03cc86f0f26c229c9ac6e09"
+    },
+    {
+      "source": "problemset",
+      "unit": 4,
+      "file": "Problem Set 4.docx",
+      "questions": 8,
+      "sha256": "31f45d8f686b6ffccbb3bdeebcee3d2d77950ef47ede4ee5790ed424faa7367c",
+      "reference_file": "Problem Set 4 Solutions.docx",
+      "reference_sha256": "d61af4f93e4e0d361a5bf7c1d5f11c9e6a9f1e426e025867a5ccce2b5fea904b"
+    }
+  ]
 }

@@ -6,8 +6,8 @@
 <title>CPS2390 练习</title>
 <script>
 const id = location.hash.match(/^#(a5|ps3)-(\d+)$/);
-const source = location.hash === '#assignment-5' ? 'assignment' :
-  location.hash === '#problem-set-3' ? 'problemset' : '';
+const source = location.hash === '#assignment-5' ? 'assignment-5' :
+  location.hash === '#problem-set-3' ? 'problemset-3' : '';
 const params = new URLSearchParams();
 if (id) params.set('q', id[1].toUpperCase() + '-' + id[2].padStart(2, '0'));
 else if (source) params.set('source', source);

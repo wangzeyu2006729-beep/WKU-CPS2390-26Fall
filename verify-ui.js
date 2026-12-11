@@ -23,7 +23,8 @@ async page => {
   assert(await p.locator('.translation-stem').textContent()===plain(data.questions[4].zh.text)&&await p.locator('.explanation').count()===0,'Chinese meaning opens without revealing the answer');
   await p.locator('#bookmark').click();await p.reload();assert(await p.locator('#question-translation').evaluate(e=>e.open),'Translation remains open through bookmark changes and refresh');
   const before=Object.keys((await read()).answers).length;
-  for(const q of data.questions){
+  const translated=data.questions.filter(q=>q.zh);
+  for(const q of translated){
    await p.locator('#search').fill(q.label);
    if(!(await p.locator('#question-translation').evaluate(e=>e.open)))await p.locator('#question-translation>summary').click();
    if(await p.locator('.translation-stem').textContent()!==plain(q.zh.text))throw new Error(`Chinese stem mismatch ${q.label}`);
@@ -31,10 +32,16 @@ async page => {
    if(opts.length!==q.options.length||opts.some((v,i)=>v!==plain(q.zh.options[i])))throw new Error(`Chinese option mismatch ${q.label}`);
    if(await p.locator('#question-stem').textContent()!==plain(q.text))throw new Error(`English source changed ${q.label}`);
   }
-  assert(true,`All ${data.questions.length} Chinese stems and ${data.questions.reduce((n,q)=>n+q.options.length,0)} option translations render correctly alongside unchanged English`);
+  assert(true,`All ${translated.length} Chinese stems and ${translated.reduce((n,q)=>n+q.options.length,0)} option translations render correctly alongside unchanged English`);
   assert(Object.keys((await read()).answers).length===before,'Opening translations never submits or changes grades');
   await p.reload();assert(await p.locator('#question-translation').evaluate(e=>e.open),'Per-question translation state persists after refresh');
   await p.locator('#question-translation>summary').click();await p.waitForFunction(()=>!document.getElementById('question-translation').open);await p.reload();assert(!(await p.locator('#question-translation').evaluate(e=>e.open)),'Explicitly collapsed meaning stays collapsed');
+  if(cps){
+   for(const label of ['C8-TF01','C9-MC01','C9-FB01']){
+    await p.locator('#search').fill(label);
+    assert(await p.locator('.question-id strong').textContent()===label&&await p.locator('#question-translation').count()===0,`${label} renders without a translation control`);
+   }
+  }
   await p.locator('#search').fill(cps?'晶体管':'梯度');assert((await read()).order.length>0,'Search finds questions using Chinese meaning');
   assert(await p.locator('#coverage').textContent()===(Math.round(1000/(data.questions.length+(data.written_questions?.length||0)))/10).toFixed(1),'First completed question shows a visible fractional percentage');
   for(const width of [1440,768,390,320]){

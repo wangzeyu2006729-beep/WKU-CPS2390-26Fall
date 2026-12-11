@@ -4,7 +4,7 @@
 
 [Practice online](https://wangzeyu2006729-beep.github.io/WKU-CPS2390-26Fall/) · Other courses: [MATH3700](https://wangzeyu2006729-beep.github.io/WKU-MATH3700-26Fall/) · [CPS2232](https://wangzeyu2006729-beep.github.io/WKU-CPS2232-26Fall/)
 
-314 original TestBank questions across Chapters 1–7, with Chinese question meanings and original answer keys. Chapters 1–5 include detailed Chinese explanations and analysis for all 458 TF/MC alternatives. This is one of the repository owner's Fall 2026 courses at WKU. All three course sites use a compact dark interface and independent browser progress.
+495 questions from the Chapters 1–9 TestBank, Assignments 1–6, and Problem Sets 1–4. TestBank Chapters 1–7 include Chinese question meanings. Chapters 1–5 include detailed Chinese explanations and analysis for all 458 TF/MC alternatives. This is one of the repository owner's Fall 2026 courses at WKU. All three course sites use a compact dark interface and independent browser progress.
 
 ![Practice interface](docs/preview.png)
 
@@ -25,11 +25,11 @@ Click **查看中文释义** below a question to expand its Chinese meaning, inc
 
 The course name opens a compact dark course panel with the current course marked. Use arrow keys or Tab to move, Enter to follow a course, and Escape or an outside click to dismiss. Each course page retains its own independent learning records.
 
-Use the source and chapter filters on the main practice page to reach Assignment 5 (6 questions) and 11 questions from Problem Set 3, numbered as in the source and paired with the supplied solutions. The combined practice page has 331 questions. Written questions support drafts, bookmarks and completion tracking. The Problem Set provides self-assessment after revealing the reference answer.
+Use the source selector to practice a single Assignment, Problem Set, or original TestBank chapter. The course chapter selector filters by the topics in the lecture slides. Written questions support drafts, bookmarks, and completion tracking. Problem Set questions with supplied solutions support self-assessment.
 
 ## Coverage
 
-| Chapter | Topic | True/false | Multiple choice | Fill in the blanks | Total |
+| TestBank chapter | Topic in the 2nd edition | True/false | Multiple choice | Fill in the blanks | Total |
 |---|---|---:|---:|---:|---:|
 | 1 | Computer systems | 15 | 10 | 20 | 45 |
 | 2 | Data representations and operations | 15 | 15 | 22 | 52 |
@@ -38,7 +38,19 @@ Use the source and chapter filters on the main practice page to reach Assignment
 | 5 | LC-3 ISA | 15 | 19 | 13 | 47 |
 | 6 | Programming and debugging | 12 | 6 | 12 | 30 |
 | 7 | LC-3 assembly language | 20 | 10 | 10 | 40 |
-| **Total** | | **110** | **93** | **111** | **314** |
+| 8 | Input and output | 14 | 14 | 17 | 45 |
+| 9 | TRAP and subroutines | 14 | 14 | 19 | 47 |
+| **TestBank total** | | **138** | **121** | **147** | **406** |
+
+| Written source | Questions in each set | Total |
+|---|---|---:|
+| Assignments 1–6 | 6, 6, 6, 6, 6, 6 | 36 |
+| Problem Sets 1–4 | 20, 11, 14, 8 | 53 |
+| **All sources** | **406 TestBank + 89 written** | **495** |
+
+Counts use one card per numbered question and retain subparts within the card. The alarm-clock question moved from PS1-16 to PS2-01, so both source entries remain findable and PS1-16 links to PS2-01 for the solution.
+
+The source selector uses the TestBank's original 2nd-edition numbering. Course Chapter 8 covers subroutines and data structures such as stacks. Course Chapter 9 covers I/O, including the 2nd-edition TestBank Chapter 8 and the TRAP material from TestBank Chapter 9. The TestBank keys follow the 2nd edition, including its TRAP convention. Course assignments and problem sets use the lecture model where applicable.
 
 ## Practice controls
 
@@ -52,7 +64,7 @@ Incorrect-answer review collects the latest mistakes; a correct retry removes a 
 
 ## Source material and editorial notes
 
-The supplied files are `chap01tq.doc` through `chap07tq.doc`, headed Patt/Patel, *Introduction to Computing Systems: From Bits and Gates to C and Beyond*, 2e. Qixia Zhang is the instructor identified by the repository owner, not the asserted author of the textbook bank.
+The supplied files are `chap01tq.doc` through `chap09tq.doc`, headed Patt/Patel, *Introduction to Computing Systems: From Bits and Gates to C and Beyond*, 2e. Qixia Zhang is the instructor identified by the repository owner, not the asserted author of the textbook bank.
 
 - `sources/`: extracted source text and original-file SHA-256 hashes; the local Word documents remain unchanged.
 - `source-audit.json`: per-file counts, types, and original numbers.
@@ -60,7 +72,7 @@ The supplied files are `chap01tq.doc` through `chap07tq.doc`, headed Patt/Patel,
 
 Chapter 2 repeats fill-question numbers 3 and 4; the second occurrences use `C2-FB03b` and `C2-FB04b`. Chapter 3 omits multiple-choice 11; Chapter 5 omits multiple-choice 17. No supplied question is dropped and no missing question is invented.
 
-All 244 questions from Chapters 1–5 have Chinese explanations and all 458 TF/MC alternatives have individual notes. **The supplied TestBank is the grading authority**, as requested by the repository owner. Original wording, options, machine code and keys are retained for all 314 questions. The earlier editorial overrides have been removed. See [the source-answer policy and study notes](docs/answer-review.md).
+All 244 questions from Chapters 1–5 have Chinese explanations and all 458 TF/MC alternatives have individual notes. **The supplied TestBank is the grading authority**, as requested by the repository owner. Original wording, options, machine code and keys are retained for all 406 questions. The earlier editorial overrides have been removed. See [the source-answer policy and study notes](docs/answer-review.md).
 
 `reviewed_answers.py` adds teaching notes only. Four source issues (C2-MC02, C3-TF15, C5-MC18 and C5-MC20) and 25 interpretation notes are disclosed separately; they never replace the source key or rewrite the question. `verify_content.py` checks exact source alignment and independently verifies calculations and program behavior for the conceptual notes. Hypothetical code discussed in an explanation is not the code displayed in the question.
 
@@ -74,7 +86,7 @@ The repository rename changes the page path but keeps the same GitHub Pages host
 
 ## Build and offline use
 
-`index.html` embeds the full interface and question bank. Download it and open it to practice offline. Online and offline copies have separate browser storage; switching to the other online course requires an internet connection. The HTML also embeds the assigned questions and supplied solutions.
+`index.html` embeds the full interface and question bank. Download it and open it to practice offline. Online and offline copies have separate browser storage; switching to the other online course requires an internet connection. The HTML also embeds the assigned questions, figures, and supplied Problem Set solutions.
 
 Rebuild with Python 3, without third-party Python dependencies:
 
@@ -98,7 +110,7 @@ npx --yes --package @playwright/cli playwright-cli -s=cps2390 run-code --filenam
 npx --yes --package @playwright/cli playwright-cli -s=cps2390 run-code --filename verify-isolation.js
 ```
 
-Checks cover all 331 question completions and available explanations, all 458 option explanations, migration back to source keys, filters, persistence, storage-denied operation, and answered layouts from 320 to 1440 pixels. Isolation checks use independent browser contexts. The local cross-course bridge requires the MATH3700 HTML at `tmp/math-index.html` (copy it from the sibling course checkout); public isolation checks do not need that fixture. See `docs/verification.json` and the additional course checks in `docs/` for verified results.
+Checks cover all 495 question completions and available explanations, all 458 option explanations, migration back to source keys, filters, persistence, storage-denied operation, and answered layouts from 320 to 1440 pixels. Isolation checks use independent browser contexts. The local cross-course bridge requires the MATH3700 HTML at `tmp/math-index.html` (copy it from the sibling course checkout); public isolation checks do not need that fixture. See `docs/verification.json` and the additional course checks in `docs/` for verified results.
 
 ## License and attribution
 

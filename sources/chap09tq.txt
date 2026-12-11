@@ -1,0 +1,245 @@
+Patt/Patel, “Introduction to Computing Systems: From Bits and Gates to C and Beyond, 2e”
+
+Chapter 9 (copyright, 2004, Yale Patt and Abhay Pradhan).
+ 
+True/False
+----------
+ 
+1. In the LC-3, the user program invokes the OS to perform an I/O operation using the TRAP command. (T)
+	  
+2. The System Control Block or the Trap Vector Table is a set of memory locations which contain the starting addresses of the service routines. (T)
+	  
+3. In the LC-3, the operating system uses the RET instruction to return control to the user program. (T)
+	  
+4. The TRAP instruction stores the address of the instruction following the TRAP instruction in R0 before loading the PC with the starting address of the service routine. (F) 
+
+5. The instruction TRAP x23 branches off to an address stored in memory location x2300. (F)
+	  
+6. The bits [11:0] of the RET instruction specify the address to return to. (F)
+	  
+7. After the completion of the input service routine, the ASCII code of the character typed is available in register R7. (F)
+	  
+8. In the LC-3, the clock is stopped by invoking the HALT subroutine via the TRAP instruction. (T)
+	  
+9. The JSR instruction performs exactly the same function as the TRAP instruction. (F)
+	  
+10. The only difference between JSR and JSRR is the addressing mode used for evaluating the starting address of the subroutine. (T)
+	  
+11. In the LC-3, the instruction RESTART causes the clock to start running again. (F)
+	  
+12. The JSR instruction can only jump to a subroutine, which is within +1024 or -1023 locations of the JSR instruction. (T)
+	  
+13. In the LC-3, the JSRR instruction can jump to any memory location, from x0000 to xFFFF. (T)
+	  
+14. Changing R7 without saving its contents during a service routine is problematic as it destroys the linkage back to the initiating program. (T)
+	  
+
+Multiple Choice
+--------------------
+ 
+1. The instruction TRAP x25 causes the PC to be loaded with the memory address:
+ 
+a. x0025
+b. x2500
+c. the contents of x0025
+d. x0250
+ 
+Answer: c
+
+2. The instruction TRAP x23 at location x4232, causes R7 to be loaded with:
+ 
+a. x4232
+b. x4233
+c. contents of x4232
+d. contents of x4233
+ 
+Answer: b
+ 
+3. In the LC-3, the clock is stopped by:
+ 
+a. the STOP instruction
+b. the instruction TRAP x25
+c. the instruction TRAP x23
+d. the END instruction
+ 
+Answer: b
+ 
+4. The execution of the JSR instruction at location x4202, causes R7 to be loaded with:
+ 
+a. x4200
+b. x4201
+c. x4202
+d. x4203
+ 
+Answer: d
+ 
+5. Which instruction in the LC-3 restarts the clock?
+ 
+a. TRAP x30
+b. RESTART
+c. CLK_ST
+d. No instruction can restart the clock.
+ 
+Answer: d
+ 
+
+6. What is wrong with the code fragment:
+
+.ORIG x3000
+AND R0,R0, #0
+AND R2,R2, #0
+ADD R2,R2, #7
+JSR SUB
+ADD R2,R2, ASCII
+ADD R0,R2,#0
+TRAP x21
+SUB 	ADD R2,R2,#9
+ADD R7,R7,#1
+RET
+ASCII .FILL x0030
+.END
+
+a. Nothing is wrong, the program outputs 16
+b. We are modifying the contents of register R7. This destroys the linkage back to the calling program.
+c. We are adding the x0030 (ascii code for 0), which is unnecessary.
+d. TRAP x21 will not work after a subroutine call.
+
+Answer: b
+
+
+7. What does the following program do:
+ 
+.ORIG x3000
+TRAP x20
+TRAP X21
+ 
+a. does nothing
+b. echoes the character typed to the monitor
+c. halts once a key is pressed
+d. echoes the character pressed and halts
+ 
+Answer: b
+ 
+8. In the LC-3, TRAP x25 halts the clock by:
+ 
+a. calling the HALT subroutine which clears the RUN latch
+b. calling the HALT subroutine which sets the RUN latch
+c. this instruction does not halt the clock
+d. stopping the clock itself.
+ 
+Answer: a
+ 
+9. If R3 contains x5000 and the JSRR instruction is stored in x4000, the value of the PC after execution of JSRR R3 is:
+ 
+a. x4000
+b. the contents of memory location x5000
+c. x5000
+d. the contents of memory location x4000
+ 
+Answer: c
+ 
+10. If R4 contains x5000 and the JSRR instruction is stored in x4002, the execution of JSRR R4 causes R7 to be loaded with:
+ 
+a. x5000
+b. x5001
+c. x4001
+d. x4003
+ 
+Answer: d
+ 
+
+11. What does the PC contain on executing JSR FOO in the following code fragment: 
+	.ORIG x3000
+	JSR FOO
+	ADD R0,R4,R2
+FOO   ADD R0,R0,#1
+      RET
+		 
+a. x3001
+b. x3002
+c. x2fff
+d. x3003
+
+Answer: b
+
+12. Which instruction performs the exact same function as JMP:
+ 
+a. BRnz
+b. BRnp
+c. BRnzp
+d. none
+ 
+Answer: d
+ 
+13. In a JSR instruction, what is the maximum offset you can jump to from the JSR instruction location:
+ 
+a. 511 words
+b. 1023 words
+c. 255 words
+d. 63 words
+ 
+Answer: a
+
+14. On execution of this program, the user inputs two numbers. Why do we need to add the value ASCII (xFFD0) to the numbers before adding them?
+
+.ORIG x3000
+TRAP x23
+LD R2, ASCII
+ADD R1, R2, R0
+TRAP x23
+ADD R0, R0, R2
+ADD R0, R0, R1
+ASCII .FILL xFFD0
+.END
+
+a. To strip off the ascii template, we need to add xFFD0 which is the negative of x0030 (ascii code for 0)
+b. The program is wrong. It does not add correctly
+c. To convert from hexadecimal to binary
+d. The numbers are in 2's complement form.
+
+Answer: a
+
+
+Fill in the Blanks
+-------------------------
+(Note: Blank is indicated by parentheses, which contains the answer)
+ 
+1. A (Library) is a collection of programs/functions that can be used by application programmers to perform frequent tasks.
+	  
+2. The instruction TRAP x21 loads the PC with the contents stored in memory location (x0021).
+
+3. The request made by a user program to access device registers is known as a (service/system) call.
+ 
+4. In the LC-3, Register (R7) is used by the TRAP instruction to store the address of the instruction following the TRAP instruction before loading the PC with the starting address of the service routine.
+
+5. The (assembler) produces an object module from the code written in the LC-3 Assembly Language.
+ 
+6. The (linker) combines one or more object modules to produce a single binary executable.
+ 
+7. The pseudo-op (.EXTERNAL) is used to include code from another object module and will be combined with the current module when the executable image is produced.
+ 
+8. The term (callee save) denotes the case where the called program saves the contents of registers whose contents will be changed during the invocation of the called program. 
+
+9. On completion of the standard LC-3 input service routine, register (R0) contains the ASCII code of the character typed in.
+ 
+10. The pseudo-op (.ORIG) followed by an address as the first instruction in a module instructs the assembler to start assembly of that module at that address.
+ 
+11. In the JSRR instruction, the maximum positive value of the 6 bit index field can be (31).
+
+12. A subroutine must end with the (RET) instruction.
+ 
+13. The (Trap Vector Table / System Control Block) is a sequence of memory locations which store the starting addresses of service routines.
+ 
+14. The (JMP) instruction can be used to unconditionally branch to a location which is not on the current page.
+ 
+15. If a subroutine needs to call another subroutine, it needs to save (R7) before making that call.
+ 
+16. The RET instruction has (0) operands.
+
+17. In the LC-3 output service routines, Register (R0) is used to pass values to the monitor's (data register).
+
+18. Bit 11 of the Jump to Subroutine instruction specifies which (addressing mode) to use to determine the target address.
+
+19. Instruction A is : 1100 0001 0100 0000
+      Instruction B is : 0100 0001 0100 0000
+      Instruction B does everything instruction A does, plus ( save the return address in R7).

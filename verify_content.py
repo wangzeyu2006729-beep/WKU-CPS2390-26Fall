@@ -74,8 +74,19 @@ def execute(memory, regs, pc, cc=2, limit=200, lea_sets_cc=True):
     raise AssertionError('Reference execution did not terminate')
 
 
-check(len(QS) == 314 and [q['id'] for q in DATA['questions']] == list(range(1, 315)), '314 stable unique labels and IDs')
-check(Counter(q['type'] for q in QS.values()) == {'tf': 110, 'mc': 93, 'fill': 111}, 'All source question types retained')
+check(len(QS) == 406 and [q['id'] for q in DATA['questions'] if q['chapter'] < 7] == list(range(1, 315)),
+      '406 bank questions with stable IDs for the original 314')
+check(Counter(q['type'] for q in QS.values()) == {'tf': 138, 'mc': 121, 'fill': 147}, 'All source question types retained')
+written = DATA['written_questions']
+check(len(written) == 89 and sorted(q['id'] for q in [*QS.values(), *written]) == list(range(1, 496)),
+      '89 written questions and 495 unique IDs across all sources')
+legacy = json.loads((ROOT / 'sources' / 'chapter-6-7-written.json').read_text())
+written_by_label = {q['label']: q for q in written}
+check(all(written_by_label[q['label']]['id'] == i for i, q in enumerate(legacy, 315)),
+      'All 17 previously published written question IDs retain their labels')
+check(DATA['coverage'] == {'testbank': [45, 52, 49, 51, 47, 30, 40, 45, 47],
+                          'assignment': [6, 6, 6, 6, 6, 6], 'problemset': [20, 11, 14, 8]},
+      'Coverage matches the original chapter banks and the numbered written sets')
 check(all(q['explanation'] and q['references'] and q['source_text'] and q['review_revision'] for q in QS.values() if q['chapter'] < 5), 'Chapters 1–5 retain explanation, evidence and provenance')
 check(all(len(q.get('option_explanations', [])) == len(q['options']) for q in QS.values() if q['type'] != 'fill' and q['chapter'] < 5), 'Chapters 1–5 retain all TF/MC option reasoning')
 check(all(q['answers'] == q['source_answer'] for q in QS.values() if q['type'] == 'fill'), 'All fill reference answers reviewed and retained')
@@ -95,7 +106,7 @@ for q in QS.values():
     assert q['answer'] == source_key, q['label']
     if q['chapter'] < 5:
         assert q['original_answer'] == source_key and q['text'] == q['original_text'] and q['options'] == q['original_options'], q['label']
-check(DATA['course']['answer_basis'] == 'source' and all(q['answer_basis'] == 'source' for q in QS.values()), 'Original TestBank keys are the only grading authority for all 314 questions')
+check(DATA['course']['answer_basis'] == 'source' and all(q['answer_basis'] == 'source' for q in QS.values()), 'Original TestBank keys are the grading authority for all 406 questions')
 check(all(q['text'] == q['original_text'] and q['options'] == q['original_options'] and q['answer'] == q['original_answer'] for q in QS.values() if q['chapter'] < 5), 'Chapters 1–5 original stems, options, machine code and keys retained without review overrides')
 audit = json.loads((ROOT / 'source-audit.json').read_text())
 for file in audit['files']:

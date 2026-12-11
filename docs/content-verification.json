@@ -1,21 +1,24 @@
 {
   "revision": "2026-10-22.2-source",
-  "questions": 314,
+  "questions": 406,
   "option_explanations": 458,
   "status_counts": {
     "reviewed": 215,
     "study_note": 25,
     "source_issue": 4,
-    "source_only": 70
+    "source_only": 162
   },
-  "passed": 47,
+  "passed": 52,
   "checks": [
-    "314 stable unique labels and IDs",
+    "406 bank questions with stable IDs for the original 314",
     "All source question types retained",
+    "89 written questions and 495 unique IDs across all sources",
+    "All 17 previously published written question IDs retain their labels",
+    "Coverage matches the original chapter banks and the numbered written sets",
     "Chapters 1–5 retain explanation, evidence and provenance",
     "Chapters 1–5 retain all TF/MC option reasoning",
     "All fill reference answers reviewed and retained",
-    "Original TestBank keys are the only grading authority for all 314 questions",
+    "Original TestBank keys are the grading authority for all 406 questions",
     "Chapters 1–5 original stems, options, machine code and keys retained without review overrides",
     "Raw source fingerprint: chap01tq.txt",
     "Raw source fingerprint: chap02tq.txt",
@@ -24,6 +27,8 @@
     "Raw source fingerprint: chap05tq.txt",
     "Raw source fingerprint: chap06tq.txt",
     "Raw source fingerprint: chap07tq.txt",
+    "Raw source fingerprint: chap08tq.txt",
+    "Raw source fingerprint: chap09tq.txt",
     "C2-TF03: 12-bit minus two",
     "C2-MC02/11: exhaustive 2–8-bit negative sums; carry does not imply signed overflow, zero can be an overflow result",
     "C2-MC03: both signed values equal minus 43",
