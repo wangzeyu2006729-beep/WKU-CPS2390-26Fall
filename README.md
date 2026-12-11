@@ -25,7 +25,7 @@ Click **查看中文释义** below a question to expand its Chinese meaning, inc
 
 The course name opens a compact dark course panel with the current course marked. Use arrow keys or Tab to move, Enter to follow a course, and Escape or an outside click to dismiss. Each course page retains its own independent learning records.
 
-Use the source selector to practice a single Assignment, Problem Set, or original TestBank chapter. Under **Assignment**, select **期中讲评** to practice MT-02 (decoding and a summation loop) and MT-03 (PC, IR, MAR, MDR, and register trace). MT-03 uses ten blanks reconstructed from the classroom review table. The course chapter selector filters by the topics in the lecture slides. Written questions support drafts, bookmarks, and completion tracking. Problem Set questions with supplied solutions support self-assessment.
+Use the source selector to practice a single Assignment, Problem Set, or original TestBank chapter. Under **Assignment**, select **期中讲评** to practice MT-02 (decoding and a summation loop) and MT-03 (PC, IR, MAR, MDR, and register trace). MT-03 uses ten blanks reconstructed from the classroom review table. The course chapter selector filters by the topics in the lecture slides. Written questions support drafts, bookmarks, and completion tracking. Submitting a written question marks it complete and immediately displays the reference answer. You can then self-assess. All 91 written questions have reference answers, including Assignments 1–6.
 
 ## Coverage
 
@@ -54,7 +54,7 @@ The source selector uses the TestBank's original 2nd-edition numbering. Course C
 
 ## LC-3 answer templates
 
-Open **LC-3 作答规范** for instruction forms, effective-address calculations, execution traces, and assembly notation. Related questions show the same decoding, trace, or assembly answer template in the question card. Written questions can insert the applicable templates into an empty draft. MT-02 and MT-03 use these layouts in their reference answers.
+Open **LC-3 作答规范** for instruction forms, effective-address calculations, execution traces, and assembly notation. Related questions show the same decoding, trace, or assembly answer template in the question card. Written questions can insert the applicable templates into an empty draft. All 85 related questions use the applicable layouts in their worked references. Original TestBank grading keys and supplied Problem Set solutions remain available. The maintained answer sheet is [sources/reference-answers.md](sources/reference-answers.md).
 
 ## Practice controls
 

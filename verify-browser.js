@@ -91,7 +91,9 @@ async page => {
  await page.reload();
  assert(await page.locator('#written-draft').inputValue()==='LOOP    LDR R0, R3, #-1'&&await page.locator('#bookmark').getAttribute('aria-pressed')==='true','Written draft and bookmark survive refresh');
  await page.locator('#submit').click();
- assert(await page.locator('#map .completed').count()===1&&await page.locator('#wrong-count').textContent()==='0'&&await page.locator('#accuracy').textContent()==='正确率 —','Assignment completion is excluded from accuracy and wrong count');
+ assert(await page.locator('#answer-feedback .worked-reference').isVisible()&&await page.locator('#map .completed').count()===1&&await page.locator('#accuracy').textContent()==='正确率 —','Assignment submission shows its answer and counts as completed before optional self-assessment');
+ await page.reload();
+ assert(await page.locator('#answer-feedback .worked-reference').isVisible()&&await page.locator('#written-draft').inputValue()==='LOOP    LDR R0, R3, #-1','Completed assignments retain the draft and show the new answer after reload');
  await page.locator('#source-select').selectOption('problemset-3');
  assert((await read()).order.length===14&&await page.locator('.explanation').count()===0,'Problem set filter includes all 14 original exercises and hides the teacher answer');
  await page.locator('#search').fill('PS3-02');
@@ -118,7 +120,7 @@ async page => {
  await page.locator('.lc3-template summary').click();
  assert(await page.locator('#insert-lc3-template').isDisabled()&&await page.locator('#written-draft').inputValue()==='My own trace','The template cannot replace an existing draft');
  await page.locator('#submit').click();
- assert((await page.locator('.explanation').textContent()).includes('x3007 + x00FA = x3101'),'Lecture reference shows the worked effective address');
+ assert((await page.locator('.explanation').textContent()).includes('M[x3007+x00FA] = M[x3101]'),'Lecture reference shows the worked effective address');
  await page.locator('#self-correct').click();
  await page.locator('#next').click();
  assert(await page.locator('.question-id strong').textContent()==='MT-03'&&await page.locator('.midterm-blank').count()===10,'Problem 3 is a ten-blank register-trace exercise');
@@ -128,6 +130,15 @@ async page => {
  await page.locator('#search').fill('C5-MC18');
  assert(await page.locator('.lc3-template').count()===1&&await page.locator('#insert-lc3-template').count()===0,'An existing related TestBank question shows read-only templates');
  await reset();
+ async function verifyWorkedTables(q){
+  if(!q.worked_reference)return;
+  const formats=await page.locator('#answer-feedback .worked-reference table[data-solution-format]').evaluateAll(
+   tables=>[...new Set(tables.map(table=>table.dataset.solutionFormat))].sort());
+  const expected=(q.lc3_templates||[]).filter(type=>type==='decode'||type==='trace').sort();
+  if(!await page.locator('#answer-feedback .worked-reference').isVisible()||formats.join()!==expected.join()){
+   throw new Error(`Worked answer formats mismatch for ${q.label}`);
+  }
+ }
  for(const q of data.questions){
   if(q.type==='fill'){
    await page.locator('#submit').click();
@@ -138,6 +149,7 @@ async page => {
    await page.locator(`[data-choice="${q.answer}"]`).click();await page.locator('#submit').click();
    if(await page.locator('.option.correct').getAttribute('data-choice')!==q.answer)throw new Error(`Grading mismatch ${q.label}`);
   }
+  await verifyWorkedTables(q);
   if((await page.locator('.answer-reason').allTextContents()).join('')!==q.explanation)throw new Error(`Explanation mismatch ${q.label}`);
   if(q.option_explanations){
    const notes=await page.locator('.option-analysis li').allTextContents();
@@ -150,11 +162,12 @@ async page => {
  for(const q of written){
   assert(await page.locator('.question-id strong').textContent()===q.label,`Written question in sequence ${q.label}`);
   await page.locator('#submit').click();
-  if(q.reference)await page.locator('#self-correct').click();
+  if(!await page.locator('#answer-feedback .written-content').first().isVisible())throw new Error(`No answer rendered for ${q.label}`);
+  await verifyWorkedTables(q);
+  await page.locator('#self-correct').click();
   await page.locator('#submit').click();
  }
- const graded=data.questions.length+written.filter(q=>q.reference).length;
- assert(await page.locator('#coverage').textContent()==='100'&&await page.locator('#correct-stat').textContent()===String(graded),'Full completion covers every question and grades those with answers');
+ assert(await page.locator('#coverage').textContent()==='100'&&await page.locator('#correct-stat').textContent()===String(total),'Every question reveals its answer and can be graded or self-assessed');
  assert(await page.locator('#summary-dialog').isVisible()&&(await page.locator('.summary-number').textContent()).includes(String(total)),'End-of-round summary includes all questions');
  await page.locator('#summary-next').click();
  assert((await read()).retry.length===total&&(await read()).revealed.length===0,'Restart hides all answers, including fill references');
@@ -168,7 +181,7 @@ async page => {
   for(const label of ['C1-TF01','C5-MC01','C1-FB03','C5-MC20','A2-01','A5-01','A6-04','PS3-02','C9-TF04','MT-02','MT-03']){
    await page.locator('#search').fill(label);
    const q=[...data.questions,...written].find(q=>q.label===label);
-   if(q.type==='fill'){await page.locator('#submit').click();await page.locator('#self-correct').click();}else if(q.type==='written'){await page.locator('#submit').click();if(q.reference)await page.locator('#self-correct').click();}else {await page.locator(`[data-choice="${q.answer}"]`).click();await page.locator('#submit').click();}
+   if(q.type==='fill'||q.type==='written'){await page.locator('#submit').click();await page.locator('#self-correct').click();}else {await page.locator(`[data-choice="${q.answer}"]`).click();await page.locator('#submit').click();}
    assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth)),`${label} fits ${width}px width`);
    await page.locator('#retry-current').count()&&await page.locator('#retry-current').click();
   }

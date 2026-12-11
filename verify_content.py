@@ -94,6 +94,16 @@ check([(q['id'], q['label']) for q in midterm] == [(496, 'MT-02'), (497, 'MT-03'
       'The two midterm additions are grouped under Assignment and use all three LC-3 templates')
 
 mt2, mt3 = midterm
+all_questions = DATA['questions'] + written
+tagged = [q for q in all_questions if q.get('lc3_templates')]
+check(len(tagged) == 85 and all(q.get('worked_reference') for q in tagged),
+      'All 85 LC-3 questions have a formatted worked reference')
+check(all(q.get('reference') or q.get('worked_reference') for q in written),
+      'Each of the 91 written questions has a reference answer')
+for q in tagged:
+    table_formats = set(re.findall(r'data-solution-format="(decode|trace)"', q['worked_reference']))
+    assert table_formats == set(q['lc3_templates']) & {'decode', 'trace'}, q['label']
+check(True, 'Every tagged decoding or execution-trace answer contains its corresponding reference table')
 sum_program = {int(address, 16): int(bits.replace(' ', ''), 2)
                for address, bits in re.findall(r'<td>x([0-9A-F]{4})</td><td>([01 ]+)</td>', mt2['prompt'])}
 assert set(sum_program) == set(range(0x3000, 0x3008))

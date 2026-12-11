@@ -7,6 +7,7 @@ import json
 import re
 from practice_ui import prepare_ui
 from reviewed_answers import apply_review, REVISION
+from reference_answers import add_reference_answers
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = ROOT / 'sources'
@@ -165,6 +166,7 @@ def parse():
         for label in labels:
             questions_by_label[label].setdefault('lc3_templates', []).append(key)
     data['lc3_templates'] = templates
+    add_reference_answers(SOURCES / 'reference-answers.md', all_questions)
     prepare_ui(ROOT, data)
     (ROOT / 'questions.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
     (ROOT / 'source-audit.json').write_text(json.dumps(

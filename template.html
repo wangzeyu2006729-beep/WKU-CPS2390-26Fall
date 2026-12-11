@@ -60,6 +60,13 @@
 .lc3-conventions th,.lc3-conventions td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 .lc3-conventions th{font-weight:600}
 .midterm-blank{color:var(--muted);letter-spacing:.1em}
+.worked-reference th,.worked-reference td{white-space:normal}
+.worked-reference table{min-width:max-content}
+.worked-reference th,.worked-reference td{max-width:29ch}
+.worked-reference .answer-table-tip{display:none;color:var(--muted);font-size:11px}
+@media(max-width:700px){.worked-reference .answer-table-tip{display:block}}
+.original-reference{margin-top:14px}
+.original-reference summary{color:var(--muted);cursor:pointer;font-size:12px}
 @media(max-width:420px){.topbar{gap:8px}.topbar-actions{gap:6px}.topbar-actions .text-btn{font-size:11px}}
 __PRACTICE_STYLES__
 </style>
@@ -127,7 +134,7 @@ __COURSE_HEADER__
  <table class="coverage-table" aria-label="各来源题数"><thead><tr><th scope="col">来源</th><th scope="col">题数</th></tr></thead></table>
  <div class="dialog-actions"><button class="primary" data-close="coverage-dialog">返回练习</button></div>
 </dialog>
-<dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">练习说明</h2><p>WKU · CPS2390 · Qixia Zhang · 26Fall。收录 Patt/Patel 第二版 TestBank 第 1–9 章、Assignment 1–6、Assignment 下的两道期中讲评题，以及 Problem Set 1–4，共 __COUNT_TOTAL__ 题。来源下拉框按原题单编号，课程章节下拉框按授课主题筛选。第二版题库第 8 章的 I/O 对应课程第 9 章，题库第 9 章的子程序和 TRAP 分别对应课程第 8、9 章。</p><ul><li>TestBank 第 1–7 章可点击题干下方「查看中文释义」可展开题干与选项的中文意思；可随时收起，不影响作答。展开状态按题目保存在此浏览器。</li><li>点击顶部课程名称切换课程；菜单支持方向键、Enter、Tab 和 Escape。</li><li>判断题和选择题：选择选项后确认，按原始 TestBank 答案判分，并显示题库答案。Chapters 1–5 提供逐题中文讲解。部分题有 5–7 个选项。</li><li>填空题：可先输入各空答案，查看参考答案，再点击「答对了」或「需巩固」完成自评。未自评时不会计入完成进度。</li><li>题号包含章节和题型，如 C1-MC01。TF 为判断、MC 为选择、FB 为填空。原文重复题号加 b，跳号保留，不补造题目。</li><li>主观题可保存草稿。Problem Set 的参考答案可展开并用于自评，Assignment 可标记完成。TestBank 的题干、选项、机器码和判分答案均以原题库为准。概念疑点与版本约定只在讲解中注明。旧记录会恢复按原题库答案判分，作答记录和收藏保留。</li></ul><p>快捷键：1–7 或 A–G 选择，Enter 确认，左右方向键切题，S 收藏。填空框中的 Enter 用于查看参考答案。</p><p>记录只保存在当前浏览器，不上传、不与其他人共享。MATH3700 与 CPS2390 使用独立记录。清除浏览数据会清除进度。下载此 HTML 可离线练习；顶部课程切换需要联网。</p><p>这是独立复习工具；题库版权归原作者，教师与学期信息由使用者提供。讲解为独立整理，未声称经教师审定。TestBank 按第二版原键判分。课程题按课件和第三版教材理解。</p><div class="dialog-actions"><button id="help-reset" class="secondary">清空记录</button><button class="primary" data-close="help-dialog">继续练习</button></div></dialog>
+<dialog id="help-dialog" aria-labelledby="help-title"><h2 id="help-title">练习说明</h2><p>WKU · CPS2390 · Qixia Zhang · 26Fall。收录 Patt/Patel 第二版 TestBank 第 1–9 章、Assignment 1–6、Assignment 下的两道期中讲评题，以及 Problem Set 1–4，共 __COUNT_TOTAL__ 题。来源下拉框按原题单编号，课程章节下拉框按授课主题筛选。第二版题库第 8 章的 I/O 对应课程第 9 章，题库第 9 章的子程序和 TRAP 分别对应课程第 8、9 章。</p><ul><li>TestBank 第 1–7 章可点击题干下方「查看中文释义」可展开题干与选项的中文意思；可随时收起，不影响作答。展开状态按题目保存在此浏览器。</li><li>点击顶部课程名称切换课程；菜单支持方向键、Enter、Tab 和 Escape。</li><li>判断题和选择题：选择选项后确认，按原始 TestBank 答案判分，并显示题库答案。Chapters 1–5 提供逐题中文讲解。部分题有 5–7 个选项。</li><li>填空题：可先输入各空答案，查看参考答案，再点击「答对了」或「需巩固」完成自评。未自评时不会计入完成进度。</li><li>题号包含章节和题型，如 C1-MC01。TF 为判断、MC 为选择、FB 为填空。原文重复题号加 b，跳号保留，不补造题目。</li><li>主观题可保存草稿，点击「完成并查看参考答案」后显示解答，可继续自评。机器码解码与执行追踪题的整理答案使用对应表格。TestBank 的题干、选项、机器码和判分答案均以原题库为准。概念疑点与版本约定只在讲解中注明。旧记录会恢复按原题库答案判分，作答记录和收藏保留。</li></ul><p>快捷键：1–7 或 A–G 选择，Enter 确认，左右方向键切题，S 收藏。填空框中的 Enter 用于查看参考答案。</p><p>记录只保存在当前浏览器，不上传、不与其他人共享。MATH3700 与 CPS2390 使用独立记录。清除浏览数据会清除进度。下载此 HTML 可离线练习；顶部课程切换需要联网。</p><p>这是独立复习工具；题库版权归原作者，教师与学期信息由使用者提供。讲解为独立整理，未声称经教师审定。TestBank 按第二版原键判分。课程题按课件和第三版教材理解。</p><div class="dialog-actions"><button id="help-reset" class="secondary">清空记录</button><button class="primary" data-close="help-dialog">继续练习</button></div></dialog>
 <dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">清空学习记录？</h2><p>将清除此浏览器中 CPS2390 的答题、自评、错题、收藏与位置。MATH3700 记录不受影响。此操作无法撤销。</p><div class="dialog-actions"><button class="secondary" data-close="reset-dialog">保留记录</button><button id="confirm-reset" class="primary">确认清空</button></div></dialog>
 <dialog id="summary-dialog" aria-labelledby="summary-title"><h2 id="summary-title">本轮练习</h2><div id="summary-body"></div><div class="dialog-actions"><button class="secondary" data-close="summary-dialog">返回题目</button><button id="summary-next" class="primary">继续未答</button></div></dialog>
 <script id="quiz-data" type="application/json">__QUIZ_DATA__</script>
@@ -205,17 +212,29 @@ function matches(q){
 }
 function inMode(q){return state.mode==='wrong'?state.answers[q.id]?.correct===false:state.mode==='saved'?state.favorites.includes(q.id):true;}
 function queue({fresh=false}={}){let ids=questions.filter(matches).filter(inMode).map(q=>q.id);state.order=state.mode==='random'?shuffle(ids):ids;state.index=0;if(fresh||state.mode==='wrong'||state.mode==='random'){state.revealed=state.revealed.filter(id=>!ids.includes(id));state.retry=Array.from(new Set([...state.retry,...ids]));for(const id of ids)delete state.drafts[id];}save();render();}
-function go(index){state.index=Math.max(0,Math.min(index,state.order.length-1));save();render();if(window.innerWidth<701)$('question').scrollIntoView({block:'start',behavior:'auto'});}
+function go(index){const leavingAnswer=Boolean($('answer-feedback'));state.index=Math.max(0,Math.min(index,state.order.length-1));save();render();if(leavingAnswer||window.innerWidth<701)$('question').scrollIntoView({block:'start',behavior:'auto'});}
 function choose(letter){const q=current();if(!q||!isChoice(q)||isChecked(q.id)||!'ABCDEFG'.slice(0,q.options.length).includes(letter))return;state.drafts[q.id]=letter;save();document.querySelectorAll('[data-choice]').forEach(b=>{b.classList.toggle('selected',b.dataset.choice===letter);b.setAttribute('aria-pressed',b.dataset.choice===letter);});$('submit').disabled=false;document.querySelector('.hint').textContent=`已选择 ${letter}，确认后查看解析`;document.querySelector(`[data-choice="${letter}"]`).focus({preventScroll:true});}
 function submit(){
  const q=current();if(!q)return;
  if(isChecked(q.id)){advance();return;}
- if(q.type==='fill'||q.reference){state.revealed=Array.from(new Set([...state.revealed,q.id]));save();render();return;}
- if(q.type==='written'){recordAnswer({choice:'written',given:state.drafts[q.id]||''});return;}
- const choice=state.drafts[q.id];if(choice)recordAnswer({choice,correct:choice===q.answer,review_revision:q.review_revision});
+ if(q.type==='fill'){
+  state.revealed=Array.from(new Set([...state.revealed,q.id]));save();render();
+ }else if(q.type==='written'){
+  recordAnswer({choice:'written',given:state.drafts[q.id]||''});
+ }else{
+  const choice=state.drafts[q.id];if(!choice)return;
+  recordAnswer({choice,correct:choice===q.answer,review_revision:q.review_revision});
+ }
+ $('answer-feedback')?.scrollIntoView({block:'start'});
 }
 function selfGrade(correct){
- const q=current();if(!q||!state.revealed.includes(q.id)||isChecked(q.id))return;
+ const q=current();if(!q)return;
+ if(q.type==='written'&&isChecked(q.id)){
+  const answer=state.answers[q.id];
+  if(typeof answer.correct!=='boolean'){answer.correct=correct;save();render();}
+  return;
+ }
+ if(!state.revealed.includes(q.id)||isChecked(q.id))return;
  recordAnswer({choice:'self',correct,given:state.drafts[q.id]||(q.type==='fill'?[]:'')});
 }
 function recordAnswer(result){
@@ -250,13 +269,16 @@ function bindCard(checked){
 }
 function renderWrittenQuestion(q){
  const checked=isChecked(q.id),answer=state.answers[q.id],saved=state.favorites.includes(q.id);
- const revealed=Boolean(q.reference)&&(checked||state.revealed.includes(q.id));
+ const revealed=checked||state.revealed.includes(q.id);
+ const graded=checked&&typeof answer.correct==='boolean';
  const tag=`${questionSource(q)} · 课程 Ch. ${q.chapters.join(' / ')}${q.points?` · ${q.points} 分`:''}`;
- const referenceLabel=isMidterm(q)?'讲评参考答案':'教师参考答案';
- const feedback=revealed?`<section class="explanation ${checked&&!answer.correct?'wrong':''}" aria-live="polite">
-   <div class="feedback-title">${checked?(answer.correct?'已自评 · 答对了':'已自评 · 需巩固'):referenceLabel}</div>
-   <div class="written-content" lang="${isMidterm(q)?'zh-CN':'en'}">${q.reference}</div>
-   ${checked?'':'<div class="self-grade"><button id="self-correct" class="primary">答对了</button><button id="self-wrong" class="secondary">需巩固</button></div>'}
+ const referenceLabel=isMidterm(q)?'讲评参考答案':q.worked_reference?'整理参考答案':'教师参考答案';
+ const original=q.worked_reference&&q.reference&&q.source==='problemset'
+  ?`<details class="original-reference"><summary>查看原参考答案</summary><div class="written-content" lang="en">${q.reference}</div></details>`:'';
+ const feedback=revealed?`<section id="answer-feedback" class="explanation ${graded&&!answer.correct?'wrong':''}" aria-live="polite">
+   <div class="feedback-title">${graded?(answer.correct?'已自评 · 答对了':'已自评 · 需巩固'):referenceLabel}</div>
+   ${q.worked_reference?workedReference(q):`<div class="written-content" lang="en">${q.reference}</div>`}${original}
+   ${graded?'':'<div class="self-grade"><button id="self-correct" class="primary">答对了</button><button id="self-wrong" class="secondary">需巩固</button></div>'}
   </section>`:'';
  const draft=checked?answer.given:state.drafts[q.id];
  $('question').innerHTML=questionHeader(q,saved,tag)
@@ -265,7 +287,7 @@ function renderWrittenQuestion(q){
    <div class="written-content" lang="en">${q.prompt}</div>
    ${questionTemplates(q,!checked&&!revealed)}
    <label class="written-draft">作答草稿（可选）<textarea id="written-draft" spellcheck="false" ${checked||revealed?'readonly':''}>${escapeHTML(draft||'')}</textarea></label>${feedback}`
-   +cardFooter(checked,revealed?'请完成自评':'',q.reference?`查看${referenceLabel}`:'标记完成',revealed&&!checked?'hidden':'');
+   +cardFooter(checked,revealed?'请完成自评':'',`完成并查看${referenceLabel}`,revealed&&!checked?'hidden':'');
  bindCard(checked);
  const field=$('written-draft'),insert=$('insert-lc3-template');
  field.oninput=()=>{state.drafts[q.id]=field.value;if(insert)insert.disabled=Boolean(field.value);save();};
@@ -279,11 +301,16 @@ function renderWrittenQuestion(q){
   };
  }
 }
+function workedReference(q){
+ if(!q.worked_reference)return '';
+ const tip=q.worked_reference.includes('<table')?'<p class="answer-table-tip">表格可横向滑动</p>':'';
+ return `<div class="written-content worked-reference" lang="zh-CN">${tip}${q.worked_reference}</div>`;
+}
 function renderQuestion(){const q=current();if(!q){const title=state.query?'没有找到匹配的题目':state.mode==='wrong'?'这里暂时没有错题':state.mode==='saved'?'这里还没有收藏':'当前筛选下没有题目';$('question').innerHTML=`<div class="empty">${icon('book')}<h2>${title}</h2><p>试试 C1-MC01、关键词，或切换题型与章节。</p><button class="primary" id="empty-back">回到全部题目</button></div>`;$('empty-back').onclick=()=>{state.mode='all';state.bank='all';state.source='all';state.chapter='all';state.query='';$('search').value='';queue();};return;}
  if(q.type==='written'){renderWrittenQuestion(q);return;}
  const checked=isChecked(q.id),answer=state.answers[q.id],fill=q.type==='fill',revealed=fill&&(checked||state.revealed.includes(q.id)),saved=state.favorites.includes(q.id),selected=checked?answer.choice:state.drafts[q.id];
  const body=fill?`<div class="fill-fields">${q.answers.map((_,i)=>`<label class="fill-label"><span>第 ${i+1} 空</span><input data-blank="${i}" type="text" autocomplete="off" spellcheck="false" aria-label="第 ${i+1} 空" placeholder="输入你的答案（可选）" value="${escapeHTML((checked?answer.given:state.drafts[q.id])?.[i]||'')}" ${revealed?'readonly':''}></label>`).join('')}</div><p class="fill-hint">填空题自行核对参考答案；完成自评后计入进度。</p>`:`<div class="options" role="group" aria-labelledby="question-stem">${q.options.map((text,i)=>{const letter='ABCDEFG'[i],correct=checked&&letter===q.answer,wrong=checked&&selected===letter&&!answer.correct;return `<button class="option ${!checked&&selected===letter?'selected':''} ${correct?'correct':''} ${wrong?'incorrect':''}" data-choice="${letter}" aria-pressed="${selected===letter}" ${checked?'disabled':''}><span class="letter">${letter}</span><span class="option-copy">${optionContent(q,text,i)}</span>${correct?'<span class="result-icon" aria-label="题库答案">✓</span>':wrong?'<span class="result-icon" aria-label="与题库答案不同">×</span>':''}</button>`;}).join('')}</div>`;
- const feedback=(checked||revealed)?`<section class="explanation ${checked&&!answer.correct?'wrong':''}" aria-live="polite"><div class="feedback-title">${icon(checked&&answer.correct?'check':'bulb')}${fill?(checked?(answer.correct?'已自评：答对了':'已自评：需巩固'):'参考答案'):(answer.correct?'与题库答案一致':`题库答案：${q.answer}`)}</div>${fill?`<ol class="reference-answers">${q.answers.map(a=>`<li>${escapeHTML(a)}</li>`).join('')}</ol>`:`<p>题库答案：${q.answer} · ${escapeHTML(q.options['ABCDEFG'.indexOf(q.answer)])}</p>`}${q.explanation?`<h3 class="analysis-heading">解题思路</h3><p class="answer-reason">${format(q.explanation)}</p>`:''}${q.option_explanations?`<h3 class="analysis-heading">逐项分析</h3><ol class="option-analysis">${q.option_explanations.map((reason,i)=>`<li class="${'ABCDEFG'[i]===q.answer?'is-answer':''}"><span class="analysis-label">${'ABCDEFG'[i]} · ${'ABCDEFG'[i]===q.answer?'题库应选':'题库不选'}${checked&&answer.choice==='ABCDEFG'[i]?' · 你的选择':''}</span>${format(reason)}</li>`).join('')}</ol>`:''}${q.review_note?`<div class="review-note"><strong>${q.review_status==='source_issue'?'题库答案与概念补充':'题意与模型说明'}</strong><br>${escapeHTML(q.review_note)}</div>`:''}${answer?.regraded?'<div class="regrade-note">此记录现按原始 TestBank 答案判分；原提交选项与作答次数已保留。</div>':''}${q.note?`<div class="source-note">${escapeHTML(q.note)}</div>`:''}${q.references?`<div class="source-note"><strong>讲解参考</strong>${escapeHTML(q.references)}<p>讲解版本 ${escapeHTML(q.review_revision)}。</p></div>`:''}<details class="source-note source-original"><summary>查看原文答案标记</summary><p>${escapeHTML(q.source_file)} · ${types[q.type]}第 ${q.source_number} 题${q.source_occurrence>1?'（同号第 '+q.source_occurrence+' 条）':''}</p><p class="original-text" lang="en">${escapeHTML(q.source_text)}</p></details>${fill&&!checked?'<div class="self-grade"><button id="self-correct" class="primary">答对了</button><button id="self-wrong" class="secondary">需巩固</button></div>':''}</section>`:'';
+ const feedback=(checked||revealed)?`<section id="answer-feedback" class="explanation ${checked&&!answer.correct?'wrong':''}" aria-live="polite"><div class="feedback-title">${icon(checked&&answer.correct?'check':'bulb')}${fill?(checked?(answer.correct?'已自评：答对了':'已自评：需巩固'):'参考答案'):(answer.correct?'与题库答案一致':`题库答案：${q.answer}`)}</div>${fill?`<ol class="reference-answers">${q.answers.map(a=>`<li>${escapeHTML(a)}</li>`).join('')}</ol>`:`<p>题库答案：${q.answer} · ${escapeHTML(q.options['ABCDEFG'.indexOf(q.answer)])}</p>`}${workedReference(q)}${q.explanation?`<h3 class="analysis-heading">解题思路</h3><p class="answer-reason">${format(q.explanation)}</p>`:''}${q.option_explanations?`<h3 class="analysis-heading">逐项分析</h3><ol class="option-analysis">${q.option_explanations.map((reason,i)=>`<li class="${'ABCDEFG'[i]===q.answer?'is-answer':''}"><span class="analysis-label">${'ABCDEFG'[i]} · ${'ABCDEFG'[i]===q.answer?'题库应选':'题库不选'}${checked&&answer.choice==='ABCDEFG'[i]?' · 你的选择':''}</span>${format(reason)}</li>`).join('')}</ol>`:''}${q.review_note?`<div class="review-note"><strong>${q.review_status==='source_issue'?'题库答案与概念补充':'题意与模型说明'}</strong><br>${escapeHTML(q.review_note)}</div>`:''}${answer?.regraded?'<div class="regrade-note">此记录现按原始 TestBank 答案判分；原提交选项与作答次数已保留。</div>':''}${q.note?`<div class="source-note">${escapeHTML(q.note)}</div>`:''}${q.references?`<div class="source-note"><strong>讲解参考</strong>${escapeHTML(q.references)}<p>讲解版本 ${escapeHTML(q.review_revision)}。</p></div>`:''}<details class="source-note source-original"><summary>查看原文答案标记</summary><p>${escapeHTML(q.source_file)} · ${types[q.type]}第 ${q.source_number} 题${q.source_occurrence>1?'（同号第 '+q.source_occurrence+' 条）':''}</p><p class="original-text" lang="en">${escapeHTML(q.source_text)}</p></details>${fill&&!checked?'<div class="self-grade"><button id="self-correct" class="primary">答对了</button><button id="self-wrong" class="secondary">需巩固</button></div>':''}</section>`:'';
  const tag=q.chapters?`${questionSource(q)} · 课程 Ch. ${q.chapters.join(' / ')}`:`Chapter ${q.chapter+1} · ${chapters[q.chapter].name}`;
  const edition=q.chapter===8&&/\bTRAP\b|trap vector|service routine/i.test(q.text)
   ?'<p class="edition-note">此题按第二版原题库作答。课程第 9 章的 TRAP 将 PC 和 PSR 压入系统栈，以 RTI 返回。</p>':'';

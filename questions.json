@@ -6861,6 +6861,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">取指</th><th scope=\"col\">执行阶段</th><th scope=\"col\">内存访问次数</th></tr></thead><tbody><tr><td>LDR</td><td>从内存读机器码</td><td>再从 M[BaseR+offset6] 读操作数</td><td>2</td></tr><tr><td>JMP R3</td><td>从内存读机器码</td><td>PC ← R3</td><td>1</td></tr></tbody></table></div><p>题设内存访问显著更慢，选 B。</p>",
       "zh": {
         "text": "若存储器访问耗时是寄存器访问的 100 倍，则 LDR 相比 JMP R3 所需机器周期如何？",
         "options": [
@@ -8284,6 +8285,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">PC</th><th scope=\"col\">条件或操作</th></tr></thead><tbody><tr><td>取指前</td><td>x4000</td><td>例如当前指令为 JMP R3</td></tr><tr><td>取指后</td><td>x4001</td><td>PC 先自增</td></tr><tr><td>执行后</td><td>x5000</td><td>若 R3=x5000，JMP 将它写入 PC</td></tr></tbody></table></div><p>原判断为 True。</p>",
       "zh": {
         "text": "若正在处理 x4000 地址处的指令，下一条指令有可能位于 x5000。",
         "options": [
@@ -8667,6 +8669,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>xF011</td><td>1110 111 000000000</td><td>LEA R7, #0</td><td>R7 ← xF012</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">PC</th><th scope=\"col\">R7</th><th scope=\"col\">NZP</th></tr></thead><tbody><tr><td>LEA 执行后</td><td>xF012</td><td>xF012</td><td>100（课件与第二版约定）</td></tr></tbody></table></div><p>原题按 LEA 更新 NZP 判 True。第三版 LEA 保持原 NZP。</p>",
       "zh": {
         "text": "位于地址 0xF011 的指令 1110111000000000 执行后会设置 N 条件码。",
         "options": [
@@ -8713,6 +8716,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">指令字段</th><th scope=\"col\">增量 PC</th><th scope=\"col\">可达下界</th></tr></thead><tbody><tr><td>x5200</td><td>BR 的 signed PCoffset9 最小为 −256</td><td>x5201</td><td>x5101</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">目标</th><th scope=\"col\">所需偏移</th><th scope=\"col\">可行性</th></tr></thead><tbody><tr><td>x5000</td><td>x5000 − x5201 = −513</td><td>超出 9 位有符号范围，不能跳到此处</td></tr></tbody></table></div><p>原判断为 False。</p>",
       "zh": {
         "text": "位于 0x5200 的条件分支指令能够把 PC 改为 0x5000。",
         "options": [
@@ -8969,6 +8973,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">ST 阶段</th><th scope=\"col\">写入 MDR 的值</th><th scope=\"col\">下一次访存</th></tr></thead><tbody><tr><td>取指</td><td>当前指令的机器码</td><td>已从指令地址读取</td></tr><tr><td>存数据</td><td>源寄存器内容</td><td>写入 PC-relative 目标</td></tr></tbody></table></div><p>MDR 至少被装入两次，原判断为 True。</p>",
       "zh": {
         "text": "在 ST 指令的整个指令周期中，LC-3 数据通路的 MDR 至少被写入两次，参见教材图 5.9。",
         "options": [
@@ -9026,6 +9031,7 @@
       "lc3_templates": [
         "decode"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">候选</th><th scope=\"col\">地址或操作数形式</th><th scope=\"col\">离指令 1000 个位置可达？</th></tr></thead><tbody><tr><td>ADD</td><td>寄存器或 imm5</td><td>不作存储器寻址</td></tr><tr><td>LD / LEA</td><td>自增 PC + SEXT(PCoffset9)</td><td>需要 +999，超出范围</td></tr><tr><td>STR</td><td>BaseR + SEXT(offset6)</td><td>可令 BaseR 直接指向目标，offset6=0</td></tr></tbody></table></div><p>选 C。</p>",
       "zh": {
         "text": "哪条指令能够引用距该指令 1000 个位置的存储位置？",
         "options": [
@@ -9132,6 +9138,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">项与地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>i · x3011</td><td>x0E5C</td><td>BRnzp #92</td><td>PC ← x3012+x005C = x306E</td></tr><tr><td>ii · x306D</td><td>x006E</td><td>BR 字段 n=z=p=0</td><td>机器码的条件掩码为空，不会跳</td></tr><tr><td>iii · x306D</td><td>xA66E</td><td>LDI R3, #110</td><td>R3 ← M[M[x30DC]]，不改变已自增的 PC</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">项</th><th scope=\"col\">取指后 PC</th><th scope=\"col\">执行后 PC</th></tr></thead><tbody><tr><td>i</td><td>x3012</td><td>x306E</td></tr><tr><td>ii</td><td>x306E</td><td>x306E</td></tr><tr><td>iii</td><td>x306E</td><td>x306E</td></tr></tbody></table></div><p>三种都到 x306E，选 D。第 ii 项的原机器码与汇编中不带后缀的 BR 不同。</p>",
       "zh": {
         "text": "分别执行上方列出的 i、ii、iii 三条指令，哪些执行后的 PC 为 0x306E？指令机器码与所在地址见英文题干。",
         "options": [
@@ -9235,6 +9242,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">取指读</th><th scope=\"col\">数据读</th><th scope=\"col\">数据写</th></tr></thead><tbody><tr><td>LDR</td><td>1</td><td>1</td><td>0</td></tr><tr><td>STI</td><td>1</td><td>1（读指针）</td><td>1</td></tr><tr><td>LEA</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div><p>题目包括取指，所以每条都访问内存，选 D。</p>",
       "zh": {
         "text": "哪条 LC-3 指令在整个指令周期中都不访问存储器？",
         "options": [
@@ -9288,6 +9296,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">取指后的操作数来源</th></tr></thead><tbody><tr><td>LDR</td><td>从 M[BaseR+SEXT(offset6)] 读</td></tr><tr><td>LDI</td><td>先读指针，再从指针地址读数据</td></tr><tr><td>LEA</td><td>直接计算 PC-relative 地址写 DR</td></tr></tbody></table></div><p>只问数据操作数阶段，选 C。</p>",
       "zh": {
         "text": "哪条 LC-3 指令不通过访问存储器来取得操作数？",
         "options": [
@@ -9344,6 +9353,7 @@
       "lc3_templates": [
         "decode"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">项</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>i</td><td>x1D60</td><td>ADD R6, R5, #0</td><td>R6 ← R5</td></tr><tr><td>ii</td><td>x5D7F</td><td>AND R6, R5, #-1</td><td>R6 ← R5 AND xFFFF = R5</td></tr><tr><td>iii</td><td>x9D7F</td><td>NOT R6, R5</td><td>R6 ← ¬R5</td></tr></tbody></table></div><p>i 和 ii 实现复制，选 C。</p>",
       "zh": {
         "text": "上方列出的 i、ii、iii 中，哪些指令把 R5 的值复制到 R6？机器码见英文题干。",
         "options": [
@@ -9508,6 +9518,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3050</td><td>x0201</td><td>BRp #1</td><td>P=1 时跳至 x3052</td></tr><tr><td>x3051</td><td>x5020</td><td>AND R0, R0, #0</td><td>清 R0，但本次跳过</td></tr><tr><td>x3052</td><td>x1021</td><td>ADD R0, R0, #1</td><td>R0 加 1 并更新 NZP</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">PC</th><th scope=\"col\">R0 / NZP</th></tr></thead><tbody><tr><td>BRp 执行后</td><td>x3052</td><td>R0 未知，NZP 仍为 001</td></tr><tr><td>ADD 执行后</td><td>x3053</td><td>R0+1 的结果未知，NZP 无法确定</td></tr></tbody></table></div><p>选 D。</p>",
       "zh": {
         "text": "执行上方指令序列前，N=0、Z=0、P=1。序列执行后条件码是什么？地址和机器码见英文题干。",
         "options": [
@@ -9712,6 +9723,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x5F55</td><td>0000 101 100000000</td><td>BRnp #-256</td><td>N 或 P 为 1 时，PC ← x5F56−x0100 = x5E56</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">NZP 的有效位</th><th scope=\"col\">取指后 PC</th><th scope=\"col\">执行后 PC</th></tr></thead><tbody><tr><td>N 或 P</td><td>x5F56</td><td>x5E56</td></tr><tr><td>Z</td><td>x5F56</td><td>x5F56</td></tr></tbody></table></div><p>选 B。</p>",
       "zh": {
         "text": "地址 0x5F55 处的指令为 0000101100000000，哪个描述符合其操作？",
         "options": [
@@ -9768,6 +9780,7 @@
       "lc3_templates": [
         "decode"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">项</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">R5 的结果</th></tr></thead><tbody><tr><td>i</td><td>x1B60</td><td>ADD R5, R5, #0</td><td>原值</td></tr><tr><td>ii</td><td>x5B60</td><td>AND R5, R5, #0</td><td>x0000</td></tr><tr><td>iii</td><td>xEA00</td><td>LEA R5, #0</td><td>x0201</td></tr><tr><td>iv</td><td>x2A00</td><td>LD R5, #0</td><td>M[x0201]，题面未指定</td></tr></tbody></table></div><p>只有 ii 保证清零，选 A。</p>",
       "zh": {
         "text": "上方位于 0x0200 的四条候选指令，哪些会清零 R5？各条机器码见英文题干。",
         "options": [
@@ -9874,6 +9887,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x4400</td><td>x98BF</td><td>NOT R4, R2</td><td>R4 ← ¬R2</td></tr><tr><td>x4401</td><td>x1921</td><td>ADD R4, R4, #1</td><td>R4 ← −R2</td></tr><tr><td>x4402</td><td>x1844</td><td>ADD R4, R1, R4</td><td>R4 ← (R1−R2) mod 2¹⁶</td></tr><tr><td>x4403</td><td>x0840</td><td>BRn #64</td><td>N=1 时 PC ← x4444</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">观察</th><th scope=\"col\">可推出的结果</th></tr></thead><tbody><tr><td>PC 跳到 x4444</td><td>16 位差的最高位为 1</td></tr><tr><td>有符号减法不溢出</td><td>R1&lt;R2，题库据此选 B</td></tr><tr><td>可能溢出，如 R1=32767、R2=−1</td><td>R4=x8000 仍跳转，但 R1&gt;R2</td></tr></tbody></table></div><p>原题没有声明无溢出，题库判分键保留 B。</p>",
       "zh": {
         "text": "若执行上方指令后控制转移到 0x4444，执行前 R1 与 R2 应有什么关系？地址和机器码见英文题干。",
         "options": [
@@ -9928,6 +9942,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5020</td><td>AND R0, R0, #0</td><td>清 R0</td></tr><tr><td>x3001</td><td>x5961</td><td>AND R4, R5, #1</td><td>取 R5 的最低位</td></tr><tr><td>x3002</td><td>x0401</td><td>BRz #1</td><td>最低位为 0 时跳至 x3004</td></tr><tr><td>x3003</td><td>x1021</td><td>ADD R0, R0, #1</td><td>最低位为 1 时置 R0=1</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">R5 最低位</th><th scope=\"col\">x3002 后 PC</th><th scope=\"col\">R0</th></tr></thead><tbody><tr><td>0</td><td>x3004</td><td>0</td></tr><tr><td>1</td><td>x3003</td><td>1</td></tr></tbody></table></div><p>已知 R0=1，所以 R5 为奇数，选 A。</p>",
       "zh": {
         "text": "若执行上方指令序列后 R0=1，可以推断 R5 有什么性质？地址和机器码见英文题干。",
         "options": [
@@ -9986,6 +10001,7 @@
         "decode",
         "trace"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5020</td><td>AND R0, R0, #0</td><td>清计数</td></tr><tr><td>x3001</td><td>x5FE0</td><td>AND R7, R7, #0</td><td>清循环计数</td></tr><tr><td>x3002</td><td>x1DE1</td><td>ADD R6, R7, #1</td><td>用轮次 R7+1 重算掩码</td></tr><tr><td>x3003</td><td>x5946</td><td>AND R4, R5, R6</td><td>按当前掩码取位</td></tr><tr><td>x3004</td><td>x0401</td><td>BRz #1</td><td>与结果为零时跳到 x3006</td></tr><tr><td>x3005</td><td>x1021</td><td>ADD R0, R0, #1</td><td>统计一次非零结果</td></tr><tr><td>x3006</td><td>x1D86</td><td>ADD R6, R6, R6</td><td>掩码左移</td></tr><tr><td>x3007</td><td>x1FE1</td><td>ADD R7, R7, #1</td><td>轮数加 1</td></tr><tr><td>x3008</td><td>x13F8</td><td>ADD R1, R7, #-8</td><td>比较轮数与 8</td></tr><tr><td>x3009</td><td>x09F8</td><td>BRn #-8</td><td>取指后 x300A−8 回 x3002</td></tr><tr><td>x300A</td><td>x5FE0</td><td>AND R7, R7, #0</td><td>清 R7</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">第 x3003 执行次数</th><th scope=\"col\">实际 R6</th><th scope=\"col\">例 R5=x0009 时与结果非零的轮次</th></tr></thead><tbody><tr><td>1–8</td><td>1、2、3、4、5、6、7、8</td><td>1、3、5、7、8</td></tr></tbody></table></div><p>原码会重置移位后的掩码，示例最终 R0=5，而 x0009 的低字节仅有两个 1。参考键 B 对应预期的逐位掩码；若回跳改为 BRn #-7 到 x3003，才会检测 1、2、4、8、16、32、64、128。</p>",
       "zh": {
         "text": "若执行上方指令序列后 R0=5，可以推断 R5 有什么性质？地址和机器码见英文题干。",
         "options": [
@@ -10248,6 +10264,7 @@
       "lc3_templates": [
         "trace"
       ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">次数</th><th scope=\"col\">方向</th><th scope=\"col\">访问</th></tr></thead><tbody><tr><td>1</td><td>读</td><td>取 STI 机器码</td></tr><tr><td>2</td><td>读</td><td>从 PC-relative 地址读出写目标的指针</td></tr><tr><td>3</td><td>写</td><td>将 SR 写入指针指向的位置</td></tr></tbody></table></div><p>整个指令周期共 3 次；仅算数据访问则为 2 次。</p>",
       "zh": {
         "text": "STI 在整个指令周期中共执行 ____[1] 次存储器访问。",
         "options": []
@@ -10287,6 +10304,7 @@
       "lc3_templates": [
         "decode"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x5611</td><td>0011 000 100101111</td><td>ST R0, #-209</td><td>取指后 x5612−209 = x5541，M[x5541] ← R0</td></tr></tbody></table></div><p>按题面格式填 5541。</p>",
       "zh": {
         "text": "地址 0x5611 处的指令 0011000100101111 执行后，会把 R0 的值存入地址 0x____[1]。",
         "options": []
@@ -10476,6 +10494,7 @@
       "lc3_templates": [
         "decode"
       ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">指令地址</th><th scope=\"col\">LD 最大正 offset9</th><th scope=\"col\">取指后 PC</th><th scope=\"col\">最大地址</th></tr></thead><tbody><tr><td>x6631</td><td>011111111 = 255</td><td>x6632</td><td>x6632+x00FF = x6731</td></tr></tbody></table></div><p>填 6731。</p>",
       "zh": {
         "text": "位于 0x6631 的 LD 指令可引用的最大存储地址是 0x____[1]。",
         "options": []
@@ -12343,6 +12362,7 @@
       "lc3_templates": [
         "assembly"
       ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">汇编情况</th><th scope=\"col\">条件</th></tr></thead><tbody><tr><td>模块内的 A</td><td>标签可定义在 LD 前或后，编码时须能以 PCoffset9 到达</td></tr><tr><td>模块外的 A</td><td>按原题汇编器约定用 .EXTERNAL A 声明，再由链接器解析</td></tr></tbody></table></div><p>原题选 F（b 和 c）。</p>",
       "zh": {
         "text": "为了处理指令 LD R1,A，对程序中 A 标签的位置有什么要求？",
         "options": [
@@ -12410,6 +12430,7 @@
       "lc3_templates": [
         "assembly"
       ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">原指令</th><th scope=\"col\">非法字段</th><th scope=\"col\">发现时间</th><th scope=\"col\">示例修正</th></tr></thead><tbody><tr><td>ADD R1, R2, #45</td><td>imm5 超出 −16…15</td><td>汇编时</td><td>先 ADD R1, R2, #15，再两次 ADD R1, R1, #15</td></tr></tbody></table></div><p>选 A。</p>",
       "zh": {
         "text": "LC-3 指令 ADD R1,R2, #45 会造成错误。错误会在哪个阶段被发现？",
         "options": [
@@ -12443,6 +12464,7 @@
       "lc3_templates": [
         "assembly"
       ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">原指令</th><th scope=\"col\">非法字段</th><th scope=\"col\">发现时间</th></tr></thead><tbody><tr><td>ADD R6, R7, R8</td><td>寄存器字段只有 3 位，R8 不存在</td><td>汇编时</td></tr></tbody></table></div><p>选 A。修正时应根据题意选择有效的 R0–R7。</p>",
       "zh": {
         "text": "LC-3 指令 ADD R6,R7,R8 会造成错误。错误会在哪个阶段被发现？",
         "options": [
@@ -12975,7 +12997,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">读址或条件</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>LDI R1,A</td><td>M[A]=xFE00</td><td>读 KBSR</td></tr><tr><td>BRzp START</td><td>就绪位为 0 时 N=0</td><td>重读状态</td></tr><tr><td>LDI R0,B</td><td>M[B]=xFE02</td><td>就绪后读 KBDR</td></tr></tbody></table></div><p>持续主动检查是轮询，选 B。</p>"
     },
     {
       "id": 352,
@@ -13004,7 +13027,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令或阶段</th><th scope=\"col\">状态 / 地址</th><th scope=\"col\">效果</th></tr></thead><tbody><tr><td>LEA、LDR</td><td>R1 指向 PROMPT，R0 ← M[R1]</td><td>读当前字符</td></tr><tr><td>BRz FOO</td><td>R0=x0000</td><td>字符串结束</td></tr><tr><td>LDI、BRzp</td><td>反复读取 DSR（xFE04）</td><td>等待显示器就绪</td></tr><tr><td>STI、ADD</td><td>M[xFE06] ← R0，R1 加 1</td><td>正序输出并移动到下一字符</td></tr></tbody></table></div><p>输出 Hello World，选 A。</p>"
     },
     {
       "id": 353,
@@ -13480,7 +13504,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">空位</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">读址 / 执行效果</th></tr></thead><tbody><tr><td>1</td><td>LDI R5, A</td><td>M[A]=xFE00，读 KBSR；BRzp 未就绪时回跳</td></tr><tr><td>2</td><td>LDI R0, B</td><td>M[B]=xFE02，读 KBDR</td></tr></tbody></table></div><p>填 A、B。</p>"
     },
     {
       "id": 371,
@@ -13509,7 +13534,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">状态变化</th><th scope=\"col\">控制流</th></tr></thead><tbody><tr><td>LDI R5,KBSR</td><td>从 KBSR 读取状态，设置 NZP</td><td>继续检查符号</td></tr><tr><td>BRzp INPUT</td><td>就绪位 KBSR[15]=0 时 N=0</td><td>主动回到 INPUT 再读</td></tr></tbody></table></div><p>填 polled。</p>"
     },
     {
       "id": 372,
@@ -13653,7 +13679,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">空位</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">设备地址</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1</td><td>LDI R5,D</td><td>xFE00</td><td>读 KBSR，BRzp 等输入就绪</td></tr><tr><td>2</td><td>LDI R0,C</td><td>xFE02</td><td>从 KBDR 读字符</td></tr><tr><td>3</td><td>LDI R2,B</td><td>xFE04</td><td>读 DSR，BRzp 等显示就绪</td></tr><tr><td>4</td><td>STI R0,A</td><td>xFE06</td><td>把字符写入 DDR</td></tr></tbody></table></div><p>按空位顺序填 D、C、B、A。</p>"
     },
     {
       "id": 377,
@@ -13752,7 +13779,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">原题第二版模型</th><th scope=\"col\">课堂第三版模型</th></tr></thead><tbody><tr><td>保存返回位置</td><td>取指已经自增的 PC 保存到 R7</td><td>自增 PC 与 PSR 压入系统栈</td></tr><tr><td>转入服务</td><td>PC ← M[零扩展向量]</td><td>PC ← M[零扩展向量]</td></tr></tbody></table></div><p>两者都不把该返回地址存入 R0，原判断为 False。</p>"
     },
     {
       "id": 381,
@@ -13780,7 +13808,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">向量表槽位</th></tr></thead><tbody><tr><td>xF023</td><td>TRAP x23</td><td>x0023（零扩展）</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">查表地址</th><th scope=\"col\">服务入口</th></tr></thead><tbody><tr><td>x0023</td><td>PC ← M[x0023]</td></tr></tbody></table></div><p>不是 x2300，原判断为 False。</p>"
     },
     {
       "id": 382,
@@ -13952,7 +13981,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">基准</th><th scope=\"col\">11 位偏移范围</th><th scope=\"col\">目标相对 JSR 指令地址</th></tr></thead><tbody><tr><td>指令地址 A + 1</td><td>−1024 到 +1023</td><td>A−1023 到 A+1024</td></tr></tbody></table></div><p>原判断为 True。指令地址和取指后的 PC 相差 1。</p>"
     },
     {
       "id": 389,
@@ -13979,7 +14009,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">R[BaseR]</th><th scope=\"col\">JSRR 执行后的 PC</th></tr></thead><tbody><tr><td>任意 16 位位模式</td><td>原样写入 PC，可为 x0000…xFFFF</td></tr></tbody></table></div><p>R7 保存取指后 PC，跳转不受 PC-relative 偏移范围限制。原判断为 True。</p>"
     },
     {
       "id": 390,
@@ -14007,7 +14038,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">R7</th><th scope=\"col\">返回后果</th></tr></thead><tbody><tr><td>调用后</td><td>原调用的返回地址</td><td>可用 RET 正常返回</td></tr><tr><td>例程又执行 JSR，或改写 R7</td><td>新返回地址或任意值</td><td>原返回地址丢失，直接 RET 会跳错</td></tr></tbody></table></div><p>对使用 R7 作为返回链接的例程，原判断为 True。课程第三版 TRAP 的 RTI 返回另由系统栈恢复。</p>"
     },
     {
       "id": 391,
@@ -14037,7 +14069,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1111 0000 0010 0101</td><td>TRAP x25</td><td>查向量表</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">trapvect8</th><th scope=\"col\">零扩展地址</th><th scope=\"col\">执行后 PC</th></tr></thead><tbody><tr><td>x25</td><td>x0025</td><td>M[x0025]，教材实例为 x0520</td></tr></tbody></table></div><p>问的是槽位内容，选 C。</p>"
     },
     {
       "id": 392,
@@ -14066,7 +14099,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">PC</th><th scope=\"col\">R7（原题第二版模型）</th></tr></thead><tbody><tr><td>取指 TRAP x23 后</td><td>x4233</td><td>未写入新的返回值</td></tr><tr><td>执行 TRAP x23 后</td><td>M[x0023]</td><td>x4233</td></tr></tbody></table></div><p>选 B。课程第三版将返回 PC 压入系统栈。</p>"
     },
     {
       "id": 393,
@@ -14121,7 +14155,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">PC</th><th scope=\"col\">R7</th></tr></thead><tbody><tr><td>x4202 处 JSR 取指后</td><td>x4203</td><td>旧值</td></tr><tr><td>JSR 执行后</td><td>x4203 + SEXT(PCoffset11)</td><td>x4203</td></tr></tbody></table></div><p>选 D。</p>"
     },
     {
       "id": 395,
@@ -14178,7 +14213,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><p>按题库意图，先假设汇编语法错误已修正，再看 R7 的返回链路。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">步骤</th><th scope=\"col\">R7</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>调用 SUB</td><td>x3004</td><td>应回到调用者下一条</td></tr><tr><td>SUB 中 ADD R7,R7,#1</td><td>x3005</td><td>返回位置被篡改</td></tr><tr><td>RET</td><td>x3005</td><td>跳过 x3004</td></tr></tbody></table></div><p>原题选 B。另外，ADD R2,R2,ASCII 不能把标签直接用作 ADD 的第三操作数，应先用 LD 把常量装入寄存器。若意图显示十进制 16，需分别输出两个 ASCII 数字。</p>"
     },
     {
       "id": 397,
@@ -14207,7 +14243,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">指令</th><th scope=\"col\">R0 或输出</th></tr></thead><tbody><tr><td>x3000</td><td>TRAP x20（GETC）</td><td>R0 获得读入字符</td></tr><tr><td>x3001</td><td>TRAP x21（OUT）</td><td>输出同一字符</td></tr></tbody></table></div><p>题面没有 HALT，选 B。</p>"
     },
     {
       "id": 398,
@@ -14262,7 +14299,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令地址</th><th scope=\"col\">取指后 PC</th><th scope=\"col\">R3</th><th scope=\"col\">执行后 R7</th><th scope=\"col\">执行后 PC</th></tr></thead><tbody><tr><td>x4000</td><td>x4001</td><td>x5000</td><td>x4001</td><td>x5000</td></tr></tbody></table></div><p>JSRR 直接使用寄存器值，不读 M[x5000] 来决定跳转。选 C。</p>"
     },
     {
       "id": 400,
@@ -14291,7 +14329,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令地址</th><th scope=\"col\">取指后 PC</th><th scope=\"col\">R4</th><th scope=\"col\">执行后 R7</th><th scope=\"col\">执行后 PC</th></tr></thead><tbody><tr><td>x4002</td><td>x4003</td><td>x5000</td><td>x4003</td><td>x5000</td></tr></tbody></table></div><p>选 D。</p>"
     },
     {
       "id": 401,
@@ -14320,7 +14359,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">JSR 位置</th><th scope=\"col\">PC 自增</th><th scope=\"col\">FOO</th><th scope=\"col\">实际偏移</th><th scope=\"col\">执行后 PC / R7</th></tr></thead><tbody><tr><td>x3000</td><td>x3001</td><td>x3002</td><td>+1</td><td>x3002 / x3001</td></tr></tbody></table></div><p>选 B。</p>"
     },
     {
       "id": 402,
@@ -14375,7 +14415,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">字段</th><th scope=\"col\">取指后的 PC 为基准</th><th scope=\"col\">JSR 指令地址为基准</th></tr></thead><tbody><tr><td>有符号 PCoffset11</td><td>−1024 到 +1023</td><td>−1023 到 +1024</td></tr></tbody></table></div><p>从递增后的 PC 算，最大正偏移为 1023（B）；若严格从指令地址算，最大前跳距离为 1024。原题误以 511 为答案，网站保留原判分键 A，并在此标出差异。</p>"
     },
     {
       "id": 404,
@@ -14404,7 +14445,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">步骤</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th><th scope=\"col\">R2</th></tr></thead><tbody><tr><td>第一次 TRAP x23 后</td><td>x0030+a</td><td>—</td><td>—</td></tr><tr><td>LD 与 ADD R1 后</td><td>x0030+a</td><td>a</td><td>xFFD0（−x0030）</td></tr><tr><td>第二次 TRAP、随后 ADD R0,R0,R2</td><td>b</td><td>a</td><td>xFFD0</td></tr><tr><td>最后一条 ADD</td><td>a+b</td><td>a</td><td>xFFD0</td></tr></tbody></table></div><p>按题意读入的是两个数字字符，加 xFFD0 是去掉 ASCII 的 x0030 基值，选 A。</p>"
     },
     {
       "id": 405,
@@ -14460,7 +14502,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">向量</th></tr></thead><tbody><tr><td>xF021</td><td>TRAP x21</td><td>x21</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">零扩展</th><th scope=\"col\">读地址 / 写入结果</th></tr></thead><tbody><tr><td>x21 → x0021</td><td>PC ← M[x0021]</td></tr></tbody></table></div><p>填 x0021。</p>"
     },
     {
       "id": 407,
@@ -14907,7 +14950,8 @@
       "answer_basis": "source",
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">项</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>A</td><td>xC140</td><td>JMP R5</td><td>PC ← R5</td></tr><tr><td>B</td><td>x4140</td><td>JSRR R5</td><td>R7 ← 自增后的 PC；PC ← R5</td></tr></tbody></table></div><p>B 额外保存返回地址到 R7。</p>"
     }
   ],
   "written_questions": [
@@ -14926,7 +14970,8 @@
       "type": "written",
       "bank": "written",
       "text": " Below are a few concepts which were covered in Chapter 1 : \n a. Definiteness \n b. Effective Computability \n c. Finiteness \n d. Abstraction \n e. Language/Code \n In the table below, fill in the name of the concept that best matches the corresponding description. \n      Concept    Description   \n     Will not run on forever, will stop at some point   \n     Underlying mechanisms are hidden or unknown   \n     Determines whether or not a problem is solvable   \n     Can be used to write an algorithm that a computer can understand   \n     Each step of a process must be clearly laid out      ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>按题面描述顺序填写 Finiteness、Abstraction、Effective Computability、Language/Code、Definiteness。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">描述重点</th><th scope=\"col\">概念</th></tr></thead><tbody><tr><td>有限步后终止</td><td>Finiteness</td></tr><tr><td>隐藏底层机制</td><td>Abstraction</td></tr><tr><td>是否可求解</td><td>Effective Computability（本题给定选项）</td></tr><tr><td>用计算机可理解的方式表达算法</td><td>Language/Code</td></tr><tr><td>每一步清楚明确</td><td>Definiteness</td></tr></tbody></table></div>"
     },
     {
       "label": "A1-02",
@@ -14943,7 +14988,8 @@
       "type": "written",
       "bank": "written",
       "text": " The binary number “ 1000 0101 ” is a string of 0s and 1s that can be interpreted differently depending on its data type. Please find the decimal value of this binary number if its data type is: \n a. An unsigned integer \n b. A signed-magnitude integer \n c. A 1’s complement integer \n d. A 2’s complement integer ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">解释方式</th><th scope=\"col\">十进制</th><th scope=\"col\">计算</th></tr></thead><tbody><tr><td>无符号</td><td>133</td><td>128 + 4 + 1</td></tr><tr><td>原码</td><td>−5</td><td>符号位为 1，幅值为 5</td></tr><tr><td>反码</td><td>−122</td><td>按位取反得到 0111 1010，幅值为 122</td></tr><tr><td>补码</td><td>−123</td><td>133 − 256</td></tr></tbody></table></div>"
     },
     {
       "label": "A1-03",
@@ -14960,7 +15006,8 @@
       "type": "written",
       "bank": "written",
       "text": " Convert the following decimal numbers to 8-bit 2’s complement binary numbers. If the number cannot be converted to 8-bit 2’s complement binary number, specify that it is not possible and also indicate what is the minimum number of bits required for representing this number in 2’s complement notation \n a. 127 \n b. 128 \n c. -127 \n d. -128 \n e. -129 ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">数值</th><th scope=\"col\">8 位补码</th><th scope=\"col\">超出 8 位时所需的最少位数</th></tr></thead><tbody><tr><td>127</td><td>0111 1111</td><td>—</td></tr><tr><td>128</td><td>不可表示</td><td>9</td></tr><tr><td>−127</td><td>1000 0001</td><td>—</td></tr><tr><td>−128</td><td>1000 0000</td><td>—</td></tr><tr><td>−129</td><td>不可表示</td><td>9</td></tr></tbody></table></div><p>8 位补码范围为 −128 到 127。</p>"
     },
     {
       "label": "A1-04",
@@ -14977,7 +15024,8 @@
       "type": "written",
       "bank": "written",
       "text": " The table below shows two sets of values for inputs A, B and various operations performed on them. Complete the rest of the table with the results of these operations. Assume that the values of A, B are in 8-bit 2’s complement form (Show your calculations for partial credit) \n      A    B    A + B    A - B    A AND B    NOT(A) OR B   \n   1100 1001    0001 0111           \n   0011 1011    0011 1100              ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">A</th><th scope=\"col\">B</th><th scope=\"col\">A + B</th><th scope=\"col\">A − B</th><th scope=\"col\">A AND B</th><th scope=\"col\">NOT(A) OR B</th></tr></thead><tbody><tr><td>1100 1001</td><td>0001 0111</td><td>1110 0000</td><td>1011 0010</td><td>0000 0001</td><td>0011 0111</td></tr><tr><td>0011 1011</td><td>0011 1100</td><td>0111 0111</td><td>1111 1111</td><td>0011 1000</td><td>1111 1100</td></tr></tbody></table></div><p>两组有符号数分别是 −55 与 23、59 与 60。加减结果分别为 −32、−78、119、−1。</p>"
     },
     {
       "label": "A1-05",
@@ -14994,7 +15042,8 @@
       "type": "written",
       "bank": "written",
       "text": " Write the decimal equivalents for these IEEE floating point numbers. \n a. 0 10000011 00100000000000000000000 \n b. 1 01111101 01000000000000000000000 ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">小问</th><th scope=\"col\">指数与有效数</th><th scope=\"col\">十进制</th></tr></thead><tbody><tr><td>(a)</td><td>131 − 127 = 4；1 + 2⁻³ = 1.125</td><td>18</td></tr><tr><td>(b)</td><td>125 − 127 = −2；1 + 2⁻² = 1.25，符号为负</td><td>−0.3125</td></tr></tbody></table></div>"
     },
     {
       "label": "A1-06",
@@ -15011,7 +15060,8 @@
       "type": "written",
       "bank": "written",
       "text": " Represent the decimal 2.5 in \n a. Fixed point notation \n b. IEEE single-precision floating point notation ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">表示法</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>固定点</td><td>二进制 10.1。题目未指定字长和小数位数，可按所采用的固定点格式补零。</td></tr><tr><td>IEEE 754 单精度</td><td>0 10000000 01000000000000000000000（x40200000）</td></tr></tbody></table></div><p>10.1₂ = 1.01₂ × 2¹，故偏置指数为 128。</p>"
     },
     {
       "label": "A2-01",
@@ -15029,7 +15079,8 @@
       "type": "written",
       "bank": "written",
       "text": " Consider the transistor-level circuit below.\n \na) Fill out the truth table for the output Z. \n      A    B    Z   \n   0    0     \n   0    1     \n   1    0     \n   1    1        \n b) What is the logic equation for Z in terms of A and B? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>左侧电路分别产生 ¬A 和 ¬B，右侧输出是二者的 NOR，因此 Z = A·B。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">AB</th><th scope=\"col\">00</th><th scope=\"col\">01</th><th scope=\"col\">10</th><th scope=\"col\">11</th></tr></thead><tbody><tr><td>Z</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table></div>"
     },
     {
       "label": "A2-02",
@@ -15047,7 +15098,8 @@
       "type": "written",
       "bank": "written",
       "text": " Given the logic equation Z = (NOT(A) OR (NOT(B) OR NOT(C))),\na) Write the truth table for the output Z in terms of inputs A, B, and C.\nb) What single logic gate has the same truth table? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>Z = ¬A + ¬B + ¬C = ¬(ABC)，等效为一个三输入 NAND。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">ABC</th><th scope=\"col\">000</th><th scope=\"col\">001</th><th scope=\"col\">010</th><th scope=\"col\">011</th><th scope=\"col\">100</th><th scope=\"col\">101</th><th scope=\"col\">110</th><th scope=\"col\">111</th></tr></thead><tbody><tr><td>Z</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table></div>"
     },
     {
       "label": "A2-03",
@@ -15065,7 +15117,8 @@
       "type": "written",
       "bank": "written",
       "text": " Suppose A, B, and C are inputs to a logic function which generates Z based on the following truth table: \n      A    B    C    Z   \n   0    0    0    1   \n   0    0    1    0   \n   0    1    0    0   \n   0    1    1    0   \n   1    0    0    1   \n   1    0    1    0   \n   1    1    0    1   \n   1    1    1    0      \n a) Derive the logic expression (Boolean expression) for Z in terms of A, B, and C, and simplify it.\nb) Using the unsimplified sum-of-products expression from part (a), draw the gate-level circuit for Z using NOT gates, 3-input AND gates, and a 3-input OR gate. (You can draw the circuit on paper, take a photo of your drawing, and insert it here.) ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>未化简式为 ¬A¬B¬C + A¬B¬C + AB¬C。化简后为 ¬C(¬B + A)。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">电路支路</th><th scope=\"col\">三输入 AND 的输入</th></tr></thead><tbody><tr><td>第 1 路</td><td>¬A, ¬B, ¬C</td></tr><tr><td>第 2 路</td><td>A, ¬B, ¬C</td></tr><tr><td>第 3 路</td><td>A, B, ¬C</td></tr></tbody></table></div><p>用 NOT 门产生互补输入，再把三个 AND 门的输出接到一个三输入 OR 门。</p><pre class=\"code-block\"><code>AND(¬A, ¬B, ¬C) ─┐\nAND( A, ¬B, ¬C) ─┼─ OR ─ Z\nAND( A,  B, ¬C) ─┘</code></pre>"
     },
     {
       "label": "A2-04",
@@ -15083,7 +15136,8 @@
       "type": "written",
       "bank": "written",
       "text": " For the gate level circuit shown.\n  \n a. Write the Boolean expression for the output Z in terms of inputs A, B, and C. \n b. Write the truth table for the output Z in terms of inputs A, B, and C. ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>上支路为 ¬A·B，下支路为 ¬B·C，Z = ¬A·B + ¬B·C。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">ABC</th><th scope=\"col\">000</th><th scope=\"col\">001</th><th scope=\"col\">010</th><th scope=\"col\">011</th><th scope=\"col\">100</th><th scope=\"col\">101</th><th scope=\"col\">110</th><th scope=\"col\">111</th></tr></thead><tbody><tr><td>Z</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr></tbody></table></div>"
     },
     {
       "label": "A2-05",
@@ -15101,7 +15155,8 @@
       "type": "written",
       "bank": "written",
       "text": " Given the logic equation Z = NOT((A OR B) AND NOT(C)),\n\na) Write the truth table for the output Z in terms of inputs A, B, and C.\nb) Draw the gate-level circuit for Z using only 2-input NAND and NOR gates (Hint: DeMorgan's law) (You also can draw the circuit on paper, take a photo of your drawing, and insert it here.) ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>Z = ¬(A+B) + C。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">ABC</th><th scope=\"col\">000</th><th scope=\"col\">001</th><th scope=\"col\">010</th><th scope=\"col\">011</th><th scope=\"col\">100</th><th scope=\"col\">101</th><th scope=\"col\">110</th><th scope=\"col\">111</th></tr></thead><tbody><tr><td>Z</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr></tbody></table></div><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">门</th><th scope=\"col\">两个输入</th><th scope=\"col\">输出</th></tr></thead><tbody><tr><td>NOR 1</td><td>A, B</td><td>D = ¬(A+B)</td></tr><tr><td>NOR 2</td><td>D, C</td><td>E = ¬(D+C)</td></tr><tr><td>NAND</td><td>E, E</td><td>Z = ¬E</td></tr></tbody></table></div><pre class=\"code-block\"><code>A, B ─ NOR ─ D\nD, C ─ NOR ─ E\nE, E ─ NAND ─ Z</code></pre>"
     },
     {
       "label": "A2-06",
@@ -15119,7 +15174,8 @@
       "type": "written",
       "bank": "written",
       "text": " Convert the ASCII string \"COMP_Org&Arch!\" to its hexadecimal representation. Only represent the characters within the quotation marks. ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>按原有大小写和标点编码。ASCII 字节序列为 43 4F 4D 50 5F 4F 72 67 26 41 72 63 68 21。</p>"
     },
     {
       "label": "A3-01",
@@ -15137,7 +15193,8 @@
       "type": "written",
       "bank": "written",
       "text": " Fill in the truth table (Table 1) for the following combinational circuit that uses 4:1 multiplexer. A,B,C are inputs to this combinational circuit and the output of the combinational circuit is Z.\n\n  \n      A    B    C    Z   \n   0    0    0     \n   0    0    1     \n   0    1    0     \n   0    1    1     \n   1    0    0     \n   1    0    1     \n   1    1    0     \n   1    1    1        \n Table 1 ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>选择线 S1=B、S0=C。BC 为 00、01、10、11 时，分别选中 A、B、1、0。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">ABC</th><th scope=\"col\">000</th><th scope=\"col\">001</th><th scope=\"col\">010</th><th scope=\"col\">011</th><th scope=\"col\">100</th><th scope=\"col\">101</th><th scope=\"col\">110</th><th scope=\"col\">111</th></tr></thead><tbody><tr><td>Z</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table></div>"
     },
     {
       "label": "A3-02",
@@ -15155,7 +15212,8 @@
       "type": "written",
       "bank": "written",
       "text": " An RS latch is shown in the figure below. Assuming that the inputs to this R-S latch are changed every second (as shown in Table 2), specify what would be the value of \"out\" signal for each of these sets of inputs.\n\n  \n      Time (seconds)    0    1    2    3   \n   S    1    1    0    1   \n   R    0    1    1    1   \n   out              \n Table 2 ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>这是低有效的 NAND 锁存器。R=0 时复位，S=0 时置位，S=R=1 时保持。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">时间</th><th scope=\"col\">0</th><th scope=\"col\">1</th><th scope=\"col\">2</th><th scope=\"col\">3</th></tr></thead><tbody><tr><td>out</td><td>0</td><td>0</td><td>1</td><td>1</td></tr></tbody></table></div>"
     },
     {
       "label": "A3-03",
@@ -15173,7 +15231,8 @@
       "type": "written",
       "bank": "written",
       "text": " Consider a 512 MB memory with 16-bit address. What is the addressability of this memory? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>按课程中 512 MB = 2²⁹ 字节的约定，16 位地址可表示 2¹⁶ 个位置。每个位置存 2¹³ 字节，即 8192 字节或 65 536 位。</p>"
     },
     {
       "label": "A3-04",
@@ -15191,7 +15250,8 @@
       "type": "written",
       "bank": "written",
       "text": " Consider a machine which implements an ISA in which every instruction is 32 bits long and has the following format: \n      Opcode    DR    SR    IMMVAL      \n Where DR = Destination register, SR = Source Register, and IMMVAL = Immediate Value. The fields DR, SR are represented using the same number of bits.\n\nIf there are 126 opcodes and 64 registers, \n a. What is the minimum number of bits required to represent the opcode in this instruction format? \n b. What is the minimum number of bits required for the source register (SR) field? \n c. If IMMVAL is a 2’s complement value, what is the range of values (in decimal) that can be represented using the immediate value field? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">字段</th><th scope=\"col\">位宽</th><th scope=\"col\">理由</th></tr></thead><tbody><tr><td>Opcode</td><td>7</td><td>64 &lt; 126 ≤ 128</td></tr><tr><td>DR 与 SR</td><td>各 6</td><td>64 个寄存器</td></tr><tr><td>IMMVAL</td><td>13</td><td>32 − 7 − 6 − 6</td></tr></tbody></table></div><p>13 位补码范围为 −4096 到 4095（含端点）。</p>"
     },
     {
       "label": "A3-05",
@@ -15212,7 +15272,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><p>每次时钟沿，MDR 锁存当前存储器输出的 8 位，MAR 同时锁存该输出的高三位。时钟周期结束前，两者仍保持各自锁存值。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">周期</th><th scope=\"col\">锁存前的 MAR</th><th scope=\"col\">原地址输出</th><th scope=\"col\">锁存后的 MAR</th><th scope=\"col\">锁存后的 MDR</th></tr></thead><tbody><tr><td>1</td><td>000</td><td>01010000</td><td>010</td><td>01010000</td></tr><tr><td>2</td><td>010</td><td>10000011</td><td>100</td><td>10000011</td></tr><tr><td>3</td><td>100</td><td>11000110</td><td>110</td><td>11000110</td></tr><tr><td>4</td><td>110</td><td>00111001</td><td>001</td><td>00111001</td></tr></tbody></table></div><p>(a) MAR=010、MDR=01010000。(b) MDR=00111001。</p>"
     },
     {
       "label": "A3-06",
@@ -15235,7 +15296,8 @@
       "options": [],
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">小问</th><th scope=\"col\">位模式或操作</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>(a)</td><td>位置 3、位置 6</td><td>0000 0000 0000 1000；1111 1110 1101 0000</td></tr><tr><td>(b1)</td><td>x1E42、xF024 作为 16 位补码</td><td>7746、−4060</td></tr><tr><td>(b2)</td><td>位置 4 为 x0066</td><td>ASCII 小写 f</td></tr><tr><td>(b3)</td><td>位置 7 为高字、位置 6 为低字</td><td>单精度 x06D9FED0，约 8.2000741 × 10⁻³⁵</td></tr><tr><td>(b4)</td><td>x1E42、xF024 作为无符号数</td><td>7746、61476</td></tr><tr><td>(d)</td><td>位置 5 为 x0006</td><td>指向位置 6，内容为 1111 1110 1101 0000</td></tr></tbody></table></div><h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>位置 0</td><td>0001 111 001 0 00 010</td><td>ADD R7, R1, R2</td><td>R7 ← R1 + R2，更新 NZP</td></tr></tbody></table></div>"
     },
     {
       "label": "A4-01",
@@ -15257,7 +15319,8 @@
       "lc3_templates": [
         "decode",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><p>用取反再加一形成 −R2，最后与 R1 相加。结果为 16 位补码。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">小问</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>(a)</td><td>x1660</td><td>ADD R3, R1, #0</td><td>R3 ← R1</td></tr><tr><td>(b)</td><td>x54A0</td><td>AND R2, R2, #0</td><td>R2 ← 0</td></tr><tr><td>(c) 1</td><td>x96BF</td><td>NOT R3, R2</td><td>R3 ← ¬R2</td></tr><tr><td>(c) 2</td><td>x16E1</td><td>ADD R3, R3, #1</td><td>R3 ← −R2</td></tr><tr><td>(c) 3</td><td>x1643</td><td>ADD R3, R1, R3</td><td>R3 ← R1 − R2</td></tr></tbody></table></div>"
     },
     {
       "label": "A4-02",
@@ -15275,7 +15338,8 @@
       "type": "written",
       "bank": "written",
       "text": " What is the largest positive number we can represent literally (i.e., as an immediate value) within an LC-3 ADD instruction? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>最大正立即数为 15。imm5 是 5 位有符号补码，范围为 −16 到 +15。</p>"
     },
     {
       "label": "A4-03",
@@ -15297,7 +15361,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x4000</td><td>x947F</td><td>NOT R2, R1</td><td>R2 ← ¬R1</td></tr><tr><td>x4001</td><td>x14A2</td><td>ADD R2, R2, #2</td><td>R2 ← R2 + 2</td></tr><tr><td>x4002</td><td>x5683</td><td>AND R3, R2, R3</td><td>R3 ← R2 AND R3</td></tr><tr><td>x4003</td><td>x0606</td><td>BRzp #6</td><td>若 Z 或 P 为 1，PC ← x4004 + 6 = x400A</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令完成后</th><th scope=\"col\">a/b R2</th><th scope=\"col\">a/b R3</th><th scope=\"col\">a/b NZP</th><th scope=\"col\">a/b PC</th><th scope=\"col\">c/d R2</th><th scope=\"col\">c/d R3</th><th scope=\"col\">c/d NZP</th><th scope=\"col\">c/d PC</th></tr></thead><tbody><tr><td>x4000</td><td>xFFFE</td><td>x0003</td><td>100</td><td>x4001</td><td>xFFFD</td><td>xFFFF</td><td>100</td><td>x4001</td></tr><tr><td>x4001</td><td>x0000</td><td>x0003</td><td>010</td><td>x4002</td><td>xFFFF</td><td>xFFFF</td><td>100</td><td>x4002</td></tr><tr><td>x4002</td><td>x0000</td><td>x0000</td><td>010</td><td>x4003</td><td>xFFFF</td><td>xFFFF</td><td>100</td><td>x4003</td></tr><tr><td>x4003</td><td>x0000</td><td>x0000</td><td>010</td><td>x400A</td><td>xFFFF</td><td>xFFFF</td><td>100</td><td>x4004</td></tr></tbody></table></div><p>R1 未被改写，分别为 x0001 和 x0002。第一组 Z=1，第二组 N=1。</p>"
     },
     {
       "label": "A4-04",
@@ -15318,7 +15383,8 @@
       "options": [],
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">补齐的机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">地址计算与效果</th></tr></thead><tbody><tr><td>x4000</td><td>0010 011 000010100</td><td>LD R3, #20</td><td>x4001 + x0014 = x4015，R3 ← M[x4015]</td></tr><tr><td>x4001</td><td>1010 011 000001110</td><td>LDI R3, #14</td><td>x4002 + x000E = x4010，R3 ← M[M[x4010]] = M[x4015]</td></tr><tr><td>x4002</td><td>0110 011 001 110010</td><td>LDR R3, R1, #-14</td><td>x4023 − x000E = x4015，R3 ← M[x4015]</td></tr><tr><td>x4003</td><td>无该通用编码</td><td>LEA</td><td>可把 x4015 本身写入 R3，但不读取 M[x4015]</td></tr></tbody></table></div>"
     },
     {
       "label": "A4-05",
@@ -15339,7 +15405,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>按德摩根律，R0 NOR R1 = ¬R0 AND ¬R1。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">次序</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1（已给）</td><td>1001 011 000 111111</td><td>NOT R3, R0</td><td>R3 ← ¬R0</td></tr><tr><td>2</td><td>1001 010 001 111111</td><td>NOT R2, R1</td><td>R2 ← ¬R1</td></tr><tr><td>3</td><td>0101 010 011 0 00 010</td><td>AND R2, R3, R2</td><td>R2 ← ¬R0 AND ¬R1</td></tr></tbody></table></div>"
     },
     {
       "label": "A4-06",
@@ -15362,7 +15429,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5260</td><td>AND R1, R1, #0</td><td>R1 ← 0</td></tr><tr><td>x3001</td><td>x1262</td><td>ADD R1, R1, #2</td><td>R1 ← 2</td></tr><tr><td>x3002</td><td>x24FD</td><td>LD R2, #253</td><td>R2 ← M[x3100]</td></tr><tr><td>x3003</td><td>x0203</td><td>BRp #3</td><td>若 P=1，PC ← x3007</td></tr><tr><td>x3004</td><td>x32FD</td><td>ST R1, #253</td><td>M[x3102] ← R1</td></tr><tr><td>x3005</td><td>x0401</td><td>BRz #1</td><td>若 Z=1，PC ← x3007</td></tr><tr><td>x3006</td><td>x32FC</td><td>ST R1, #252</td><td>M[x3103] ← R1</td></tr><tr><td>x3007</td><td>xF025</td><td>TRAP x25</td><td>HALT</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">初值 M[x3100]</th><th scope=\"col\">LD 后 R2 / NZP</th><th scope=\"col\">BRp 后 PC</th><th scope=\"col\">BRz 后 PC</th><th scope=\"col\">M[x3100]</th><th scope=\"col\">M[x3101]</th><th scope=\"col\">M[x3102]</th><th scope=\"col\">M[x3103]</th></tr></thead><tbody><tr><td>x0000</td><td>x0000 / 010</td><td>x3004</td><td>x3007</td><td>x0000</td><td>x0000</td><td>x0002</td><td>x0000</td></tr><tr><td>xFFFF</td><td>xFFFF / 100</td><td>x3004</td><td>x3006</td><td>xFFFF</td><td>x0000</td><td>x0002</td><td>x0002</td></tr></tbody></table></div><p>ST 不更新 NZP，因此第二条分支仍使用 LD 所设的条件码。代码与数据一起向下移 x1000 后，PC-relative 偏移保持不变，程序仍可运行；TRAP 服务表仍按原系统位置使用。</p>"
     },
     {
       "label": "A5-01",
@@ -15385,7 +15453,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">符号</th><th scope=\"col\">地址</th></tr></thead><tbody><tr><td>LOOP</td><td>x4003</td></tr><tr><td>INPUT</td><td>x4008</td></tr><tr><td>STRING</td><td>x4014</td></tr><tr><td>INPUT2</td><td>x4018</td></tr><tr><td>SIZE</td><td>x4019</td></tr></tbody></table></div><p>.STRINGZ 有 11 个字符与 1 个终止字，.BLKW 再分配 4 个字。</p><h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x4000</td><td>1110 011 000000111</td><td>LEA R3, INPUT</td><td>R3 ← x4001 + 7 = x4008</td></tr><tr><td>x4001</td><td>0010 001 000010111</td><td>LD R1, SIZE</td><td>R1 ← M[x4002+x0017] = 11</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">R1</th><th scope=\"col\">R3</th><th scope=\"col\">本次读址或分支</th></tr></thead><tbody><tr><td>首次进入 LOOP</td><td>11</td><td>x4013</td><td>LDR 地址 x4012</td></tr><tr><td>第 10 次 LOOP 完成</td><td>1</td><td>x4009</td><td>BRp 返回 x4003</td></tr><tr><td>第 11 次 LOOP 完成</td><td>0</td><td>x4008</td><td>最后 LDR 读 x4008；BRp 不跳</td></tr></tbody></table></div><p>LOOP 执行 11 次。</p>"
     },
     {
       "label": "A5-02",
@@ -15406,7 +15475,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">位置</th><th scope=\"col\">汇编错误</th><th scope=\"col\">一种修正</th></tr></thead><tbody><tr><td>AND R5, R5, ZERO</td><td>第三操作数只能是寄存器或 imm5</td><td>AND R5, R5, #0</td></tr><tr><td>SUB R4, R4, #1</td><td>LC-3 没有 SUB 操作码</td><td>ADD R4, R4, #-1</td></tr><tr><td>第二个 NEXT</td><td>重复定义标签 NEXT</td><td>改为独立标签，如 DONE，并按程序意图引用</td></tr></tbody></table></div>"
     },
     {
       "label": "A5-03",
@@ -15428,7 +15498,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">R5</th><th scope=\"col\">R4</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>LD 后</td><td>x1234</td><td>0</td><td>R5 持有输入位串</td></tr><tr><td>左移 3 次后</td><td>x91A0</td><td>0</td><td>下一轮最高位为 1，开始计数</td></tr><tr><td>左移 13 次后</td><td>x8000</td><td>4</td><td>下一次将最后一个 1 计入</td></tr><tr><td>左移 14 次后</td><td>x0000</td><td>5</td><td>下一次 BRz 跳出并写入 RESULT</td></tr></tbody></table></div><p>程序统计输入中 1 的个数。LOOP 检查 15 次（14 次移位加最后 1 次零检查），R5 最终为 x0000，RESULT 为 x0005。</p>"
     },
     {
       "label": "A5-04",
@@ -15449,7 +15520,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">空位</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>(a)</td><td>LDR R3, R1, #0</td><td>读第一个字符串的当前字符</td></tr><tr><td>(b)</td><td>NOT R4, R4</td><td>取反第二个字符</td></tr><tr><td>(c)</td><td>ADD R4, R4, #1</td><td>形成第二个字符的负值</td></tr></tbody></table></div><p>接下来的 ADD 比较这两个字符；同长字符串同时到终止符时返回 1，否则在首个不同字符处返回 0。</p>"
     },
     {
       "label": "A5-05",
@@ -15471,7 +15543,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>LD 载入 ASCII Z 和计数 100；每输出一次再递减计数。BRp 使用递减指令设置的 NZP。</p><pre class=\"code-block\"><code>.ORIG x3000\n        LD R0, CHARZ\n        LD R1, COUNT\nLOOP    OUT\n        ADD R1, R1, #-1\n        BRp LOOP\n        HALT\nCHARZ   .FILL x005A\nCOUNT   .FILL #100\n        .END</code></pre>"
     },
     {
       "label": "A5-06",
@@ -15493,7 +15566,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>先按符号处理一正一负；两数同号再相减，此时 16 位差不会溢出。输入 R1、R2 保持不变。</p><pre class=\"code-block\"><code>.ORIG x3000\n        AND R0, R0, #0\n        ADD R3, R1, #0\n        BRn LEFTNEG\n        ADD R3, R2, #0\n        BRn GREATER\n        BRnzp SAME\nLEFTNEG ADD R3, R2, #0\n        BRzp LESS\nSAME    NOT R3, R2\n        ADD R3, R3, #1\n        ADD R3, R1, R3\n        BRz DONE\n        BRn LESS\nGREATER ADD R0, R0, #1\n        BRnzp DONE\nLESS    ADD R0, R0, #-1\nDONE    HALT\n        .END</code></pre>"
     },
     {
       "label": "A6-01",
@@ -15511,7 +15585,8 @@
       "type": "written",
       "bank": "written",
       "text": " The following operations are performed on a stack: \n PUSH A, PUSH B, POP, PUSH C, PUSH D, POP, PUSH E, POP, POP, PUSH F \n a. What does the stack contain after the final operation PUSH F (write from bottom to top)? \n b. Right after which instruction, does the stack contain the most elements and what are these elements (write from bottom to top)? (Note that if there is more than one point at which the stack contains the maximum number of elements, then you should list all of them) \n c. Without removing the elements left on the stack from the previous operations, we perform: \n PUSH G, PUSH H, PUSH I, PUSH J, POP, PUSH K, POP, POP, POP, PUSH L, POP, POP, PUSH M \n What does the stack contain now (write from bottom to top)? ",
-      "options": []
+      "options": [],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">小问</th><th scope=\"col\">结果（栈底到栈顶）</th></tr></thead><tbody><tr><td>(a)</td><td>A, F</td></tr><tr><td>(b)</td><td>PUSH D 后为 A, C, D；PUSH E 后为 A, C, E。最高均为 3 项。</td></tr><tr><td>(c)</td><td>A, F, M</td></tr></tbody></table></div>"
     },
     {
       "label": "A6-02",
@@ -15532,7 +15607,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">步骤</th><th scope=\"col\">内存访问</th><th scope=\"col\">效果</th></tr></thead><tbody><tr><td>1</td><td>写系统栈</td><td>压入旧 PSR</td></tr><tr><td>2</td><td>写系统栈</td><td>压入取指已自增的 PC</td></tr><tr><td>3</td><td>读向量表</td><td>PC ← M[零扩展后的 trapvect8]</td></tr></tbody></table></div><p>(a) 8 位向量有 256 种编码，最多 256 个服务入口。(b) RTI 恢复 PC 和 PSR，必要时切回用户栈；BR 只改变 PC。(c) TRAP 已在 IR，省略取指，故 3 次访存。</p>"
     },
     {
       "label": "A6-03",
@@ -15553,7 +15629,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">步骤</th><th scope=\"col\">R0</th><th scope=\"col\">R2 / NZP</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>LD 初始化</td><td>x0041</td><td>—</td><td>R1 ← xFFB6 = −x004A</td></tr><tr><td>LDI/BRzp</td><td>当前字符</td><td>DSR 未就绪时 N=0</td><td>回读 DSR</td></tr><tr><td>STI、递增及比较</td><td>当前字符 + 1</td><td>R2 ← R0 − x004A</td><td>先输出当前字符，再判断下一个是否为 J</td></tr><tr><td>输出 I 后</td><td>x004A</td><td>R2=x0000，Z=1</td><td>BRnp 不跳，HALT</td></tr></tbody></table></div><p>输出 ABCDEFGHI。J 是停止哨兵，不会写到显示器。</p>"
     },
     {
       "label": "A6-04",
@@ -15576,7 +15653,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3005</td><td>1111 0000 0010 0001</td><td>OUT / TRAP x21</td><td>由 M[x0021] 查得服务入口 x0420</td></tr><tr><td>x0420</td><td>按教材服务程序</td><td>ST R1, SaveR1</td><td>输出服务的第一条指令，保存 R1</td></tr><tr><td>x0425</td><td>按教材服务程序</td><td>RTI</td><td>输出服务的最后一条指令，恢复状态并返回 x3006</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">处理阶段</th><th scope=\"col\">R1 / 地址</th><th scope=\"col\">R3</th><th scope=\"col\">输出或下一步</th></tr></thead><tbody><tr><td>首轮</td><td>R1=x3000，LDR 读 x300C</td><td>x000B</td><td>H</td></tr><tr><td>每次继续循环</td><td>R1 加 2，地址加 2</td><td>减 1</td><td>读取字符串偶数下标</td></tr><tr><td>最后一轮</td><td>LDR 读 x3020（下标 20）</td><td>递减到 0</td><td>s，随后 BRz 跳到 GLUE</td></tr></tbody></table></div><p>输出 HookemHorns。课本图 9.10 给出入口 x0420，图 9.13 给出服务代码；实际紧邻 x3006 之前执行的是该服务的 RTI，调用方的上一条则是 x3005 的 OUT。</p>"
     },
     {
       "label": "A6-05",
@@ -15599,7 +15677,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">空位</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>(a)</td><td>ADD R1, R1, #1</td><td>第一遍移到下一字符</td></tr><tr><td>(b)</td><td>HALT</td><td>第二遍到终止符时结束</td></tr><tr><td>(c)</td><td>ADD R0, R0, #5</td><td>A/B/C 分别映射到 F/G/H</td></tr><tr><td>(d)</td><td>BRzp K</td><td>DSR 尚未就绪时回去轮询</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">R0 内容或变化</th><th scope=\"col\">控制流</th><th scope=\"col\">输出</th></tr></thead><tbody><tr><td>第一遍</td><td>x0041、x0042、x0043</td><td>TRAP x21，R1 递增</td><td>ABC</td></tr><tr><td>第二遍</td><td>各值加 5 后为 x0046、x0047、x0048</td><td>JSR SUB_1，等 DSR 就绪再 STI，RET 返回</td><td>FGH</td></tr><tr><td>读到终止符</td><td>x0000</td><td>BRz NEXT_2，HALT</td><td>ABCFGH</td></tr></tbody></table></div>"
     },
     {
       "label": "A6-06",
@@ -15621,7 +15700,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>保留 R0 中原值，使用另一寄存器检查位 [15:7]；检查为零时才 OUT。</p><pre class=\"code-block\"><code>.ORIG x3000\n        LDI R0, PTR\n        LD R1, MASK\n        AND R1, R0, R1\n        BRnp DONE\n        OUT\nDONE    HALT\nPTR     .FILL x4000\nMASK    .FILL xFF80\n        .END</code></pre>"
     },
     {
       "label": "PS1-01",
@@ -15911,7 +15991,8 @@
       "type": "written",
       "bank": "written",
       "text": " (Moved to problem set 2) We want to design a logic circuit to control an alarm clock. The logic circuit will have four logical input variables: \n A. Day of the week.  If it is a weekday, A=1.  If it is the weekend, A=0. \n B. Weather.  If the weather is nice, B=1, if it is raining, B=0 \n C. Time.  If it is 7am, C=1, if the time is not 7am, C=0 \n D. Time. If it is 9am, D=1, if the time is not 9am, D=0. \n Your job: design the logic circuit to control the alarm clock as described below.  The logic circuit has four inputs A,B,C,D, and one output, the signal that sounds the alarm.  Construct the truth table for that logic circuit. \n The alarm is to sound at 7am on a weekday,  rain or sunny, so the student will not be late to school.  If it's the weekend and its sunny, the alarm should sound at 7am so the student can get up and get started enjoying the day.  If it's the weekend and it's raining, the alarm should sound at 9am so the student can get some extra sleep since the rain will make any outdoor activity less desirable. \n   ",
-      "options": []
+      "options": [],
+      "worked_reference": "<p>闹钟输出为 Z = C(A+B) + D¬A¬B。取 A=1 或 B=1 时，7 点由 C 触发；只有周末下雨时由 9 点输入 D 触发。本题与 PS2-01 同源。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">AB</th><th scope=\"col\">触发信号 Z</th><th scope=\"col\">原因</th></tr></thead><tbody><tr><td>00</td><td>D</td><td>周末下雨</td></tr><tr><td>01</td><td>C</td><td>周末晴天</td></tr><tr><td>10</td><td>C</td><td>工作日下雨</td></tr><tr><td>11</td><td>C</td><td>工作日晴天</td></tr></tbody></table></div>"
     },
     {
       "label": "PS1-17",
@@ -16150,7 +16231,8 @@
       "lc3_templates": [
         "decode",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><p>题面未指定 .ORIG，按指令顺序列出。比较用 16 位差的零标志，判断相等不受符号溢出影响。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">次序</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1</td><td>x5020</td><td>AND R0, R0, #0</td><td>R0 ← 0</td></tr><tr><td>2</td><td>x94BF</td><td>NOT R2, R2</td><td>R2 ← ¬R2</td></tr><tr><td>3</td><td>x14A1</td><td>ADD R2, R2, #1</td><td>R2 ← −原 R2</td></tr><tr><td>4</td><td>x1481</td><td>ADD R2, R2, R1</td><td>R2 ← R1 − 原 R2</td></tr><tr><td>5</td><td>x0A01</td><td>BRnp #1</td><td>差非零时跳到第 7 条</td></tr><tr><td>6</td><td>x1021</td><td>ADD R0, R0, #1</td><td>差为零，R0 ← 1</td></tr><tr><td>7</td><td>xF025</td><td>HALT</td><td>结束</td></tr></tbody></table></div>"
     },
     {
       "label": "PS2-10",
@@ -16174,7 +16256,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">次序</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1</td><td>x5920</td><td>AND R4, R4, #0</td><td>R4 ← 0</td></tr><tr><td>2</td><td>x907F</td><td>NOT R0, R1</td><td>R0 ← ¬R1</td></tr><tr><td>3</td><td>x1021</td><td>ADD R0, R0, #1</td><td>R0 ← −R1</td></tr><tr><td>4</td><td>x1002</td><td>ADD R0, R0, R2</td><td>R0 ← (R2 − R1) mod 2¹⁶</td></tr><tr><td>5</td><td>x0801</td><td>BRn #1</td><td>N=1 时跳到第 7 条</td></tr><tr><td>6</td><td>x1921</td><td>ADD R4, R4, #1</td><td>R4 ← 1</td></tr><tr><td>7</td><td>xF025</td><td>HALT</td><td>结束</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">第 4 条执行后 R0 的 16 位符号</th><th scope=\"col\">第 5 条后</th><th scope=\"col\">R4</th></tr></thead><tbody><tr><td>负</td><td>跳到 HALT</td><td>0</td></tr><tr><td>非负</td><td>先执行第 6 条</td><td>1</td></tr></tbody></table></div><p>判断以 16 位差的符号为准；若原数学差溢出，不可直接用它比较 R2 与 R1。</p>"
     },
     {
       "label": "PS2-11",
@@ -16196,7 +16279,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">第几次减 3</th><th scope=\"col\">R1 范围（令初值 N 为 9–11）</th><th scope=\"col\">分支</th><th scope=\"col\">R2</th></tr></thead><tbody><tr><td>1</td><td>6–8</td><td>不跳</td><td>1</td></tr><tr><td>2</td><td>3–5</td><td>不跳</td><td>2</td></tr><tr><td>3</td><td>0–2</td><td>不跳</td><td>3</td></tr><tr><td>4</td><td>−3 到 −1</td><td>跳到 END</td><td>3</td></tr></tbody></table></div><p>前三次减 3 后非负，第四次为负，因此初值为 9、10 或 11。</p>"
     },
     {
       "label": "PS3-01",
@@ -16217,7 +16301,8 @@
       "options": [],
       "lc3_templates": [
         "decode"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x1000</td><td>0001 101 000 1 11000</td><td>ADD R5, R0, #-8</td><td>x0000 − 8 = xFFF8，写入 R5</td></tr></tbody></table></div>"
     },
     {
       "label": "PS3-02",
@@ -16239,7 +16324,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5020</td><td>AND R0, R0, #0</td><td>清 R0</td></tr><tr><td>x3001</td><td>x1025</td><td>ADD R0, R0, #5</td><td>R0 ← 5</td></tr><tr><td>x3002</td><td>x2204</td><td>LD R1, #4</td><td>R1 ← M[x3007] = 4</td></tr><tr><td>x3003</td><td>x1000</td><td>ADD R0, R0, R0</td><td>R0 左移一位</td></tr><tr><td>x3004</td><td>x127F</td><td>ADD R1, R1, #-1</td><td>更新循环计数和 NZP</td></tr><tr><td>x3005</td><td>x03FD</td><td>BRp #-3</td><td>R1&gt;0 时回 x3003</td></tr><tr><td>x3006</td><td>xF025</td><td>HALT</td><td>断点在执行前停住，未执行 HALT</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th><th scope=\"col\">NZP</th><th scope=\"col\">PC</th></tr></thead><tbody><tr><td>初始化后</td><td>x0005</td><td>x0004</td><td>001</td><td>x3003</td></tr><tr><td>循环 1 后</td><td>x000A</td><td>x0003</td><td>001</td><td>x3003</td></tr><tr><td>循环 2 后</td><td>x0014</td><td>x0002</td><td>001</td><td>x3003</td></tr><tr><td>循环 3 后</td><td>x0028</td><td>x0001</td><td>001</td><td>x3003</td></tr><tr><td>循环 4 后</td><td>x0050</td><td>x0000</td><td>010</td><td>x3006</td></tr></tbody></table></div><p>R2–R7 仍为 x0000。程序将 5 左移 M[x3007] 位。总时钟数为 9 + 9 + 15 + 4×9 + 4×9 + 3×10 + 9 = 144。</p>"
     },
     {
       "label": "PS3-03",
@@ -16260,7 +16346,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">R2</th><th scope=\"col\">R3</th><th scope=\"col\">分支</th></tr></thead><tbody><tr><td>初始化</td><td>R1 的副本</td><td>—</td><td>进入 HERE</td></tr><tr><td>检测候选</td><td>候选 n</td><td>(n−1) AND n</td><td>R3=0 时结束</td></tr><tr><td>例：输入 6</td><td>6 → 7 → 8</td><td>4 → 6 → 0</td><td>到 8 时结束</td></tr></tbody></table></div><p>结果是大于或等于无符号输入的最小 2 的幂。x8000 也能通过按位检测。</p>"
     },
     {
       "label": "PS3-04",
@@ -16282,7 +16369,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5020</td><td>AND R0, R0, #0</td><td>清计数</td></tr><tr><td>x3001</td><td>x22FE</td><td>LD R1, #254</td><td>R1 ← M[x3100]</td></tr><tr><td>x3002</td><td>x0404</td><td>BRz #4</td><td>R1=0 时跳到 x3007</td></tr><tr><td>x3003</td><td>x0601</td><td>BRzp #1</td><td>当前最高位为 0 时跳到 x3005</td></tr><tr><td>x3004</td><td>x1021</td><td>ADD R0, R0, #1</td><td>计入当前最高位的 1</td></tr><tr><td>x3005</td><td>x1241</td><td>ADD R1, R1, R1</td><td>R1 左移一位</td></tr><tr><td>x3006</td><td>x0FFB</td><td>BRnzp #-5</td><td>回到 x3002</td></tr><tr><td>x3007</td><td>xF025</td><td>HALT</td><td>结束</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">判断时 R1</th><th scope=\"col\">NZP</th><th scope=\"col\">R0 变化</th><th scope=\"col\">PC 变化</th></tr></thead><tbody><tr><td>为零</td><td>Z</td><td>不变</td><td>x3002 → x3007</td></tr><tr><td>最高位为 1</td><td>N</td><td>加 1</td><td>经 x3004、x3005 后回 x3002</td></tr><tr><td>非零，最高位为 0</td><td>P</td><td>不变</td><td>跳过 x3004，经 x3005 回 x3002</td></tr></tbody></table></div><p>英文作答可写 Counts the set bits in the word at x3100.</p>"
     },
     {
       "label": "PS3-05",
@@ -16305,7 +16393,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>1110 000 011111111</td><td>LEA R0, #255</td><td>R0 ← x3100</td></tr><tr><td>x3001</td><td>0110 001 000 000000</td><td>LDR R1, R0, #0</td><td>R1 ← M[R0]，设置 NZP</td></tr><tr><td>x3002</td><td>0000 100 000000010</td><td>BRn #2</td><td>N=1 时 PC ← x3005</td></tr><tr><td>x3003</td><td>0001 000 000 1 00001</td><td>ADD R0, R0, #1</td><td>点到下一位置</td></tr><tr><td>x3004</td><td>0000 111 111111100</td><td>BRnzp #-4</td><td>PC ← x3001</td></tr><tr><td>x3005</td><td>0011 000 001001010</td><td>ST R0, #74</td><td>M[x3050] ← R0</td></tr><tr><td>x3006</td><td>xF025</td><td>HALT</td><td>结束</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">M[R0]</th><th scope=\"col\">x3002 后 PC</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>非负</td><td>x3003</td><td>R0 加 1 后再读</td></tr><tr><td>负</td><td>x3005</td><td>保存当前地址，不再递增 R0</td></tr></tbody></table></div>"
     },
     {
       "label": "PS3-06",
@@ -16327,7 +16416,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><p>题目排除取指；STI 需读指针，LDI 需先读指针再读数据。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">指令</th><th scope=\"col\">数据读</th><th scope=\"col\">数据写</th></tr></thead><tbody><tr><td>LD / LDR</td><td>1</td><td>0</td></tr><tr><td>LDI</td><td>2</td><td>0</td></tr><tr><td>ST / STR</td><td>0</td><td>1</td></tr><tr><td>STI</td><td>1</td><td>1</td></tr></tbody></table></div><p>例如 2 条 LDI、3 条 STI，有 3 条存储指令多于 2 条加载指令，但数据读写分别为 7 次和 3 次。</p>"
     },
     {
       "label": "PS3-07",
@@ -16349,7 +16439,8 @@
       "lc3_templates": [
         "decode",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x4F08</td><td>0010 001 111111111（x23FF）</td><td>LD R1, ASCII（偏移 −1）</td><td>R1 ← M[x4F09−1] = x23FF</td></tr></tbody></table></div><p>标签指向这条 LD 指令本身。</p>"
     },
     {
       "label": "PS3-08",
@@ -16370,7 +16461,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">位置</th><th scope=\"col\">问题</th><th scope=\"col\">汇编修正</th></tr></thead><tbody><tr><td>ADD R3, R3, #30</td><td>imm5 只支持 −16 到 15，汇编时发现</td><td>依次执行两条 ADD R3, R3, #15</td></tr></tbody></table></div><p>第二条 ADD 更新最终的 NZP。</p>"
     },
     {
       "label": "PS3-09",
@@ -16391,7 +16483,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">第几次减 3</th><th scope=\"col\">R1 范围（令初值 N 为 9–11）</th><th scope=\"col\">BRn</th><th scope=\"col\">R2</th></tr></thead><tbody><tr><td>1</td><td>6–8</td><td>不跳</td><td>1</td></tr><tr><td>2</td><td>3–5</td><td>不跳</td><td>2</td></tr><tr><td>3</td><td>0–2</td><td>不跳</td><td>3</td></tr><tr><td>4</td><td>−3 到 −1</td><td>跳到 END</td><td>3</td></tr></tbody></table></div><p>由 9 ≤ N &lt; 12 得初值 9、10、11。</p>"
     },
     {
       "label": "PS3-10",
@@ -16413,7 +16506,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">标签</th><th scope=\"col\">地址</th></tr></thead><tbody><tr><td>LOOP</td><td>x3003</td></tr><tr><td>L1</td><td>x300A</td></tr><tr><td>NEXT</td><td>x300B</td></tr><tr><td>DONE</td><td>x300D</td></tr><tr><td>NUMBERS</td><td>x300E</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">读到的 R1</th><th scope=\"col\">检测结果</th><th scope=\"col\">状态变化</th></tr></thead><tbody><tr><td>xFFFF</td><td>NOT R2,R1 得到 0</td><td>跳到 DONE，哨兵不计入</td></tr><tr><td>偶数</td><td>R1 AND 1 = 0</td><td>R3 加 1，R0 移到下一地址</td></tr><tr><td>奇数</td><td>R1 AND 1 = 1</td><td>R4 加 1，R0 移到下一地址</td></tr></tbody></table></div><p>R3 统计偶数，R4 统计奇数。</p>"
     },
     {
       "label": "PS3-11",
@@ -16435,7 +16529,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">空位</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>(a)</td><td>LDR R3, R1, #0</td><td>读第一个字符串的当前字符</td></tr><tr><td>(b)</td><td>NOT R4, R4</td><td>取反</td></tr><tr><td>(c)</td><td>ADD R4, R4, #1</td><td>形成第二个字符的负值</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">检查点</th><th scope=\"col\">条件</th><th scope=\"col\">下一步或结果</th></tr></thead><tbody><tr><td>LDR R4 后</td><td>R4=0</td><td>同长字符串到终止符，R5 ← 1</td></tr><tr><td>ADD R3, R3, R4 后</td><td>R3=0</td><td>字符相同，指针已递增，继续</td></tr><tr><td>ADD R3, R3, R4 后</td><td>R3 非零</td><td>字符不同，R5 ← 0</td></tr></tbody></table></div>"
     },
     {
       "label": "PS3-12",
@@ -16458,7 +16553,8 @@
       "lc3_templates": [
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">检查点</th><th scope=\"col\">R2</th><th scope=\"col\">结果</th></tr></thead><tbody><tr><td>LDI R2, VECTOR 后</td><td>M[x3500]</td><td>R2 持有位向量，用于逐位统计</td></tr><tr><td>原 STR R0, R2, #1</td><td>M[x3500]</td><td>错把位向量当成基址</td></tr><tr><td>插入 LD R2, VECTOR 后</td><td>x3500</td><td>STR 将 R0 写入 x3501</td></tr></tbody></table></div><p>在 STR 前补一条 LD R2, VECTOR；计数过程无需改变。</p>"
     },
     {
       "label": "PS3-13",
@@ -16481,7 +16577,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x2009</td><td>LD R0, Addr1</td><td>R0 ← M[x300A]</td></tr><tr><td>x3001</td><td>xE208</td><td>LEA R1, Addr1</td><td>R1 ← x300A</td></tr><tr><td>x3002</td><td>xA407</td><td>LDI R2, Addr1</td><td>R2 ← M[M[x300A]] = M[x300B]</td></tr><tr><td>x3003</td><td>x663A</td><td>LDR R3, R0, #-6</td><td>R3 ← M[x3005]</td></tr><tr><td>x3004</td><td>x6840</td><td>LDR R4, R1, #0</td><td>R4 ← M[x300A]</td></tr><tr><td>x3005</td><td>x1263</td><td>ADD R1, R1, #3</td><td>R1 ← x300D</td></tr><tr><td>x3006</td><td>x3405</td><td>ST R2, #5</td><td>M[x300C] ← R2</td></tr><tr><td>x3007</td><td>x7203</td><td>STR R1, R0, #3</td><td>M[x300E] ← R1</td></tr><tr><td>x3008</td><td>xB804</td><td>STI R4, Addr4</td><td>M[M[x300D]] ← R4，即 M[x300D] ← R4</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">检查点</th><th scope=\"col\">R0 / Addr1</th><th scope=\"col\">R1 / Addr2</th><th scope=\"col\">R2 / Addr3</th><th scope=\"col\">R3 / Addr4</th><th scope=\"col\">R4 / Addr5</th></tr></thead><tbody><tr><td>x3005 执行后，读寄存器</td><td>x300B</td><td>x300D</td><td>x000A</td><td>x1263</td><td>x300B</td></tr><tr><td>HALT 后，读内存</td><td>x300B</td><td>x000A</td><td>x000A</td><td>x300B</td><td>x300D</td></tr></tbody></table></div>"
     },
     {
       "label": "PS3-14",
@@ -16503,7 +16600,8 @@
       "lc3_templates": [
         "decode",
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x4000</td><td>x5020</td><td>AND R0, R0, #0</td><td>R0 ← 0</td></tr><tr><td>x4001</td><td>x1021</td><td>ADD R0, R0, #1</td><td>R0 加 1</td></tr><tr><td>x4002</td><td>0000 011 X</td><td>BRzp X</td><td>非负时跳到 x4003 + SEXT(X)</td></tr><tr><td>x4003</td><td>x1022</td><td>ADD R0, R0, #2</td><td>R0 加 2</td></tr><tr><td>x4004</td><td>x1023</td><td>ADD R0, R0, #3</td><td>R0 加 3</td></tr><tr><td>x4005</td><td>xF025</td><td>HALT</td><td>停止</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">X（有符号）</th><th scope=\"col\">首次分支后 PC</th><th scope=\"col\">是否停机</th><th scope=\"col\">停机前 R0</th></tr></thead><tbody><tr><td>+2</td><td>x4005</td><td>是</td><td>x0001</td></tr><tr><td>+1</td><td>x4004</td><td>是</td><td>x0004</td></tr><tr><td>0</td><td>x4003</td><td>是</td><td>x0006</td></tr><tr><td>−1</td><td>x4002</td><td>否</td><td>—</td></tr><tr><td>−2</td><td>x4001</td><td>是</td><td>x8005</td></tr></tbody></table></div><p>−1 回到分支本身，NZP 不变。−2 回到加 1，直到 R0 达到 x8000、N=1，才顺序执行 +2、+3 并停机。</p>"
     },
     {
       "label": "PS4-01",
@@ -16560,7 +16658,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>采用低地址存低字的约定。题面要求两个独立子程序，每个都以 RET 返回。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">子程序</th><th scope=\"col\">次序</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>PUSH</td><td>1</td><td>ADD R6, R6, #-2</td><td>腾出两个字</td></tr><tr><td>PUSH</td><td>2 / 3</td><td>STR R0, R6, #0；STR R1, R6, #1</td><td>低字写 R6，高字写 R6+1</td></tr><tr><td>PUSH</td><td>4</td><td>RET</td><td>返回调用方</td></tr><tr><td>POP</td><td>1 / 2</td><td>LDR R0, R6, #0；LDR R1, R6, #1</td><td>恢复低字和高字</td></tr><tr><td>POP</td><td>3 / 4</td><td>ADD R6, R6, #2；RET</td><td>释放两字并返回</td></tr></tbody></table></div>"
     },
     {
       "label": "PS4-04",
@@ -16599,7 +16698,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>两个子程序先保存 R2，最后恢复 R2 并 RET。MASKS 按题面排列，R1 为 0–15。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">阶段</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">效果</th></tr></thead><tbody><tr><td>公用开头</td><td>ST R2, TEMP；LEA R2, MASKS；ADD R2, R2, R1；LDR R2, R2, #0</td><td>从 MASKS 表读第 R1 项</td></tr><tr><td>CLEAR</td><td>NOT R2, R2；AND R0, R0, R2</td><td>R0 ← R0 AND ¬mask</td></tr><tr><td>SET</td><td>NOT R2, R2；NOT R0, R0；AND R0, R0, R2；NOT R0, R0</td><td>R0 ← R0 OR mask</td></tr><tr><td>公用结尾</td><td>LD R2, TEMP；RET</td><td>恢复 R2 并返回</td></tr></tbody></table></div><p>TEMP 用 .BLKW 1 预留。若把 CLEAR 与 SET 放进同一程序，只定义一次 TEMP，两个子程序各自含开头和结尾。</p>"
     },
     {
       "label": "PS4-06",
@@ -16620,7 +16720,8 @@
       "options": [],
       "lc3_templates": [
         "trace"
-      ]
+      ],
+      "worked_reference": "<h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">步骤</th><th scope=\"col\">R7</th><th scope=\"col\">下一地址</th></tr></thead><tbody><tr><td>x3000 处 JSR A</td><td>x3001</td><td>A，x3003</td></tr><tr><td>x3005 处 JSR B</td><td>x3006</td><td>B，x3009</td></tr><tr><td>B 的 RET</td><td>x3006</td><td>回到 A 的 RET</td></tr><tr><td>A 的 RET</td><td>x3006</td><td>再次跳到自身，OUT 未执行</td></tr></tbody></table></div><p>10 个英文词以内可答 Nested JSR overwrites R7; A must save and restore it.</p>"
     },
     {
       "label": "PS4-07",
@@ -16659,7 +16760,8 @@
       "options": [],
       "lc3_templates": [
         "assembly"
-      ]
+      ],
+      "worked_reference": "<p>(a) 原定义中 HEAD=TAIL 可以代表只有一项，单凭两个指针无法可靠区分空、满和含一项。(b) 改用题面约定后，HEAD=TAIL 表示空，next(TAIL)=HEAD 表示满。保留一格，所以存 10 项需要 11 格。</p><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"参考答案表格\"><table><thead><tr><th scope=\"col\">小问</th><th scope=\"col\">步骤</th><th scope=\"col\">LC-3 汇编或检查</th></tr></thead><tbody><tr><td>(c)</td><td>判断 TAIL 是否为 x400A</td><td>LD R5, NEGEND；ADD R5, R5, R4；BRz WRAP</td></tr><tr><td>(c)</td><td>未到末尾</td><td>ADD R5, R4, #1；BRnzp CMP</td></tr><tr><td>(c)</td><td>WRAP</td><td>LD R5, START</td></tr><tr><td>(c)</td><td>CMP，判断 next(TAIL)=HEAD</td><td>NOT R5, R5；ADD R5, R5, #1；ADD R5, R5, R3；BRz FULL；BRnzp NOTFULL</td></tr><tr><td>(d)</td><td>比较 HEAD−TAIL</td><td>NOT R5, R4；ADD R5, R5, #1；ADD R5, R5, R3；BRz EMPTY；BRnzp NOTEMPTY</td></tr></tbody></table></div><p>数据常量为 START .FILL x4000、NEGEND .FILL xBFF6。</p>"
     },
     {
       "label": "MT-02",
@@ -16685,7 +16787,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>x5020</td><td>AND R0, R0, #0</td><td>R0 ← x0000</td></tr><tr><td>x3001</td><td>x22FE</td><td>LD R1, #254</td><td>R1 ← M[x3002+x00FE] = M[x3100]</td></tr><tr><td>x3002</td><td>x0C03</td><td>BRnz #3</td><td>若 N 或 Z，PC ← x3003+3 = x3006</td></tr><tr><td>x3003</td><td>x1001</td><td>ADD R0, R0, R1</td><td>R0 ← R0 + R1</td></tr><tr><td>x3004</td><td>x127F</td><td>ADD R1, R1, #-1</td><td>R1 ← R1 − 1</td></tr><tr><td>x3005</td><td>x03FD</td><td>BRp #-3</td><td>若 P，PC ← x3006−3 = x3003</td></tr><tr><td>x3006</td><td>x30FA</td><td>ST R0, #250</td><td>M[x3007+x00FA] = M[x3101] ← R0</td></tr><tr><td>x3007</td><td>xF025</td><td>TRAP x25</td><td>HALT</td></tr></tbody></table></div><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">输入 N</th><th scope=\"col\">停机时 R0</th><th scope=\"col\">停机时 R1</th><th scope=\"col\">M[x3101]</th><th scope=\"col\">x3003 执行次数</th></tr></thead><tbody><tr><td>x0004</td><td>x000A</td><td>x0000</td><td>x000A</td><td>4</td></tr><tr><td>xFFFE（−2）</td><td>x0000</td><td>xFFFE</td><td>x0000</td><td>0</td></tr></tbody></table></div><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">N=4 时的轮次</th><th scope=\"col\">R0</th><th scope=\"col\">递减后的 R1</th><th scope=\"col\">BRp 执行后的 PC</th></tr></thead><tbody><tr><td>1</td><td>x0004</td><td>x0003</td><td>x3003</td></tr><tr><td>2</td><td>x0007</td><td>x0002</td><td>x3003</td></tr><tr><td>3</td><td>x0009</td><td>x0001</td><td>x3003</td></tr><tr><td>4</td><td>x000A</td><td>x0000</td><td>x3006</td></tr></tbody></table></div><p>若 N &gt; 0，将 1 + 2 + ⋯ + N 的低 16 位存到 x3101；若 N ≤ 0，则存 0。</p>"
     },
     {
       "label": "MT-03",
@@ -16714,7 +16817,8 @@
         "decode",
         "trace",
         "assembly"
-      ]
+      ],
+      "worked_reference": "<h3>机器码解码</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"机器码解码表格\"><table data-solution-format=\"decode\"><thead><tr><th scope=\"col\">执行次序与地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1 · x3000</td><td>x2206</td><td>LD R1, #6</td><td>R1 ← M[x3007] = x0010</td></tr><tr><td>2 · x3001</td><td>x1041</td><td>ADD R0, R1, R1</td><td>R0 ← x0020，设置 P</td></tr><tr><td>3 · x3002</td><td>x0202</td><td>BRp #2</td><td>PC ← x3003+2 = x3005</td></tr><tr><td>4 · x3005</td><td>x3202</td><td>ST R1, #2</td><td>M[x3008] ← x0010</td></tr><tr><td>5 · x3006</td><td>x903F</td><td>NOT R0, R0</td><td>R0 ← xFFDF</td></tr></tbody></table></div><p>按试题允许的目标地址写法，第一、三、四条可分别写为 LD R1, x3007、BRp x3005、ST R1, x3008。</p><h3>执行追踪</h3><div class=\"table-wrap\" tabindex=\"0\" role=\"region\" aria-label=\"执行追踪表格\"><table data-solution-format=\"trace\"><thead><tr><th scope=\"col\">时点</th><th scope=\"col\">PC</th><th scope=\"col\">IR</th><th scope=\"col\">MAR</th><th scope=\"col\">MDR</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th></tr></thead><tbody><tr><td>执行前</td><td>x3000</td><td>—</td><td>—</td><td>—</td><td>x0000</td><td>x0111</td></tr><tr><td>第 1 条后</td><td>x3001</td><td>x2206</td><td>x3007</td><td>x0010</td><td>x0000</td><td>x0010</td></tr><tr><td>第 2 条后</td><td>x3002</td><td>x1041</td><td>x3001</td><td>x1041</td><td>x0020</td><td>x0010</td></tr><tr><td>第 3 条后</td><td>x3005</td><td>x0202</td><td>x3002</td><td>x0202</td><td>x0020</td><td>x0010</td></tr><tr><td>第 4 条后</td><td>x3006</td><td>x3202</td><td>x3008</td><td>x0010</td><td>x0020</td><td>x0010</td></tr><tr><td>第 5 条后</td><td>x3007</td><td>x903F</td><td>x3006</td><td>x903F</td><td>xFFDF</td><td>x0010</td></tr></tbody></table></div><p>MAR、MDR 记录该指令最后一次访存；LD、ST 记录数据访问，另外三条只有取指。第三条分支跳过 x3003 和 x3004。</p>"
     }
   ],
   "coverage": {
