@@ -9,7 +9,7 @@ async page => {
  assert(data.questions.length===406,'All 406 TestBank questions are present');
  assert(data.questions.filter(q=>q.type==='tf').length===138&&data.questions.filter(q=>q.type==='mc').length===121&&data.questions.filter(q=>q.type==='fill').length===147,'Question type totals match the nine source documents');
  const written=data.written_questions,total=data.questions.length+written.length;
- assert(written.filter(q=>q.source==='assignment').length===36&&written.filter(q=>q.source==='problemset').length===53,'All 89 written questions are embedded');
+ assert(written.filter(q=>q.source==='assignment').length===38&&written.filter(q=>q.source==='problemset').length===53&&written.filter(q=>q.source_unit==='midterm').length===2,'All 91 written questions are embedded, with the two review exercises in Assignment');
  assert(new Set([...data.questions,...written].map(q=>q.label)).size===total,'All labels are unique despite duplicate source numbers');
  assert(await page.locator('#course-switch').getAttribute('data-current-course')==='cps','Course selector identifies CPS2390');
  assert(await page.locator('#submit').isDisabled(),'Choice questions require a selection');
@@ -101,6 +101,33 @@ async page => {
  await page.locator('#search').fill('');await page.locator('[data-mode="wrong"]').click();
  assert((await read()).order.length===1&&await page.locator('.question-id strong').textContent()==='PS3-02','Self-assessed written question enters wrong review');
  await reset();
+ await page.locator('#lc3-guide').click();
+ assert(await page.locator('#lc3-dialog').isVisible()&&await page.locator('#lc3-guide-templates h3').count()===3,'LC-3 guide opens with all three shared formats');
+ await page.keyboard.press('Escape');
+ await page.locator('#source-select').selectOption('assignment');
+ assert((await read()).order.length===38,'The Assignment filter includes both review exercises');
+ await page.locator('#source-select').selectOption('assignment-midterm');
+ assert((await read()).order.length===2&&await page.locator('.question-id strong').textContent()==='MT-02','The Assignment midterm subgroup shows only the two lecture exercises');
+ assert(await page.locator('.explanation').count()===0,'Lecture answers are hidden until revealed');
+ await page.locator('.lc3-template summary').click();
+ await page.locator('#insert-lc3-template').click();
+ const scaffold=await page.locator('#written-draft').inputValue();
+ assert(scaffold.includes('执行效果 / Comment')&&scaffold.includes('执行后 PC')&&scaffold.includes('LC-3 汇编'),'All applicable formats can be inserted into an empty draft');
+ await page.locator('#written-draft').fill('My own trace');
+ await page.reload();
+ await page.locator('.lc3-template summary').click();
+ assert(await page.locator('#insert-lc3-template').isDisabled()&&await page.locator('#written-draft').inputValue()==='My own trace','The template cannot replace an existing draft');
+ await page.locator('#submit').click();
+ assert((await page.locator('.explanation').textContent()).includes('x3007 + x00FA = x3101'),'Lecture reference shows the worked effective address');
+ await page.locator('#self-correct').click();
+ await page.locator('#next').click();
+ assert(await page.locator('.question-id strong').textContent()==='MT-03'&&await page.locator('.midterm-blank').count()===10,'Problem 3 is a ten-blank register-trace exercise');
+ await page.locator('#submit').click();
+ assert((await page.locator('.explanation').textContent()).includes('xFFDF'),'Problem 3 reference shows the final NOT result');
+ await page.locator('#source-select').selectOption('all');
+ await page.locator('#search').fill('C5-MC18');
+ assert(await page.locator('.lc3-template').count()===1&&await page.locator('#insert-lc3-template').count()===0,'An existing related TestBank question shows read-only templates');
+ await reset();
  for(const q of data.questions){
   if(q.type==='fill'){
    await page.locator('#submit').click();
@@ -138,7 +165,7 @@ async page => {
  await page.locator('#help').click();assert(await page.locator('#help-dialog').isVisible(),'Help dialog is usable');await page.keyboard.press('Escape');
  for(const width of [1440,1024,768,390,375,320]){
   await page.setViewportSize({width,height:950});
-  for(const label of ['C1-TF01','C5-MC01','C1-FB03','C5-MC20','A2-01','A5-01','A6-04','PS3-02','C9-TF04']){
+  for(const label of ['C1-TF01','C5-MC01','C1-FB03','C5-MC20','A2-01','A5-01','A6-04','PS3-02','C9-TF04','MT-02','MT-03']){
    await page.locator('#search').fill(label);
    const q=[...data.questions,...written].find(q=>q.label===label);
    if(q.type==='fill'){await page.locator('#submit').click();await page.locator('#self-correct').click();}else if(q.type==='written'){await page.locator('#submit').click();if(q.reference)await page.locator('#self-correct').click();}else {await page.locator(`[data-choice="${q.answer}"]`).click();await page.locator('#submit').click();}

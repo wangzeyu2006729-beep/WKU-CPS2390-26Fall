@@ -4,7 +4,7 @@
 
 [Practice online](https://wangzeyu2006729-beep.github.io/WKU-CPS2390-26Fall/) · Other courses: [MATH3700](https://wangzeyu2006729-beep.github.io/WKU-MATH3700-26Fall/) · [CPS2232](https://wangzeyu2006729-beep.github.io/WKU-CPS2232-26Fall/)
 
-495 questions from the Chapters 1–9 TestBank, Assignments 1–6, and Problem Sets 1–4. TestBank Chapters 1–7 include Chinese question meanings. Chapters 1–5 include detailed Chinese explanations and analysis for all 458 TF/MC alternatives. This is one of the repository owner's Fall 2026 courses at WKU. All three course sites use a compact dark interface and independent browser progress.
+497 questions from the Chapters 1–9 TestBank, Assignments 1–6, Problem Sets 1–4, and two midterm review exercises. TestBank Chapters 1–7 include Chinese question meanings. Chapters 1–5 include detailed Chinese explanations and analysis for all 458 TF/MC alternatives. This is one of the repository owner's Fall 2026 courses at WKU. All three course sites use a compact dark interface and independent browser progress.
 
 ![Practice interface](docs/preview.png)
 
@@ -25,7 +25,7 @@ Click **查看中文释义** below a question to expand its Chinese meaning, inc
 
 The course name opens a compact dark course panel with the current course marked. Use arrow keys or Tab to move, Enter to follow a course, and Escape or an outside click to dismiss. Each course page retains its own independent learning records.
 
-Use the source selector to practice a single Assignment, Problem Set, or original TestBank chapter. The course chapter selector filters by the topics in the lecture slides. Written questions support drafts, bookmarks, and completion tracking. Problem Set questions with supplied solutions support self-assessment.
+Use the source selector to practice a single Assignment, Problem Set, or original TestBank chapter. Under **Assignment**, select **期中讲评** to practice MT-02 (decoding and a summation loop) and MT-03 (PC, IR, MAR, MDR, and register trace). MT-03 uses ten blanks reconstructed from the classroom review table. The course chapter selector filters by the topics in the lecture slides. Written questions support drafts, bookmarks, and completion tracking. Problem Set questions with supplied solutions support self-assessment.
 
 ## Coverage
 
@@ -44,13 +44,17 @@ Use the source selector to practice a single Assignment, Problem Set, or origina
 
 | Written source | Questions in each set | Total |
 |---|---|---:|
-| Assignments 1–6 | 6, 6, 6, 6, 6, 6 | 36 |
+| Assignment | Assignments 1–6 have 6 each, plus Midterm Problems 2 and 3 | 38 |
 | Problem Sets 1–4 | 20, 11, 14, 8 | 53 |
-| **All sources** | **406 TestBank + 89 written** | **495** |
+| **All sources** | **406 TestBank + 91 written** | **497** |
 
 Counts use one card per numbered question and retain subparts within the card. The alarm-clock question moved from PS1-16 to PS2-01, so both source entries remain findable and PS1-16 links to PS2-01 for the solution.
 
 The source selector uses the TestBank's original 2nd-edition numbering. Course Chapter 8 covers subroutines and data structures such as stacks. Course Chapter 9 covers I/O, including the 2nd-edition TestBank Chapter 8 and the TRAP material from TestBank Chapter 9. The TestBank keys follow the 2nd edition, including its TRAP convention. Course assignments and problem sets use the lecture model where applicable.
+
+## LC-3 answer templates
+
+Open **LC-3 作答规范** for instruction forms, effective-address calculations, execution traces, and assembly notation. Related questions show the same decoding, trace, or assembly answer template in the question card. Written questions can insert the applicable templates into an empty draft. MT-02 and MT-03 use these layouts in their reference answers.
 
 ## Practice controls
 
@@ -110,7 +114,7 @@ npx --yes --package @playwright/cli playwright-cli -s=cps2390 run-code --filenam
 npx --yes --package @playwright/cli playwright-cli -s=cps2390 run-code --filename verify-isolation.js
 ```
 
-Checks cover all 495 question completions and available explanations, all 458 option explanations, migration back to source keys, filters, persistence, storage-denied operation, and answered layouts from 320 to 1440 pixels. Isolation checks use independent browser contexts. The local cross-course bridge requires the MATH3700 HTML at `tmp/math-index.html` (copy it from the sibling course checkout); public isolation checks do not need that fixture. See `docs/verification.json` and the additional course checks in `docs/` for verified results.
+Checks cover all 497 question completions and available explanations, all 458 option explanations, migration back to source keys, filters, persistence, storage-denied operation, and answered layouts from 320 to 1440 pixels. Isolation checks use independent browser contexts. The local cross-course bridge requires the MATH3700 HTML at `tmp/math-index.html` (copy it from the sibling course checkout); public isolation checks do not need that fixture. See `docs/verification.json` and the additional course checks in `docs/` for verified results.
 
 ## License and attribution
 

@@ -29,3 +29,7 @@ textbook figures retain their respective rights.
 
 This is an independent course-revision tool, not an official university
 website or a claim of instructor or university endorsement.
+
+The two midterm exercises are transcribed from the supplied classroom review
+slides. The practice blanks in Problem 3 were reconstructed from the completed
+review table.

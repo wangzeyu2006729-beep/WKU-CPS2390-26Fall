@@ -6858,6 +6858,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 4.pdf：冯诺依曼模型（PDF 3–14 页）、指令格式与六阶段指令周期（21–36 页）。采用课件多周期数据通路。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "若存储器访问耗时是寄存器访问的 100 倍，则 LDR 相比 JMP R3 所需机器周期如何？",
         "options": [
@@ -8278,6 +8281,9 @@
         "应选。分支、跳转等控制指令可把下一地址从 x4001 改成 x5000；程序不必永远顺序执行。",
         "不选。题述在上述课程模型下成立：分支、跳转等控制指令可把下一地址从 x4001 改成 x5000；程序不必永远顺序执行。"
       ],
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "若正在处理 x4000 地址处的指令，下一条指令有可能位于 x5000。",
         "options": [
@@ -8657,6 +8663,10 @@
         "应选。1110 111 000000000 是 LEA R7,#0。取指后 PC=xF012，R7←xF012，最高位为 1，按课件/第二版约定置 N=1、Z=P=0。第三版 LEA 不更新条件码，不能混用这两种规则。",
         "不选。题述在上述课程模型下成立：1110 111 000000000 是 LEA R7,#0。取指后 PC=xF012，R7←xF012，最高位为 1，按课件/第二版约定置 N=1、Z=P=0。第三版 LEA 不更新条件码，不能混用这两种规则。"
       ],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "位于地址 0xF011 的指令 1110111000000000 执行后会设置 N 条件码。",
         "options": [
@@ -8698,6 +8708,10 @@
       "option_explanations": [
         "不选。题述不成立：在 x5200 取指后 PC=x5201，offset9 范围 −256…255，最远向下到 x5101，无法到 x5000；所需位移为 −513。",
         "应选。题述不成立：在 x5200 取指后 PC=x5201，offset9 范围 −256…255，最远向下到 x5101，无法到 x5000；所需位移为 −513。"
+      ],
+      "lc3_templates": [
+        "decode",
+        "trace"
       ],
       "zh": {
         "text": "位于 0x5200 的条件分支指令能够把 PC 改为 0x5000。",
@@ -8952,6 +8966,9 @@
         "应选。ST 的 FETCH 要把指令读入 MDR；存结果时还要把源寄存器的数据送入 MDR 再写存储器，因此整个指令周期至少两次写 MDR。",
         "不选。题述在上述课程模型下成立：ST 的 FETCH 要把指令读入 MDR；存结果时还要把源寄存器的数据送入 MDR 再写存储器，因此整个指令周期至少两次写 MDR。"
       ],
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "在 ST 指令的整个指令周期中，LC-3 数据通路的 MDR 至少被写入两次，参见教材图 5.9。",
         "options": [
@@ -9006,6 +9023,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode"
+      ],
       "zh": {
         "text": "哪条指令能够引用距该指令 1000 个位置的存储位置？",
         "options": [
@@ -9108,6 +9128,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "分别执行上方列出的 i、ii、iii 三条指令，哪些执行后的 PC 为 0x306E？指令机器码与所在地址见英文题干。",
         "options": [
@@ -9208,6 +9232,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "哪条 LC-3 指令在整个指令周期中都不访问存储器？",
         "options": [
@@ -9258,6 +9285,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "哪条 LC-3 指令不通过访问存储器来取得操作数？",
         "options": [
@@ -9311,6 +9341,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode"
+      ],
       "zh": {
         "text": "上方列出的 i、ii、iii 中，哪些指令把 R5 的值复制到 R6？机器码见英文题干。",
         "options": [
@@ -9471,6 +9504,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "执行上方指令序列前，N=0、Z=0、P=1。序列执行后条件码是什么？地址和机器码见英文题干。",
         "options": [
@@ -9671,6 +9708,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "地址 0x5F55 处的指令为 0000101100000000，哪个描述符合其操作？",
         "options": [
@@ -9724,6 +9765,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode"
+      ],
       "zh": {
         "text": "上方位于 0x0200 的四条候选指令，哪些会清零 R5？各条机器码见英文题干。",
         "options": [
@@ -9826,6 +9870,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "source_issue",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "若执行上方指令后控制转移到 0x4444，执行前 R1 与 R2 应有什么关系？地址和机器码见英文题干。",
         "options": [
@@ -9876,6 +9924,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "若执行上方指令序列后 R0=1，可以推断 R5 有什么性质？地址和机器码见英文题干。",
         "options": [
@@ -9930,6 +9982,10 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "source_issue",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ],
       "zh": {
         "text": "若执行上方指令序列后 R0=5，可以推断 R5 有什么性质？地址和机器码见英文题干。",
         "options": [
@@ -10189,6 +10245,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "trace"
+      ],
       "zh": {
         "text": "STI 在整个指令周期中共执行 ____[1] 次存储器访问。",
         "options": []
@@ -10225,6 +10284,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode"
+      ],
       "zh": {
         "text": "地址 0x5611 处的指令 0011000100101111 执行后，会把 R0 的值存入地址 0x____[1]。",
         "options": []
@@ -10411,6 +10473,9 @@
       "review_revision": "2026-10-22.2-source",
       "references": "课程 CHAPTER 5.pdf 与 CHAPTER 5 - Part 2.pdf：LC-3 指令与数据通路。采用课件/第二版 LC-3；LEA 更新 NZP（Part 2，PDF 20 页），区别于第三版。",
       "review_status": "reviewed",
+      "lc3_templates": [
+        "decode"
+      ],
       "zh": {
         "text": "位于 0x6631 的 LD 指令可引用的最大存储地址是 0x____[1]。",
         "options": []
@@ -12275,6 +12340,9 @@
       "answer": "F",
       "source_answer": "F",
       "answer_basis": "source",
+      "lc3_templates": [
+        "assembly"
+      ],
       "zh": {
         "text": "为了处理指令 LD R1,A，对程序中 A 标签的位置有什么要求？",
         "options": [
@@ -12339,6 +12407,9 @@
       "answer": "A",
       "source_answer": "A",
       "answer_basis": "source",
+      "lc3_templates": [
+        "assembly"
+      ],
       "zh": {
         "text": "LC-3 指令 ADD R1,R2, #45 会造成错误。错误会在哪个阶段被发现？",
         "options": [
@@ -12369,6 +12440,9 @@
       "answer": "A",
       "source_answer": "A",
       "answer_basis": "source",
+      "lc3_templates": [
+        "assembly"
+      ],
       "zh": {
         "text": "LC-3 指令 ADD R6,R7,R8 会造成错误。错误会在哪个阶段被发现？",
         "options": [
@@ -12898,7 +12972,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 352,
@@ -12924,7 +13001,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 353,
@@ -13396,7 +13476,11 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "id": 371,
@@ -13422,7 +13506,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 372,
@@ -13562,7 +13649,11 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "id": 377,
@@ -13658,7 +13749,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 381,
@@ -13682,7 +13776,11 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "id": 382,
@@ -13851,7 +13949,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode"
+      ]
     },
     {
       "id": 389,
@@ -13875,7 +13976,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 390,
@@ -13900,7 +14004,10 @@
         8,
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 391,
@@ -13926,7 +14033,11 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "id": 392,
@@ -13952,7 +14063,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 393,
@@ -14004,7 +14118,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 395,
@@ -14057,7 +14174,11 @@
         8,
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "id": 397,
@@ -14083,7 +14204,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 398,
@@ -14135,7 +14259,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 400,
@@ -14161,7 +14288,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 401,
@@ -14187,7 +14317,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 402,
@@ -14239,7 +14372,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode"
+      ]
     },
     {
       "id": 404,
@@ -14265,7 +14401,10 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "id": 405,
@@ -14317,7 +14456,11 @@
       "chapters": [
         9
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "id": 407,
@@ -14761,7 +14904,10 @@
       "chapters": [
         8
       ],
-      "answer_basis": "source"
+      "answer_basis": "source",
+      "lc3_templates": [
+        "decode"
+      ]
     }
   ],
   "written_questions": [
@@ -15063,7 +15209,10 @@
       "type": "written",
       "bank": "written",
       "text": " Shown below is a byte-addressable memory consisting of eight locations, and its associated MAR and MDR. Both MAR and MDR consist of flip-flops that are latched at the start of each clock cycle based on the values on their corresponding input lines. A memory read is initiated every cycle, and the data is available by the end of that cycle. \n   \n Just before the start of cycle 1, MAR contains 000, MDR contains 00010101, and the contents of each memory location is as shown. \n   \n a. What do MAR and MDR contain just before the end of cycle 1? \n MAR: \n\n MDR: \n\n b. What does MDR contain just before the end of cycle 4? \n MDR: \n",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "A3-06",
@@ -15083,7 +15232,10 @@
       "type": "written",
       "bank": "written",
       "text": " The following table represents a small memory. Refer to this table for the following questions. \n      Address Location    Data   \n   0000 \n 0001 \n 0010 \n 0011 \n 0100 \n 0101 \n 0110 \n 0111    0001 1110 0100 0010 \n 1111 0000 0010 0100 \n 0110 1111 0000 0001 \n 0000 0000 0000 1000 \n 0000 0000 0110 0110 \n 0000 0000 0000 0110 \n 1111 1110 1101 0000 \n 0000 0110 1101 1001      \n a. (10 points) What binary value does location 3 contain? Location 6? \n b. (20 points) The binary value within each location can be interpreted in many ways. We have seen that binary values can represent unsigned numbers, 2’s complement signed numbers, floating point numbers, and so forth. \n (1) Interpret location 0 and location 1 as 2’s complement integers. \n (2) Interpret location 4 as an ASCII value. \n (3) Interpret locations 6 and 7 as an IEEE floating point number. \n Location 6 contains number[15:0]. Location 7 contains number[31:16]. \n (4) Interpret location 0 and location 1 as unsigned integers. \n c. (5 points)  In the von Neumann model, the contents of a memory location can also be an instruction. If the binary pattern in location 0 were interpreted as an instruction, what instruction would it represent? \n d. (5 points) A binary value can also be interpreted as a memory address. Say the value stored in location 5 is a memory address. To which location does it refer? What binary value does that location contain? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode"
+      ]
     },
     {
       "label": "A4-01",
@@ -15101,7 +15253,11 @@
       "type": "written",
       "bank": "written",
       "text": " Write LC-3 instructions in hexadecimal for implementing the following tasks. \n a. Using a single instruction, move the value of R1 into R3. \n b. Using a single instruction, clear the contents of R2. \n c. Using multiple instructions, perform the operation R1 minus R2 and store the result in R3. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "assembly"
+      ]
     },
     {
       "label": "A4-02",
@@ -15137,7 +15293,11 @@
       "type": "written",
       "bank": "written",
       "text": " Consider the LC-3 program below. \n      Address    Instruction   \n   x4000    1001 010 001 111111   \n   x4001    0001 010 010 1 00010   \n   x4002    0101 011 010 0 00 011   \n   x4003    0000 0 1 1 000000110      \n a. Assume that the PC is initially set to x4000 and that the initial contents of the registers R1, R2, and R3 are the values in the table below. Fill out the table for the values of R1, R2, R3, and the PC after the line 0x4003 is executed. \n        Initial    After x4003   \n   R1    1     \n   R2    2     \n   R3    3     \n   PC    x4000        \n b. Which condition codes are set? \n c. Now assume that the PC is again set to x4000 and the initial contents of the registers R1, R2, and R3 are the values in the next table. Fill out the same missing information. \n        Initial    After x4003   \n   R1    2     \n   R2    -1     \n   R3    -1     \n   PC    x4000        \n d. Which condition codes are set? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "A4-04",
@@ -15155,7 +15315,10 @@
       "type": "written",
       "bank": "written",
       "text": " We are about to execute the following code snippet. Assume that before execution R1 = 0x4023 and that the value stored at 0x4010 is 0x4015. Complete each of the below LC-3 machine instructions so that each instruction loads the data at address 0x4015 into R3, or indicate that it is not possible and why. \n      Address    Instruction   \n   x4000    0010   \n   x4001    1010   \n   x4002    0110   \n   x4003    1110      ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode"
+      ]
     },
     {
       "label": "A4-05",
@@ -15173,7 +15336,10 @@
       "type": "written",
       "bank": "written",
       "text": " The LC-3 does not have an opcode for logical function NOR. That is, there is no instruction in the LC-3 ISA that performs the NOR operation. However, we can write a sequence of instructions to implement the NOR operation. The three instruction sequence below performs the NOR of the contents of R0 and R1 and puts the result in R2. Fill in the two missing instructions so that the three instruction sequence will do the NOR operation. \n (Hint: R0 NOR R1 = NOT(R0 OR R1) = ? (Use DeMorgan's Law)) \n 1) 1001 011 000 111111\n2)\n3) ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "A4-06",
@@ -15192,7 +15358,11 @@
       "type": "written",
       "bank": "written",
       "text": " We are about to execute the program below. Assume the condition codes before execution are N=1, Z=0, P=0. \n      Address    Instruction    Comment   \n   x3000    0101 001 001 1 00000     \n   x3001    0001 001 001 1 00010     \n   x3002    0010 010 011111101     \n   x3003    0000 0 0 1 000000011     \n   x3004    0011 001 011111101     \n   x3005    0000 0 1 0 000000001     \n   x3006    0011 001 011111100     \n   x3007    1111 0000 00100101        \n a. Fill in the comments for the above program describing what each instruction does. For example, if one of the instructions was 1001 0100 1111 1111, then the comment for this instruction should be \"R2 <- NOT(R3)\". \n b. If the initial condition of the memory locations 0x3100 to 0x3103 before executing the code are as shown below (i.e., all are 0), what are the final values at these memory locations after executing the code? \n      Address    Initial Value    Final Value   \n   x3100    x0000     \n   x3101    x0000     \n   x3102    x0000     \n   x3103    x0000        \n c. If the initial conditions were different (i.e., value at 0x3100 is now changed to 0xFFFF, as shown in the table below) and then the program is run, what would be the final value at the memory locations 0x3100 to 0x3103 after executing the code? \n      Address    Initial Value    Final Value   \n   x3100    xFFFF     \n   x3101    x0000     \n   x3102    x0000     \n   x3103    x0000        \n d. If the whole memory is relocated by 0x1000, i.e., if the instructions start at 0x2000 (instead of 0x3000) and the data values start at 0x2100 (instead of 0x3100), will these instructions still work? Specify why or why not. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "A5-01",
@@ -15210,7 +15380,12 @@
       "type": "written",
       "bank": "written",
       "text": " Consider the following assembly code: \n            .ORIG   x4000\n            LEA         R3, INPUT\n            LD          R1, SIZE\n            ADD         R3, R3, R1\nLOOP    LDR         R0, R3, #-1\n            ADD         R3, R3, #-1\n            ADD         R1, R1, #-1\n            BRp         LOOP\n            HALT\nINPUT   .STRINGZ \"I Like LC-3\"\nSTRING  .BLKW  4\nINPUT2  .FILL       x1\nSIZE        .FILL       #11\n            .END  \n In the first pass, the assembler creates the symbol table. Fill in the symbol table created by the assembler for this program. (5 points) \n     Symbol  Address    \n      \n      \n      \n      \n      \n   \n How many times does the instruction at label LOOP execute? (5 points) \n In the second pass, the assembler creates a binary (.obj) version of the program, using the entries from the symbol table. Write the binary code generated for the first two instructions (LEA and LD). (5 points) ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "A5-02",
@@ -15228,7 +15403,10 @@
       "type": "written",
       "bank": "written",
       "text": " Identify 3 assembly errors in the following program: \n              .ORIG x3001\n            AND R5, R5, ZERO\n            LD R5, STRING\nNEXT        ADD R5, R5, #1\n            BRz NEXT\n            LDR R4, R5, #0\n            SUB R4, R4, #1\n            ST R4, STRING\nNEXT        HALT\nZERO        .FILL #0\nSTRING  .STRINGZ \"Hurray !!!\"\n            .END  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "A5-03",
@@ -15247,7 +15425,10 @@
       "type": "written",
       "bank": "written",
       "text": " Consider the following assembly program: \n  .ORIG X3000\nAND R4, R4, #0\n            LD R5, INPUT\nLOOP    BRz END\n            BRp SKIP\n            ADD R4, R4, #1\nSKIP        ADD R5, R5, R5\n            BR LOOP\nEND    ST  R4, RESULT\n            HALT\nINPUT       .FILL x1234\nRESULT .BLKW 1\n            .END  \n Briefly explain what the program does. (i.e., Specify how the value at RESULT relates to value at the INPUT after the execution of the program.) (5 points) \n How many times does the instruction at label LOOP execute? (5 points) \n What value will be contained in R5 after the execution of the program? (5 points) ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "A5-04",
@@ -15265,7 +15446,10 @@
       "type": "written",
       "bank": "written",
       "text": " The following LC-3 program compares two character strings of the same length. The source strings are in the .STRINGZ form. The first string starts at memory location x4000, and the second string starts at memory location x4100. If the strings are the same, the program terminates with the value 1 in R5. Insert instructions at (a), (b), and (c) that will complete the program. \n  .ORIG x3000\nLD R1, FIRST\nLD R2, SECOND\nAND R0, R0, #0\nLOOP     -------------- (a)\nLDR R4, R2, #0\nBRz NEXT\nADD R1, R1, #1\nADD R2, R2, #1\n-------------- (b)\n-------------- (c)\nADD R3, R3, R4\nBRz LOOP\nAND R5, R5, #0\nBRnzp DONE\nNEXT     AND R5, R5, #0\nADD R5, R5, #1\nDONE     TRAP x25\nFIRST     .FILL x4000\nSECOND .FILL x4100\n.END  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "A5-05",
@@ -15284,7 +15468,10 @@
       "type": "written",
       "bank": "written",
       "text": " Using the iteration construct, write an LC-3 assembly program that displays exactly 100 Zs on the screen (Assume that .ORIG x3000). ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "A5-06",
@@ -15303,7 +15490,10 @@
       "type": "written",
       "bank": "written",
       "text": " Write a short LC-3 program that compares the two numbers in R1 and R2 and puts the value 0 in R0 if R1 = R2, 1 if R1 > R2, and −1 if R1 < R2 (Assume that .ORIG x3000). ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "A6-01",
@@ -15339,7 +15529,10 @@
       "type": "written",
       "bank": "written",
       "text": " a. How many trap service routines can be implemented in the LC-3? Why? \n b. Why must an RTI instruction be used to return from a TRAP routine? Why won’t a BR (Unconditional Branch) instruction work instead? \n c. How many accesses to memory are made during the processing of a TRAP instruction? Assume the TRAP is already in the IR. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "A6-03",
@@ -15357,7 +15550,10 @@
       "type": "written",
       "bank": "written",
       "text": " Assume the program executes in Supervisor mode, what does the following LC-3 program do? \n  .ORIG x3000\nLD R0,ASCII\nLD R1,NEG\nAGAIN     LDI R2,DSR\nBRzp AGAIN\nSTI R0,DDR\nADD R0,R0,#1\nADD R2,R0,R1\nBRnp AGAIN\nHALT\nASCII     .FILL x0041    ; x0041 is the ASCII code for ‘A’\nNEG     .FILL xFFB6     ; -x004A, where x004A is ASCII code for ‘J’    \nDSR     .FILL xFE04    ; DSR\nDDR     .FILL xFE06    ; DDR\n.END  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "A6-04",
@@ -15375,7 +15571,12 @@
       "type": "written",
       "bank": "written",
       "text": " Consider the following LC-3 assembly language program: \n  .ORIG x3000\nL1     LEA R1, L1\nAND R2, R2, x0\nADD R2, R2, x2\nLD R3, P1\nL2     LDR R0, R1, xC\nOUT            ; Write R0[7:0] to the monitor\nADD R3, R3, #-1\nBRz GLUE\nADD R1, R1, R2\nBR L2\nGLUE     HALT\nP1     .FILL xB\n.STRINGZ \"HBoeoakteSmtHaotren!s\"\n.END  \n a. After this program is assembled and loaded, what 16-bit binary pattern is stored in memory location x3005? \n b. Which instruction is executed after instruction x3005 is executed, and what is its memory address (Check the trap vector table Figure 9.10 on page 329 of the textbook)? \n c. Which instruction is executed prior to instruction x3006? \n d. What is the output of this program?    教材第 3 版 · Figure 9.10（第 329 页）  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "A6-05",
@@ -15394,7 +15595,11 @@
       "type": "written",
       "bank": "written",
       "text": " Assume the program executes in Supervisor mode, the program below, when complete, should print the following to the monitor:\nABCFGH\nInsert instructions at (a)–(d) that will complete the program. \n  .ORIG x3000\n    LEA R1, TESTOUT\nBACK_1 LDR R0, R1, #0\nBRz NEXT_1\nTRAP x21\n------------ (a)\nBRnzp BACK_1\n;\nNEXT_1 LEA R1, TESTOUT\nBACK_2 LDR R0, R1, #0\nBRz NEXT_2\nJSR SUB_1\nADD R1, R1, #1\nBRnzp BACK_2\n;\nNEXT_2 ------------ (b)\n;\nSUB_1 ------------ (c)\nK     LDI R2, DSR\n------------ (d)\nSTI R0, DDR\nRET\nDSR     .FILL xFE04\nDDR     .FILL xFE06\nTESTOUT .STRINGZ \"ABC\"\n.END  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "A6-06",
@@ -15413,7 +15618,10 @@
       "type": "written",
       "bank": "written",
       "text": " Write a program that checks the initial value in memory location x4000 to see if it is a valid ASCII code, and if it is a valid ASCII code, prints the character. If the value in x4000 is not a valid ASCII code, then the program does not print it out (do nothing). \n Hint: Standard ASCII uses 7 bits, so the valid codes are x0000 to x007F (0 to 127). In a 16-bit word, this means bits [15:7] must all be 0. Any 1 in those 9 bits means the value is not ASCII. Thus, you can use xFF80 as a bit MASK to check the bits [15:7] of the initial value, that is, when ANDed with xFF80 and the result is zero, then the initial value is a valid ASCII code. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "PS1-01",
@@ -15938,7 +16146,11 @@
       "type": "written",
       "bank": "written",
       "text": " Write a program in LC-3 machine language that places a 1 into R0 if the value in R1 is identical to the value in R2, and places a 0 into R0 if the values in R1 and R2 are different. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "assembly"
+      ]
     },
     {
       "label": "PS2-10",
@@ -15957,7 +16169,12 @@
       "type": "written",
       "bank": "written",
       "text": " Write the LC-3 assembly code for the following program, then explain what it does.\n\nx5920\nx907F\nx1021\nx1002\nx0801\nx1921\nxF025 ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "PS2-11",
@@ -15976,7 +16193,10 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 6.14) Consider the following assembly language program: \n        AND R2, R2, #0   \n   LOOP    ADD R1, R1, #-3   \n     BRn END   \n     ADD R2, R2, #1   \n     BRnzp LOOP   \n   END    HALT      \n What are the possible initial values of R1 that cause the final value in R2 to be 3? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "PS3-01",
@@ -15994,7 +16214,10 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 5.31) The following diagram shows a snapshot of the 8 registers of the LC-3 before and after the instruction at location x1000 is executed. Fill in the bits of the instruction at location x1000. \n      Register    Before    After   \n    R0     x0000    x0000   \n    R1     x1111    x1111   \n    R2     x2222    x2222   \n    R3     x3333    x3333   \n    R4     x4444    x4444   \n    R5     x5555    xFFF8   \n    R6     x6666    x6666   \n    R7     x7777    x7777      \n      Memory Location    Value   \n   x1000     0001 ________________________       ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode"
+      ]
     },
     {
       "label": "PS3-02",
@@ -16012,7 +16235,11 @@
       "type": "written",
       "bank": "written",
       "text": " The memory locations x3000 to x3007 contain the values as shown in the table below. Assume the memory contents below are loaded into the simulator and the PC has been set to point to location x3000. Assume that a breakpoint has been placed to the left of the HALT instruction (i.e. at location x3006 which contains 1111 0000 0010 0101). Assume that before the program is run, each of the 8 registers has the value x0000 and the NZP bits are 010. \n     Memory Location  Value    \n  x3000  0101000000100000  \n  x3001  0001000000100101  \n  x3002  0010001000000100  \n  x3003  0001000000000000  \n  x3004  0001001001111111  \n  x3005  0000001111111101  \n  x3006  1111000000100101  \n  x3007  0000000000000100  \n   \n In no more than 15 words, summarize what this program will do when the Run button is pushed in the simulator. \n Hint: What relationship is there between the value loaded from memory and the final value in R0 after the program has completed? \n What are the contents of the PC, the 8 general purpose registers (R0-R7), and the N, Z, and P condition code registers after the program completes? \n What is the total number of CPU clock cycles that this program will take to execute until it reaches the breakpoint? (Note: when there is a breakpoint placed at an instruction, the program stops right before executing the instruction, not after.) \n Note: Assume each state that accesses memory takes 5 cycles to complete and every other state takes 1 cycle to execute. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "PS3-03",
@@ -16030,7 +16257,10 @@
       "type": "written",
       "bank": "written",
       "text": " Below is a segment of LC-3 assembly language program. \n       ADD R2, R1, #0    \n  HERE  ADD R3, R2, #-1  \n    AND R3, R3, R2  \n    BRz END  \n    ADD R2, R2, #1  \n    BRnzp HERE  \n  END  HALT  \n   \n If the data in R1 is an unsigned integer between 2 and 32768 (inclusive), what does the program do? \n (Hint: what is the relationship between the resulting integer in R2 and the original integer in R1?) ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "PS3-04",
@@ -16048,7 +16278,11 @@
       "type": "written",
       "bank": "written",
       "text": " What does the following program do (in 15 words or fewer)? The PC is initially at x3000. \n     Memory Location  Value    \n  x3000  0101 000 000 1 00000  \n  x3001  0010 001 011111110  \n  x3002  0000 010 000000100  \n  x3003  0000 011 000000001  \n  x3004  0001 000 000 1 00001  \n  x3005  0001 001 001 000 001  \n  x3006  0000 111 111111011  \n  x3007  1111 0000 0010 0101  \n   ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "PS3-05",
@@ -16066,7 +16300,12 @@
       "type": "written",
       "bank": "written",
       "text": " Prior to executing the following program, memory locations x3100 through x4000 are initialized to random values, exactly one of which is negative. The following program finds the address of the negative value, and stores that address into memory location x3050. Two instructions are missing. Fill in the missing instructions to complete the program. The PC is initially at x3000. \n     Memory Location  Value    \n  x3000  1110 000 011111111  \n  x3001    \n  x3002    \n  x3003  0001 000 000 1 00001  \n  x3004  0000 111 111111100  \n  x3005  0011 000 001001010  \n  x3006  1111 0000 0010 0101  \n   ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "PS3-06",
@@ -16085,7 +16324,10 @@
       "type": "written",
       "bank": "written",
       "text": " The LC-3 has just finished executing a large program. A careful examination of each clock cycle reveals that the number of executed store instructions (ST, STR, and STI) is greater than the number of executed load instructions (LD, LDR, and LDI). However, the number of memory write accesses is less than the number of memory read accesses, excluding instruction fetches. How can that be? Be sure to specify which instructions may account for the discrepancy. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "PS3-07",
@@ -16103,7 +16345,11 @@
       "type": "written",
       "bank": "written",
       "text": " (7.2) An LC-3 assembly language program contains the instruction: \n  ASCII       LD R1, ASCII  \n The label ASCII corresponds to the address x4F08. If this instruction is executed during the running of the program, what will be contained in R1 immediately after the instruction is executed? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "assembly"
+      ]
     },
     {
       "label": "PS3-08",
@@ -16121,7 +16367,10 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 7.10) The following program fragment has an error in it. Identify the error and explain how to fix it. \n       ADD R3, R3, #30    \n    ST R3, A  \n    HALT  \n  A  .BLKW 1  \n   \n Will this error be detected when this code is assembled or when this code is run on the LC-3? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "PS3-09",
@@ -16139,7 +16388,10 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 6.14) Consider the following assembly language program: \n       AND R2, R2, #0    \n  LOOP  ADD R1, R1, #-3  \n    BRn END  \n    ADD R2, R2, #1  \n    BRnzp LOOP  \n  END  HALT  \n   \n What are the possible initial values of R1 that cause the final value in R2 to be 3? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "PS3-10",
@@ -16157,7 +16409,11 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 7.16) Assume a sequence of nonnegative integers is stored in consecutive memory locations, one integer per memory location, starting at location x4000. Each integer has a value between 0 and 30,000 (decimal). The sequence terminates with the value -1 (i.e., xFFFF). \n Create the symbol table entries generated by the assembler when translating the following routine into machine code: \n       .ORIG x3000    \n    AND R4, R4, #0  \n    AND R3, R3, #0  \n    LD R0, NUMBERS  \n  LOOP  LDR R1, R0, #0  \n    NOT R2, R1  \n    BRz DONE  \n    AND R2, R1, #1  \n    BRz L1  \n    ADD R4, R4, #1  \n    BRnzp NEXT  \n  L1  ADD R3, R3, #1  \n  NEXT  ADD R0, R0, #1  \n    BRnzp LOOP  \n  DONE  TRAP x25  \n  NUMBERS  .FILL x4000  \n    .END  \n   \n What does the above program do? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "PS3-11",
@@ -16175,7 +16431,11 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 7.18) The following LC-3 program compares two character strings of the same length. The source strings are in the .STRINGZ form. The first string starts at memory location x4000, and the second string starts at memory location x4100. If the strings are the same, the program terminates with the value 1 in R5; otherwise the program terminates with the value 0 in R5. Insert one instruction each at (a), (b), and (c) that will complete the program. (Note: The memory location immediately following each string contains x0000.) \n       .ORIG x3000      \n    LD R1, FIRST    \n    LD R2, SECOND    \n    AND R0, R0, #0    \n  LOOP  ____________________  ; (a)  \n    LDR R4, R2, #0    \n    BRz NEXT    \n    ADD R1, R1, #1    \n    ADD R2, R2, #1    \n    ____________________  ; (b)  \n    ____________________  ; (c)  \n    ADD R3, R3, R4    \n    BRz LOOP    \n    AND R5, R5, #0    \n    BRnzp DONE    \n  NEXT  AND R5, R5, #0    \n    ADD R5, R5, #1    \n  DONE  TRAP x25    \n  FIRST  .FILL x4000    \n  SECOND  .FILL x4100    \n    .END    \n   ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "PS3-12",
@@ -16194,7 +16454,11 @@
       "type": "written",
       "bank": "written",
       "text": " The data at memory address x3500 is a bit vector with each bit representing whether a certain power plant in the area is generating electricity (bit = 1) or not (bit = 0). The program counts the number of power plants that generate electricity and stores the result at x3501. However, the program contains a mistake which prevents it from correctly counting the number of electricity generating (operational) power plants. Identify it and explain how to fix it. \n       .ORIG x3000    \n    AND R0, R0, #0  \n    LD R1, NUMBITS  \n    LDI R2, VECTOR  \n    ADD R3, R0, #1  \n  CHECK  AND R4, R2, R3  \n    BRz NOTOPER  \n    ADD R0, R0, #1  \n  NOTOPER  ADD R3, R3, R3  \n    ADD R1, R1, #-1  \n    BRp CHECK  \n    STR R0, R2, #1  \n    TRAP x25  \n  NUMBITS  .FILL #16  \n  VECTOR  .FILL x3500  \n    .END  \n   ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace",
+        "assembly"
+      ]
     },
     {
       "label": "PS3-13",
@@ -16213,7 +16477,11 @@
       "type": "written",
       "bank": "written",
       "text": " The following program does not do anything useful. However, being an electronic idiot, the LC-3 will still execute it. \n         .ORIG x3000    \n      LD R0, Addr1    \n      LEA R1, Addr1    \n      LDI R2, Addr1    \n      LDR R3, R0, #-6    \n      LDR R4, R1, #0    \n      ADD R1, R1, #3    \n      ST R2, #5    \n      STR R1, R0, #3    \n      STI R4, Addr4    \n      HALT    \n    Addr1      .FILL x300B    \n    Addr2      .FILL x000A    \n    Addr3      .BLKW 1    \n    Addr4      .FILL x300D    \n    Addr5      .FILL x300C    \n      .END       \n Without using the simulator, answer the following questions: \n a. What will the values of registers R0 through R4 be after the LC-3 finishes executing the ADD instruction? \n b. What will the values of memory locations Addr1 through Addr5 be after the LC-3 finishes executing the HALT instruction? ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "PS3-14",
@@ -16231,7 +16499,11 @@
       "type": "written",
       "bank": "written",
       "text": " An LC-3 program is stored in memory locations x4000 to x4005. Note that the branch instruction in memory location x4002 has an unspecified PCoffset9, denoted as X. \n     Address  Instruction    \n  x4000  0101 000 000 1 00000  \n  x4001  0001 000 000 1 00001  \n  x4002  0000 011 X  \n  x4003  0001 000 000 1 00010  \n  x4004  0001 000 000 1 00011  \n  x4005  1111 0000 0010 0101  \n   \n The program starts executing with PC = x4000. \n Your job: In the table below, for each value of X, answer the question: “Does the program halt?” (Yes or No). If your answer is “Yes”, answer the question: “What value is stored in R0 immediately before the HALT instruction executes?” If your answer is “No”, put a dash in the column labeled “Value stored in R0”. \n     X  Does the program halt?  Value stored in R0    \n  000000010      \n  000000001      \n  000000000      \n  111111111      \n  111111110      \n   ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace"
+      ]
     },
     {
       "label": "PS4-01",
@@ -16285,7 +16557,10 @@
       "type": "written",
       "bank": "written",
       "text": " (Adapted from 8.6) Rewrite the PUSH and POP routines – which we wrote in lecture and appear in Chapter 8 of the book (see Figure 8.11) – such that the stack on which they operate holds elements that take up two memory locations each. Assume we are writing a program to simulate a stack machine that manipulates 32-bit integers with the LC-3. We would need PUSH and POP routines that operate with a stack that holds elements that take up two memory locations each. Rewrite the PUSH and POP routines for this to be possible. \n Assume the lower 16 bits are in R0 and the upper 16 bits are in R1. Ignore stack overflow and underflow checks.    教材第 3 版 · Figure 8.11（第 279 页）  ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "PS4-04",
@@ -16321,7 +16596,10 @@
       "type": "written",
       "bank": "written",
       "text": " Assume that you have the following table in your program: \n MASKS   .FILL x0001 \n .FILL x0002 \n .FILL x0004 \n .FILL x0008 \n .FILL x0010 \n .FILL x0020 \n .FILL x0040 \n .FILL x0080 \n .FILL x0100 \n .FILL x0200 \n .FILL x0400 \n .FILL x0800 \n .FILL x1000 \n .FILL x2000 \n .FILL x4000 \n .FILL x8000 \n Assume the bit index in R1 is an integer between 0 and 15 (inclusive). \n a. Write a subroutine CLEAR in LC-3 assembly language that clears a bit in R0 using the table above. The index of the bit to clear is specified in R1. R0 and R1 are inputs to the subroutine. \n b. Write a similar subroutine SET that sets the specified bit instead of clearing it. \n Hint: You should remember to save and restore any registers your subroutine uses (the \"callee save\" convention). Use the RET instruction as the last instruction in your subroutine (R7 contains the address of where to return to.) ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
     },
     {
       "label": "PS4-06",
@@ -16339,7 +16617,10 @@
       "type": "written",
       "bank": "written",
       "text": " (9.26) The following program is supposed to print the number 5 on the screen. It does not work. Why? Answer in no more than ten words, please. \n .ORIG     x3000 \n JSR    A \n OUT        ;TRAP  x21 \n BRnzp    DONE \n A     AND    R0,R0,#0 \n ADD    R0,R0,#5 \n JSR    B \n RET \n DONE    HALT \n ASCII    .FILL    x0030 \n B    LD    R1,ASCII \n ADD    R0,R0,R1 \n RET \n .END ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "trace"
+      ]
     },
     {
       "label": "PS4-07",
@@ -16375,34 +16656,110 @@
       "type": "written",
       "bank": "written",
       "text": " Suppose we want to make a 10 item queue starting from location x4000. In class, we discussed using a HEAD and a TAIL pointer to keep track of the beginning and end of the queue. In fact, we suggested that the HEAD pointer could point to the first element that we would remove from the queue and the TAIL pointer could point to the last element that we have added to the queue. It turns out that our suggestion does not work.\n\nPart a) What is wrong with our suggestion? (Hint: how do we check if the queue is full? How do we check if it is empty?) \n Part b) Suppose we change the HEAD pointer so that it points to the memory location immediately before the first valid element, while TAIL continues to point to the last inserted element. We also reserve one unused location in the circular queue. Explain how this convention resolves the problem in part (a). How many physical memory locations are required to hold up to 10 elements? \n Part c) Using the corrected convention in part (b), assume the queue occupies memory locations x4000 through x400A, wrapping from x400A back to x4000. Write a few LC-3 instructions that check whether the queue is full. Use R3 for HEAD and R4 for TAIL. \n Part d) Using the same convention and memory locations, write a few LC-3 instructions that check whether the queue is empty. Again, use R3 for HEAD and R4 for TAIL. ",
-      "options": []
+      "options": [],
+      "lc3_templates": [
+        "assembly"
+      ]
+    },
+    {
+      "label": "MT-02",
+      "source": "assignment",
+      "source_unit": "midterm",
+      "source_number": 2,
+      "chapters": [
+        5,
+        6
+      ],
+      "title": "期中 Problem 2 · 机器码解码与循环追踪",
+      "points": 20,
+      "source_file": "CPS2390 期中课堂讲评投影 · Problem 2",
+      "prompt": "<p>We are about to execute the program below, which starts at address x3000. Before the program runs, memory location x3100 contains a 16-bit two’s-complement integer N.</p><h3>(a) · 8 points</h3><p>Fill in the Comment column to describe what each instruction does. For example, the comment for 1001 010 011 111111 would be R2 ← NOT(R3). For loads, stores, and branches, write the actual memory address, for example R1 ← M[x4000].</p><div class=\"table-wrap\"><table aria-label=\"Problem 2 · Instruction comments\"><thead><tr><th scope=\"col\">Address</th><th scope=\"col\">Original instruction</th><th scope=\"col\">Comment</th></tr></thead><tbody><tr><td>x3000</td><td>0101 000 000 1 00000</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3001</td><td>0010 001 0 1111 1110</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3002</td><td>0000 110 000000011</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3003</td><td>0001 000 000 0 00 001</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3004</td><td>0001 001 001 1 11111</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3005</td><td>0000 001 111111101</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3006</td><td>0011 000 0 1111 1010</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>x3007</td><td>1111 0000 00100101</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr></tbody></table></div><h3>(b) · 4 points</h3><p>Suppose M[x3100] = x0004. After the program halts, what are the values below?</p><div class=\"table-wrap\"><table aria-label=\"Problem 2 (b) · Final values\"><thead><tr><th scope=\"col\">R0</th><th scope=\"col\">R1</th><th scope=\"col\">M[x3101]</th><th scope=\"col\">Times x3003 is executed</th></tr></thead><tbody><tr><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr></tbody></table></div><h3>(c) · 4 points</h3><p>Suppose M[x3100] = xFFFE. After the program halts, what are the values below?</p><div class=\"table-wrap\"><table aria-label=\"Problem 2 (c) · Final values\"><thead><tr><th scope=\"col\">R0</th><th scope=\"col\">R1</th><th scope=\"col\">M[x3101]</th><th scope=\"col\">Times x3003 is executed</th></tr></thead><tbody><tr><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr></tbody></table></div><h3>(d) · 4 points</h3><p>In one sentence, describe what the program stores at x3101 in terms of N.</p>",
+      "reference": "<h3>(a) 机器码解码与注释</h3><div class=\"table-wrap\"><table aria-label=\"Problem 2 (a) · 机器码解码\"><thead><tr><th scope=\"col\">地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>x3000</td><td>0101 000 000 1 00000</td><td>AND R0, R0, #0</td><td>R0 ← x0000</td></tr><tr><td>x3001</td><td>0010 001 0 1111 1110</td><td>LD R1, #254</td><td>R1 ← M[x3100]</td></tr><tr><td>x3002</td><td>0000 110 000000011</td><td>BRnz #3</td><td>若 N 或 Z 为 1，PC ← x3006</td></tr><tr><td>x3003</td><td>0001 000 000 0 00 001</td><td>ADD R0, R0, R1</td><td>R0 ← R0 + R1</td></tr><tr><td>x3004</td><td>0001 001 001 1 11111</td><td>ADD R1, R1, #-1</td><td>R1 ← R1 − 1</td></tr><tr><td>x3005</td><td>0000 001 111111101</td><td>BRp #-3</td><td>若 P 为 1，PC ← x3003</td></tr><tr><td>x3006</td><td>0011 000 0 1111 1010</td><td>ST R0, #250</td><td>M[x3101] ← R0</td></tr><tr><td>x3007</td><td>1111 0000 00100101</td><td>TRAP x25</td><td>HALT</td></tr></tbody></table></div><ul><li>LD 在 x3001，取指后 PC = x3002，x3002 + x00FE = x3100。</li><li>BRnz 在 x3002，取指后 PC = x3003，x3003 + 3 = x3006。</li><li>BRp 在 x3005，取指后 PC = x3006，9 位偏移 111111101 解释为 −3，目标为 x3003。</li><li>ST 在 x3006，取指后 PC = x3007，x3007 + x00FA = x3101。</li></ul><h3>(b) 与 (c) 执行追踪</h3><div class=\"table-wrap\"><table aria-label=\"Problem 2 (b) and (c) · 最终状态\"><thead><tr><th scope=\"col\">初始 M[x3100]</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th><th scope=\"col\">M[x3101]</th><th scope=\"col\">Times x3003 is executed</th></tr></thead><tbody><tr><td>x0004</td><td>x000A</td><td>x0000</td><td>x000A</td><td>4</td></tr><tr><td>xFFFE</td><td>x0000</td><td>xFFFE</td><td>x0000</td><td>0</td></tr></tbody></table></div><div class=\"table-wrap\"><table aria-label=\"N = 4 · 循环追踪\"><thead><tr><th scope=\"col\">x3003 执行次数</th><th scope=\"col\">累加后 R0</th><th scope=\"col\">x3004 递减后 R1</th><th scope=\"col\">x3005 是否跳转</th></tr></thead><tbody><tr><td>1</td><td>x0004</td><td>x0003</td><td>是</td></tr><tr><td>2</td><td>x0007</td><td>x0002</td><td>是</td></tr><tr><td>3</td><td>x0009</td><td>x0001</td><td>是</td></tr><tr><td>4</td><td>x000A</td><td>x0000</td><td>否</td></tr></tbody></table></div><p>xFFFE 表示 −2。LD 设置 N，第一条 BRnz 直接跳到 x3006，R1 仍为 xFFFE，x3003 一次也不执行；N = 0 时同样跳过循环。循环中的 BRp 看 x3004 递减 R1 后设置的条件码。</p><h3>(d) 一句话功能</h3><p>若 N &gt; 0，程序将 1 + 2 + ⋯ + N 的低 16 位存入 M[x3101]；若 N ≤ 0，则存入 x0000。</p>",
+      "id": 496,
+      "chapter": 4,
+      "type": "written",
+      "bank": "written",
+      "text": " We are about to execute the program below, which starts at address x3000. Before the program runs, memory location x3100 contains a 16-bit two’s-complement integer N.  (a) · 8 points  Fill in the Comment column to describe what each instruction does. For example, the comment for 1001 010 011 111111 would be R2 ← NOT(R3). For loads, stores, and branches, write the actual memory address, for example R1 ← M[x4000].      Address  Original instruction  Comment      x3000  0101 000 000 1 00000   ____     x3001  0010 001 0 1111 1110   ____     x3002  0000 110 000000011   ____     x3003  0001 000 000 0 00 001   ____     x3004  0001 001 001 1 11111   ____     x3005  0000 001 111111101   ____     x3006  0011 000 0 1111 1010   ____     x3007  1111 0000 00100101   ____       (b) · 4 points  Suppose M[x3100] = x0004. After the program halts, what are the values below?      R0  R1  M[x3101]  Times x3003 is executed       ____    ____    ____    ____       (c) · 4 points  Suppose M[x3100] = xFFFE. After the program halts, what are the values below?      R0  R1  M[x3101]  Times x3003 is executed       ____    ____    ____    ____       (d) · 4 points  In one sentence, describe what the program stores at x3101 in terms of N. ",
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
+    },
+    {
+      "label": "MT-03",
+      "source": "assignment",
+      "source_unit": "midterm",
+      "source_number": 3,
+      "chapters": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "title": "期中 Problem 3 · 补全 PC、IR、MAR、MDR 与寄存器表",
+      "points": 15,
+      "source_file": "CPS2390 期中课堂讲评投影 · Problem 3",
+      "note": "讲评图展示了完成表。本练习据其重设 10 个空位，参考答案保留完整表。",
+      "prompt": "<p>The PC is loaded with x3000, and the instruction at x3000 is executed. Execution continues until a total of five instructions have executed. The table shows register contents after each instruction.</p><p>IR holds the 16-bit machine code of the instruction just executed. MAR and MDR hold the address and data of the last memory access made by that instruction.</p><h3>(a) · 10 points</h3><p>Complete the table by filling in the 10 empty cells.</p><div class=\"table-wrap\"><table aria-label=\"Problem 3 (a) · Register trace with 10 blanks\"><thead><tr><th scope=\"col\">Execution</th><th scope=\"col\">PC</th><th scope=\"col\">IR</th><th scope=\"col\">MAR</th><th scope=\"col\">MDR</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th></tr></thead><tbody><tr><td>Before execution</td><td>x3000</td><td>—</td><td>—</td><td>—</td><td>x0000</td><td>x0111</td></tr><tr><td>After 1st</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x2206</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0010</td><td>x0000</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td></tr><tr><td>After 2nd</td><td>x3002</td><td>x1041</td><td>x3001</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0010</td></tr><tr><td>After 3rd</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0202</td><td>x3002</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0020</td><td>x0010</td></tr><tr><td>After 4th</td><td>x3006</td><td>x3202</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0020</td><td>x0010</td></tr><tr><td>After 5th</td><td>x3007</td><td>x903F</td><td>x3006</td><td>x903F</td><td><span class=\"midterm-blank\" aria-label=\"待填写\">____</span></td><td>x0010</td></tr></tbody></table></div><h3>(b) · 5 points</h3><p>Write the five instructions in LC-3 assembly language, in the order in which they are executed. For PC-relative instructions, you may write the target address instead of a label, for example LD R5, x4000.</p>",
+      "reference": "<h3>(a) 执行追踪表</h3><div class=\"table-wrap\"><table aria-label=\"Problem 3 (a) · 完整寄存器追踪\"><thead><tr><th scope=\"col\">Execution</th><th scope=\"col\">PC</th><th scope=\"col\">IR</th><th scope=\"col\">MAR</th><th scope=\"col\">MDR</th><th scope=\"col\">R0</th><th scope=\"col\">R1</th></tr></thead><tbody><tr><td>Before execution</td><td>x3000</td><td>—</td><td>—</td><td>—</td><td>x0000</td><td>x0111</td></tr><tr><td>After 1st</td><td>x3001</td><td>x2206</td><td>x3007</td><td>x0010</td><td>x0000</td><td>x0010</td></tr><tr><td>After 2nd</td><td>x3002</td><td>x1041</td><td>x3001</td><td>x1041</td><td>x0020</td><td>x0010</td></tr><tr><td>After 3rd</td><td>x3005</td><td>x0202</td><td>x3002</td><td>x0202</td><td>x0020</td><td>x0010</td></tr><tr><td>After 4th</td><td>x3006</td><td>x3202</td><td>x3008</td><td>x0010</td><td>x0020</td><td>x0010</td></tr><tr><td>After 5th</td><td>x3007</td><td>x903F</td><td>x3006</td><td>x903F</td><td>xFFDF</td><td>x0010</td></tr></tbody></table></div><h3>(b) 按执行顺序写汇编</h3><div class=\"table-wrap\"><table aria-label=\"Problem 3 (b) · 实际执行的五条指令\"><thead><tr><th scope=\"col\">顺序</th><th scope=\"col\">指令地址</th><th scope=\"col\">机器码</th><th scope=\"col\">LC-3 汇编</th><th scope=\"col\">执行效果</th></tr></thead><tbody><tr><td>1</td><td>x3000</td><td>0010 001 000000110</td><td>LD R1, #6</td><td>R1 ← M[x3007] = x0010</td></tr><tr><td>2</td><td>x3001</td><td>0001 000 001 0 00 001</td><td>ADD R0, R1, R1</td><td>R0 ← x0010 + x0010 = x0020</td></tr><tr><td>3</td><td>x3002</td><td>0000 001 000000010</td><td>BRp #2</td><td>P = 1，PC ← x3005</td></tr><tr><td>4</td><td>x3005</td><td>0011 001 000000010</td><td>ST R1, #2</td><td>M[x3008] ← x0010</td></tr><tr><td>5</td><td>x3006</td><td>1001 000 000 111111</td><td>NOT R0, R0</td><td>R0 ← NOT(x0020) = xFFDF</td></tr></tbody></table></div><p>按题目允许的目标地址写法，第 1、3、4 条也可写为 LD R1, x3007、BRp x3005、ST R1, x3008。</p><ul><li>ADD 把 x0020 写入 R0 并设置 P。BRp 用取指后的 x3003 加 2，跳过 x3003 和 x3004。</li><li>LD 和 ST 最后访问的是数据地址 x3007 和 x3008。ADD、BRp 和 NOT 只有取指访存，所以它们的 MAR 是指令地址，MDR 等于 IR。</li><li>NOT 按位取反，16 位结果为 xFFDF。执行后 PC = x3007，表示下一条地址；IR 仍为刚执行的 x903F。</li></ul>",
+      "id": 497,
+      "chapter": 3,
+      "type": "written",
+      "bank": "written",
+      "text": " The PC is loaded with x3000, and the instruction at x3000 is executed. Execution continues until a total of five instructions have executed. The table shows register contents after each instruction.  IR holds the 16-bit machine code of the instruction just executed. MAR and MDR hold the address and data of the last memory access made by that instruction.  (a) · 10 points  Complete the table by filling in the 10 empty cells.      Execution  PC  IR  MAR  MDR  R0  R1      Before execution  x3000  —  —  —  x0000  x0111    After 1st   ____   x2206   ____   x0010  x0000   ____     After 2nd  x3002  x1041  x3001   ____    ____   x0010    After 3rd   ____   x0202  x3002   ____   x0020  x0010    After 4th  x3006  x3202   ____    ____   x0020  x0010    After 5th  x3007  x903F  x3006  x903F   ____   x0010      (b) · 5 points  Write the five instructions in LC-3 assembly language, in the order in which they are executed. For PC-relative instructions, you may write the target address instead of a label, for example LD R5, x4000. ",
+      "options": [],
+      "lc3_templates": [
+        "decode",
+        "trace",
+        "assembly"
+      ]
     }
   ],
   "coverage": {
-    "testbank": [
-      45,
-      52,
-      49,
-      51,
-      47,
-      30,
-      40,
-      45,
-      47
-    ],
-    "assignment": [
-      6,
-      6,
-      6,
-      6,
-      6,
-      6
-    ],
-    "problemset": [
-      20,
-      11,
-      14,
-      8
-    ]
+    "testbank": {
+      "1": 45,
+      "2": 52,
+      "3": 49,
+      "4": 51,
+      "5": 47,
+      "6": 30,
+      "7": 40,
+      "8": 45,
+      "9": 47
+    },
+    "assignment": {
+      "1": 6,
+      "2": 6,
+      "3": 6,
+      "4": 6,
+      "5": 6,
+      "6": 6,
+      "midterm": 2
+    },
+    "problemset": {
+      "1": 20,
+      "2": 11,
+      "3": 14,
+      "4": 8
+    }
+  },
+  "lc3_templates": {
+    "decode": {
+      "title": "机器码解码与注释",
+      "instruction": "逐条拆出 opcode、寄存器和立即数或偏移。用赋值式写执行效果。Load、Store 和分支的注释要给出算后的实际地址。",
+      "draft": "地址 | 机器码 | LC-3 指令 | 执行效果 / Comment\n____ | ____ | ____ | ____\n地址计算：增量后的 PC 或 BaseR + 符号扩展后的偏移 = ____"
+    },
+    "trace": {
+      "title": "执行追踪与结果",
+      "instruction": "按实际执行顺序逐行记录，分支跳过的指令不占行。每行写该指令完成后的状态，只保留题目要求的列；若要求程序功能，补上最终结果、循环次数或输出。",
+      "draft": "步次 | 指令地址 | 执行后 PC | IR | MAR | MDR | NZP | 寄存器 / M[地址]\n执行前 | ____ | ____ | ____ | ____ | ____ | ____ | ____\n第 1 条后 | ____ | ____ | ____ | ____ | ____ | ____ | ____\n最终结果：____  循环次数 / 输出：____\n一句话功能：____"
+    },
+    "assembly": {
+      "title": "按执行顺序写汇编",
+      "instruction": "每行写一条合法指令，标出执行顺序。PC-relative 操作数可写标签或带 # 的十进制偏移；题目明确允许时，纸面答案也可把目标地址写在操作数位置。",
+      "draft": "顺序 | LC-3 汇编 | 效果（题目要求时）\n1 | ____ | ____\n2 | ____ | ____\n3 | ____ | ____"
+    }
   }
 }

@@ -78,15 +78,52 @@ check(len(QS) == 406 and [q['id'] for q in DATA['questions'] if q['chapter'] < 7
       '406 bank questions with stable IDs for the original 314')
 check(Counter(q['type'] for q in QS.values()) == {'tf': 138, 'mc': 121, 'fill': 147}, 'All source question types retained')
 written = DATA['written_questions']
-check(len(written) == 89 and sorted(q['id'] for q in [*QS.values(), *written]) == list(range(1, 496)),
-      '89 written questions and 495 unique IDs across all sources')
+check(len(written) == 91 and sorted(q['id'] for q in [*QS.values(), *written]) == list(range(1, 498)),
+      '91 written questions and 497 unique IDs across all sources')
 legacy = json.loads((ROOT / 'sources' / 'chapter-6-7-written.json').read_text())
 written_by_label = {q['label']: q for q in written}
 check(all(written_by_label[q['label']]['id'] == i for i, q in enumerate(legacy, 315)),
       'All 17 previously published written question IDs retain their labels')
-check(DATA['coverage'] == {'testbank': [45, 52, 49, 51, 47, 30, 40, 45, 47],
-                          'assignment': [6, 6, 6, 6, 6, 6], 'problemset': [20, 11, 14, 8]},
+check(DATA['coverage'] == {'testbank': {str(i): n for i, n in enumerate([45, 52, 49, 51, 47, 30, 40, 45, 47], 1)},
+                          'assignment': {**{str(i): 6 for i in range(1, 7)}, 'midterm': 2},
+                          'problemset': {str(i): n for i, n in enumerate([20, 11, 14, 8], 1)}},
       'Coverage matches the original chapter banks and the numbered written sets')
+midterm = [q for q in written if q['source'] == 'assignment' and q['source_unit'] == 'midterm']
+check([(q['id'], q['label']) for q in midterm] == [(496, 'MT-02'), (497, 'MT-03')]
+      and all(set(q['lc3_templates']) == set(DATA['lc3_templates']) for q in midterm),
+      'The two midterm additions are grouped under Assignment and use all three LC-3 templates')
+
+mt2, mt3 = midterm
+sum_program = {int(address, 16): int(bits.replace(' ', ''), 2)
+               for address, bits in re.findall(r'<td>x([0-9A-F]{4})</td><td>([01 ]+)</td>', mt2['prompt'])}
+assert set(sum_program) == set(range(0x3000, 0x3008))
+for n in (0, 1, 4, 364, 0xFFFE, 0x8000):
+    mem, registers, pc, cc = {**sum_program, 0x3100: n}, [0xFFFF] * 8, 0x3000, 2
+    num_terms = max(sext(n, 16), 0)
+    iterations = 0
+    for _ in range(3 * num_terms + 5):
+        if pc == 0x3007:
+            break
+        iterations += pc == 0x3003
+        registers, pc, cc, mem = execute(mem, registers, pc, cc, limit=1)
+    result = (num_terms * (num_terms + 1) // 2) & 0xFFFF
+    assert mem[pc] == 0xF025 and iterations == num_terms
+    assert registers[:2] == [result, 0 if num_terms else n] and mem[0x3101] == result
+check(True, 'MT-02 machine code yields the marked loop counts and the sum modulo 2^16')
+
+mem = {0x3000: 0x2206, 0x3001: 0x1041, 0x3002: 0x0202,
+       0x3005: 0x3202, 0x3006: 0x903F, 0x3007: 0x0010}
+registers, pc, cc = [0, 0x0111, 0, 0, 0, 0, 0, 0], 0x3000, 2
+for row in range(5):
+    instruction_address, ir = pc, mem[pc]
+    registers, pc, cc, mem = execute(mem, registers, pc, cc, limit=1)
+    mar = (instruction_address + 1 + sext(ir & 0x1FF, 9)
+           if ir >> 12 in (2, 3) else instruction_address)
+    mdr = mem[mar]
+    hex_cells = ''.join(f'<td>x{word:04X}</td>' for word in (pc, ir, mar, mdr, *registers[:2]))
+    assert hex_cells in mt3['reference'], row
+check(mt3['prompt'].count('aria-label="待填写"') == 10 and mem[0x3008] == 0x0010,
+      'MT-03 has ten practice blanks and all five reference trace rows match execution')
 check(all(q['explanation'] and q['references'] and q['source_text'] and q['review_revision'] for q in QS.values() if q['chapter'] < 5), 'Chapters 1–5 retain explanation, evidence and provenance')
 check(all(len(q.get('option_explanations', [])) == len(q['options']) for q in QS.values() if q['type'] != 'fill' and q['chapter'] < 5), 'Chapters 1–5 retain all TF/MC option reasoning')
 check(all(q['answers'] == q['source_answer'] for q in QS.values() if q['type'] == 'fill'), 'All fill reference answers reviewed and retained')

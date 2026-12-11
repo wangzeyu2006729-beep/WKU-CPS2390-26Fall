@@ -1,5 +1,5 @@
 {
-  "total": 495,
+  "total": 497,
   "testbank_total": 406,
   "files": [
     {
@@ -649,6 +649,18 @@
       "sha256": "31f45d8f686b6ffccbb3bdeebcee3d2d77950ef47ede4ee5790ed424faa7367c",
       "reference_file": "Problem Set 4 Solutions.docx",
       "reference_sha256": "d61af4f93e4e0d361a5bf7c1d5f11c9e6a9f1e426e025867a5ccce2b5fea904b"
+    }
+  ],
+  "midterm": [
+    {
+      "label": "MT-02",
+      "category": "assignment",
+      "file": "CPS2390 期中课堂讲评投影 · Problem 2"
+    },
+    {
+      "label": "MT-03",
+      "category": "assignment",
+      "file": "CPS2390 期中课堂讲评投影 · Problem 3"
     }
   ]
 }

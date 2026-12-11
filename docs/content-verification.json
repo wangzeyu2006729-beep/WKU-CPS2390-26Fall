@@ -8,13 +8,16 @@
     "source_issue": 4,
     "source_only": 162
   },
-  "passed": 52,
+  "passed": 55,
   "checks": [
     "406 bank questions with stable IDs for the original 314",
     "All source question types retained",
-    "89 written questions and 495 unique IDs across all sources",
+    "91 written questions and 497 unique IDs across all sources",
     "All 17 previously published written question IDs retain their labels",
     "Coverage matches the original chapter banks and the numbered written sets",
+    "The two midterm additions are grouped under Assignment and use all three LC-3 templates",
+    "MT-02 machine code yields the marked loop counts and the sum modulo 2^16",
+    "MT-03 has ten practice blanks and all five reference trace rows match execution",
     "Chapters 1–5 retain explanation, evidence and provenance",
     "Chapters 1–5 retain all TF/MC option reasoning",
     "All fill reference answers reviewed and retained",

@@ -1,0 +1,20 @@
+{
+  "decode": {
+    "title": "机器码解码与注释",
+    "instruction": "逐条拆出 opcode、寄存器和立即数或偏移。用赋值式写执行效果。Load、Store 和分支的注释要给出算后的实际地址。",
+    "draft": "地址 | 机器码 | LC-3 指令 | 执行效果 / Comment\n____ | ____ | ____ | ____\n地址计算：增量后的 PC 或 BaseR + 符号扩展后的偏移 = ____",
+    "questions": "A3-06 A4-01 A4-03 A4-04 A4-06 A5-01 A6-04 PS2-09 PS2-10 PS3-01 PS3-02 PS3-04 PS3-05 PS3-07 PS3-13 PS3-14 MT-02 MT-03 C5-TF08 C5-TF09 C5-MC01 C5-MC03 C5-MC07 C5-MC10 C5-MC14 C5-MC15 C5-MC18 C5-MC19 C5-MC20 C5-FB08 C5-FB13 C9-TF05 C9-TF12 C9-MC01 C9-MC13 C9-FB02 C9-FB19"
+  },
+  "trace": {
+    "title": "执行追踪与结果",
+    "instruction": "按实际执行顺序逐行记录，分支跳过的指令不占行。每行写该指令完成后的状态，只保留题目要求的列；若要求程序功能，补上最终结果、循环次数或输出。",
+    "draft": "步次 | 指令地址 | 执行后 PC | IR | MAR | MDR | NZP | 寄存器 / M[地址]\n执行前 | ____ | ____ | ____ | ____ | ____ | ____ | ____\n第 1 条后 | ____ | ____ | ____ | ____ | ____ | ____ | ____\n最终结果：____  循环次数 / 输出：____\n一句话功能：____",
+    "questions": "A3-05 A4-03 A4-06 A5-01 A5-03 A6-02 A6-03 A6-04 A6-05 PS2-10 PS2-11 PS3-02 PS3-03 PS3-04 PS3-05 PS3-06 PS3-09 PS3-10 PS3-11 PS3-12 PS3-13 PS3-14 PS4-06 MT-02 MT-03 C4-TF17 C4-MC15 C5-TF08 C5-TF09 C5-TF15 C5-MC03 C5-MC05 C5-MC06 C5-MC10 C5-MC14 C5-MC18 C5-MC19 C5-MC20 C5-FB07 C8-MC06 C8-MC07 C8-FB11 C8-FB12 C8-FB17 C9-TF04 C9-TF05 C9-TF13 C9-TF14 C9-MC01 C9-MC02 C9-MC04 C9-MC06 C9-MC07 C9-MC09 C9-MC10 C9-MC11 C9-MC14 C9-FB02"
+  },
+  "assembly": {
+    "title": "按执行顺序写汇编",
+    "instruction": "每行写一条合法指令，标出执行顺序。PC-relative 操作数可写标签或带 # 的十进制偏移；题目明确允许时，纸面答案也可把目标地址写在操作数位置。",
+    "draft": "顺序 | LC-3 汇编 | 效果（题目要求时）\n1 | ____ | ____\n2 | ____ | ____\n3 | ____ | ____",
+    "questions": "A4-01 A4-05 A5-01 A5-02 A5-04 A5-05 A5-06 A6-04 A6-05 A6-06 PS2-09 PS2-10 PS3-05 PS3-07 PS3-08 PS3-10 PS3-11 PS3-12 PS4-03 PS4-05 PS4-08 MT-02 MT-03 C7-MC06 C7-MC08 C7-MC09 C8-FB11 C8-FB17 C9-MC06"
+  }
+}

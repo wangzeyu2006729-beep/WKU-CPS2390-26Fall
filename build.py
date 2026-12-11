@@ -134,16 +134,17 @@ def parse():
                             term='26Fall', storage_key='cps2390-testbank-v1', review_revision=REVISION,
                             answer_basis='source'), chapters=chapters, questions=questions)
     additional_written = json.loads((SOURCES / 'additional-written.json').read_text())
+    midterm = json.loads((SOURCES / 'midterm-review.json').read_text())
     for i, q in enumerate(legacy_written, LEGACY_TESTBANK_COUNT + 1):
         q['id'] = i
-    for i, q in enumerate(additional_written, len(questions) + len(legacy_written) + 1):
+    for i, q in enumerate(additional_written + midterm, len(questions) + len(legacy_written) + 1):
         q['id'] = i
-    written = legacy_written + additional_written
+    written = legacy_written + additional_written + midterm
     for q in written:
         q.setdefault('source_unit', int(re.search(r'\d+', q['label'])[0]))
         q.update(chapter=q['chapters'][0] - 1, type='written', bank='written',
                  text=unescape(re.sub(r'<[^>]+>', ' ', q['prompt'])), options=[])
-    written.sort(key=lambda q: (q['source'], q['source_unit'], q['source_number']))
+    written.sort(key=lambda q: (q['source_unit'] == 'midterm', q['source'], q['source_unit'], q['source_number']))
     data['written_questions'] = written
     all_questions = questions + written
     assert len({q['label'] for q in all_questions}) == len(all_questions)
@@ -152,16 +153,25 @@ def parse():
     for file in manifest['written_files']:
         group = [q for q in written if q['source'] == file['source'] and q['source_unit'] == file['unit']]
         assert [q['source_number'] for q in group] == list(range(1, file['questions']+1)), file
-    data['coverage'] = {
-        'testbank': [report['questions'] for report in reports],
-        'assignment': [file['questions'] for file in manifest['written_files'] if file['source'] == 'assignment'],
-        'problemset': [file['questions'] for file in manifest['written_files'] if file['source'] == 'problemset'],
-    }
+    data['coverage'] = {'testbank': {i: report['questions'] for i, report in enumerate(reports, 1)}}
+    for file in manifest['written_files']:
+        data['coverage'].setdefault(file['source'], {})[file['unit']] = file['questions']
+    data['coverage']['assignment']['midterm'] = len(midterm)
+    templates = json.loads((SOURCES / 'lc3-templates.json').read_text())
+    questions_by_label = {q['label']: q for q in all_questions}
+    for key, template in templates.items():
+        labels = template.pop('questions').split()
+        assert len(labels) == len(set(labels)), key
+        for label in labels:
+            questions_by_label[label].setdefault('lc3_templates', []).append(key)
+    data['lc3_templates'] = templates
     prepare_ui(ROOT, data)
     (ROOT / 'questions.json').write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
     (ROOT / 'source-audit.json').write_text(json.dumps(
         dict(total=len(all_questions), testbank_total=len(questions), files=reports,
-             written_files=manifest['written_files']), ensure_ascii=False, indent=2)+'\n')
+             written_files=manifest['written_files'],
+             midterm=[dict(label=q['label'], category=q['source'], file=q['source_file']) for q in midterm]),
+        ensure_ascii=False, indent=2)+'\n')
     return data
 
 
